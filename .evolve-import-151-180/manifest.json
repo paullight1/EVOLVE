@@ -1,6 +1,6 @@
 {
   "base_commit": "c02f5bf5cbdc7b16aaa487682d876d3e0d1ebf88",
-  "expected_tree": "432b8e8fa2cd1fc5a2a3fe3088a0606a5c81b89d",
+  "expected_tree": "e5a4d2713f6f6004e4c28c61bc45273ee78868c2",
   "sources": [
     {
       "id": "visitorportal",
@@ -780,6 +780,7 @@
     "products/lab/source/frontend/public/manifest.json",
     "products/lab/source/frontend/src/components/Login.jsx",
     "products/lab/source/frontend/src/components/layout/Header.jsx",
+    "products/lab/source/tools/Liquibase-Outdated/UPSTREAM.json",
     "products/lab/source/tools/Password-Migrator/EVOLVE_IMPORT_STATUS.json",
     "products/lab/source/tools/analyzer-mock-server/EVOLVE_IMPORT_STATUS.json",
     "products/lab/source/tools/code-qa/UPSTREAM.json",
@@ -982,5 +983,10 @@
     179,
     180
   ],
-  "preparation": "ChatGPT source import, Evolve branding and verification assistance"
+  "preparation": "ChatGPT source import, Evolve branding and verification assistance",
+  "final_tree_after_authorized_workflow_update": "8af6faba7a7ca69435beab1a6c3008979c0fc593",
+  "correction_overlay": {
+    "file": "correction.tar.gz",
+    "sha256": "fd401f3c7025aa1980cea67272692e7dab2397030f013565415382a806b7221b"
+  }
 }

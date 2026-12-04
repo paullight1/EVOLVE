@@ -22,6 +22,7 @@ jobs:
         with:
           ref: ${{ github.sha }}
           path: bootstrap
+          sparse-checkout: .evolve-import-151-180
           persist-credentials: false
       - name: Check out existing Evolve portfolio
         uses: actions/checkout@v4

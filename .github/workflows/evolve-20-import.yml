@@ -1,0 +1,48 @@
+name: Publish reviewed Evolve source import
+
+on:
+  push:
+    branches:
+      - bootstrap/evolve-20-import
+
+permissions:
+  contents: write
+
+concurrency:
+  group: evolve-20-source-import
+  cancel-in-progress: false
+
+jobs:
+  reconstruct:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/bootstrap/evolve-20-import'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Check out import payload
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: bootstrap
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Check out approved base
+        uses: actions/checkout@v4
+        with:
+          ref: b72c3e5c526520c47e3bc885151f59641c21bc36
+          path: repo
+          persist-credentials: true
+          fetch-depth: 1
+      - name: Set up reconstruction runtime
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Reconstruct, verify exact tree, and publish feature branch
+        run: python bootstrap/.evolve-import/reconstruct.py --repo repo --payload bootstrap/.evolve-import
+      - name: Preserve exact-tree diagnostics if reconstruction differs
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: evolve-import-diagnostics
+          path: ${{ runner.temp }}/evolve-import-diagnostics.json.gz
+          if-no-files-found: ignore
+          retention-days: 7

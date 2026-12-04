@@ -1,0 +1,32 @@
+<Modal::Default @modalIsOpened={{@modalIsOpened}} @options={{@options}} @confirm={{@onConfirm}} @decline={{@onDecline}}>
+    <div class="modal-body-container">
+        <dl class="mb-4 p-3 border rounded-md dark:border-gray-700">
+            <dt class="text-xs text-gray-500 dark:text-gray-300">{{t "resource.order"}}</dt>
+            <dd class="font-semibold">{{or @options.order.tracking @options.order.public_id}}</dd>
+            {{#if @options.order.payload.pickup.address}}
+                <dt class="mt-2 text-xs text-gray-500 dark:text-gray-300">{{t "column.pickup"}}</dt>
+                <dd>{{@options.order.payload.pickup.address}}</dd>
+            {{/if}}
+            {{#if @options.order.payload.dropoff.address}}
+                <dt class="mt-2 text-xs text-gray-500 dark:text-gray-300">{{t "column.dropoff"}}</dt>
+                <dd>{{@options.order.payload.dropoff.address}}</dd>
+            {{/if}}
+        </dl>
+        <InputGroup @name={{t "modals.order-assign-driver.select-driver"}}>
+            <ModelSelect
+                @modelName="driver"
+                @selectedItemComponent={{component "select-option/driver" compact=true}}
+                @selectedModel={{@options.order.driver_assigned}}
+                @placeholder={{t "modals.order-assign-driver.select-assign"}}
+                @triggerClass="form-select form-input"
+                @infiniteScroll={{false}}
+                @renderInPlace={{true}}
+                @onChange={{fn (mut @options.order.driver_assigned)}}
+                as |model|
+            >
+                <SelectOption::Driver @option={{model}} />
+            </ModelSelect>
+        </InputGroup>
+
+    </div>
+</Modal::Default>

@@ -1,0 +1,116 @@
+name: Build Evolve Delivery, Marketplace and Booking
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'products/booking/**'
+      - 'products/delivery/**'
+      - 'products/marketplace/**'
+      - '.github/workflows/evolve-products.yml'
+permissions:
+  contents: read
+jobs:
+  booking:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: products/booking
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: gd, mysqli
+          tools: composer
+      - run: cp config-sample.php config.php
+      - run: composer install --prefer-dist --no-interaction
+      - run: vendor/bin/phpunit --configuration phpunit.xml
+      - run: npm ci && npm run build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: evolve-booking
+          path: products/booking/evolve-booking-*.zip
+          if-no-files-found: error
+  delivery-api:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose build application
+        working-directory: products/delivery/core
+  delivery-console:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      FLEETBASE_HOST_MODULES: '1'
+    defaults:
+      run:
+        working-directory: products/delivery/core/console
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.22.0'
+      - run: corepack pnpm@11.0.9 install --frozen-lockfile
+      - run: corepack pnpm@11.0.9 run build --environment production
+      - uses: actions/upload-artifact@v4
+        with:
+          name: evolve-delivery-console
+          path: products/delivery/core/console/dist/
+          if-no-files-found: error
+  delivery-driver:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: products/delivery/driver
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: cp .env.example .env
+      - run: corepack yarn@3.6.4 install --immutable
+      - run: corepack yarn@3.6.4 web:build
+      - run: corepack yarn@3.6.4 test --ci --runInBand --no-watchman --runTestsByPath src/v3/screens/__tests__/RouteScreens.test.tsx
+      - uses: actions/upload-artifact@v4
+        with:
+          name: evolve-delivery-driver-web
+          path: products/delivery/driver/dist/
+          if-no-files-found: error
+  marketplace:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: products/marketplace
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.4.5'
+      - run: |
+          cp apps/api/.env.example apps/api/.env
+          cp apps/storefront/.env.template apps/storefront/.env.local
+      - run: bun install --frozen-lockfile
+      - run: bun run build --concurrency=2
+      - run: bun x vite build
+        working-directory: products/marketplace/apps/admin-test
+      - run: bun x vite build
+        working-directory: products/marketplace/apps/vendor
+      - run: bun x medusa build
+        working-directory: products/marketplace/apps/api
+      - uses: actions/upload-artifact@v4
+        with:
+          name: evolve-marketplace-panels
+          path: |
+            products/marketplace/apps/admin-test/dist/
+            products/marketplace/apps/vendor/dist/
+          if-no-files-found: error

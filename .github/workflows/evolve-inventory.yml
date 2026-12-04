@@ -1,0 +1,54 @@
+name: Build Evolve Inventory
+on:
+  pull_request:
+    paths:
+      - 'products/inventory/**'
+      - '.github/workflows/evolve-inventory.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: products/inventory/mobile
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.41.6'
+          channel: stable
+      - run: python3 collect_translations.py
+        working-directory: products/inventory/mobile/lib/l10n
+      - run: flutter pub get
+      - run: flutter build apk --debug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: evolve-inventory-android-debug
+          path: products/inventory/mobile/build/app/outputs/flutter-apk/app-debug.apk
+          if-no-files-found: error
+  web:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: products/inventory/server/src/frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: yarn install --frozen-lockfile --ignore-scripts
+      - run: yarn compile && yarn lib && yarn build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: evolve-inventory-web
+          path: products/inventory/server/src/backend/InvenTree/web/static/web/
+          include-hidden-files: true
+          if-no-files-found: error

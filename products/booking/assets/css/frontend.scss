@@ -1,0 +1,83 @@
+/* ----------------------------------------------------------------------------
+ * Easy!Appointments - Online Appointment Scheduler
+ *
+ * @package     EasyAppointments
+ * @author      A.Tselegidis <alextselegidis@gmail.com>
+ * @copyright   Copyright (c) Alex Tselegidis
+ * @license     https://opensource.org/licenses/GPL-3.0 - GPLv3
+ * @link        https://easyappointments.org
+ * @since       v1.5.0
+ * ---------------------------------------------------------------------------- */
+
+/* Responsive booking wizard styles (rounded corners and shadow on md+ screens) */
+@media (min-width: 768px) {
+    #book-appointment-wizard {
+        border-radius: var(--bs-border-radius) !important;
+        box-shadow: var(--bs-box-shadow-sm) !important;
+    }
+}
+
+#steps .book-step {
+    flex: 1;
+    min-width: 0;
+    border-top: 2px solid rgba(255, 255, 255, .45);
+    padding-top: .5rem;
+    font-size: .8rem;
+    overflow-wrap: anywhere;
+}
+
+#steps .book-step.active-step {
+    border-top: 4px solid currentColor;
+    padding-top: calc(.5rem - 2px);
+    font-weight: 700;
+}
+
+#steps .book-step strong {
+    margin-inline-end: .2rem;
+    color: inherit;
+}
+
+#available-hours {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(5.3rem, 1fr));
+    align-content: start;
+    gap: .5rem;
+}
+
+#available-hours .available-hour {
+    min-height: 44px;
+    font-variant-numeric: tabular-nums;
+}
+
+#select-hour-prompt {
+    grid-column: 1 / -1;
+}
+
+#book-appointment-wizard #available-hours .selected-hour {
+    background-color: var(--bs-primary) !important;
+    border-color: var(--bs-primary) !important;
+    color: var(--bs-white) !important;
+}
+
+/* Captcha refresh icon hover effect */
+#book-appointment-wizard .captcha-title .fa-sync-alt {
+    cursor: pointer;
+    transition: all 0.3s linear;
+}
+
+#book-appointment-wizard .captcha-title .fa-sync-alt:hover {
+    color: var(--bs-primary);
+}
+
+/* Language popover list */
+.popover .popover-title {
+    text-align: center;
+}
+
+.popover .popover-content #language-list .language {
+    margin: 15px 0;
+}
+
+#book-appointment-wizard .flatpickr-calendar.inline {
+    margin: auto;
+}

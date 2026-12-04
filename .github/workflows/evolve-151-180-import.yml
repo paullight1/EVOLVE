@@ -1,0 +1,44 @@
+name: Publish Evolve products 151–180
+
+on:
+  push:
+    branches: [bootstrap/evolve-products-151-180]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: evolve-products-151-180-import
+  cancel-in-progress: false
+
+jobs:
+  reconstruct:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/bootstrap/evolve-products-151-180'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Check out reviewed import payload
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: bootstrap
+          persist-credentials: false
+      - name: Check out existing Evolve portfolio
+        uses: actions/checkout@v4
+        with:
+          ref: c02f5bf5cbdc7b16aaa487682d876d3e0d1ebf88
+          path: repo
+          persist-credentials: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Reconstruct exact reviewed sources and publish feature branch
+        run: python bootstrap/.evolve-import-151-180/reconstruct.py --repo repo --payload bootstrap/.evolve-import-151-180
+      - name: Preserve diagnostic file on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: evolve-products-151-180-import-diagnostics
+          path: ${{ runner.temp }}/evolve-import-diagnostics.json.gz
+          if-no-files-found: ignore
+          retention-days: 7

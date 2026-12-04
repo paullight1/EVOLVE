@@ -1,0 +1,6 @@
+services:
+  py:
+    environment:
+      ORG_LONG_NAME: "Evolve Grants"
+      ORG_SHORT_NAME: "Evolve Grants"
+      WAGTAIL_SITE_NAME: "Evolve Grants"

@@ -1,0 +1,119 @@
+<?php
+/*
+ * Xibo Digital Signage
+ * Copyright (C) 2006-2026 Xibo Signage Ltd
+ *
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU Affero General Public License as published
+ * by the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+ * GNU Affero General Public License for more details.
+ *
+ * You should have received a copy of the GNU Affero General Public License
+ * along with this program. If not, see <https://www.gnu.org/licenses/>.
+ *
+ * This program is also available under a commercial licence from
+ * Xibo Signage Ltd. See https://xibosignage.com/terms
+ */
+
+namespace Xibo\Controller;
+
+use Psr\Http\Message\ResponseInterface;
+use OpenApi\Attributes as OA;
+use Slim\Http\Response as Response;
+use Slim\Http\ServerRequest as Request;
+use Xibo\Entity\ReportResult;
+use Xibo\Service\ReportServiceInterface;
+use Xibo\Support\Exception\ControllerNotImplemented;
+use Xibo\Support\Exception\GeneralException;
+
+/*
+ * Class Report
+ * @package Xibo\Controller
+ */
+class Report extends Base
+{
+    /**
+     * @var ReportServiceInterface
+     */
+    private $reportService;
+
+    /**
+     * Set common dependencies.
+     * @param ReportServiceInterface $reportService
+     */
+    public function __construct($reportService)
+    {
+        $this->reportService = $reportService;
+    }
+
+    /// //<editor-fold desc="Ad hoc reports">
+
+    /**
+     * Displays an Ad Hoc Report form
+     * @param Request $request
+     * @param Response $response
+     * @param $name
+     * @return Response|ResponseInterface
+     * @throws GeneralException
+     * @throws ControllerNotImplemented
+     */
+    public function getReportForm(Request $request, Response $response, $name): Response|ResponseInterface
+    {
+        $this->getLog()->debug('Get report name: '. $name);
+
+        // Get the report Class from the Json File
+        $className = $this->reportService->getReportClass($name);
+
+        // Create the report object
+        $object = $this->reportService->createReportObject($className)->setUser($this->getUser());
+
+        $form = $object->getReportForm();
+
+        return $response->withJson([
+            'reportName' => $form->reportName,
+            'reportCategory' => $form->reportCategory,
+            'reportAddBtnTitle' => $form->reportAddBtnTitle,
+            'availableReports' => $this->reportService->listReports(),
+            'defaults' => $form->defaults,
+        ]);
+    }
+
+    /**
+     * Displays Ad Hoc/ On demand Report data in charts
+     * @param Request $request
+     * @param Response $response
+     * @param $name
+     * @return \Psr\Http\Message\ResponseInterface|Response
+     * @throws GeneralException
+     * @throws \Xibo\Support\Exception\ControllerNotImplemented
+     */
+    public function getReportData(Request $request, Response $response, $name)
+    {
+        $this->getLog()->debug('Get report name: '. $name);
+
+        // Get the report Class from the Json File
+        $className = $this->reportService->getReportClass($name);
+
+        // Create the report object
+        $object = $this->reportService->createReportObject($className)->setUser($this->getUser());
+
+        $sanitizedParams = $this->getSanitizer($request->getParams());
+
+        // Return data to build chart/table
+        $result = $object->getResults($sanitizedParams, $this->isJson($request));
+
+        //
+        // Output Results
+        // --------------
+        return $response->withJson($result);
+    }
+
+    //</editor-fold>
+}

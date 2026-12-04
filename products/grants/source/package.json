@@ -1,0 +1,62 @@
+{
+  "name": "hypha",
+  "version": "1.0.0",
+  "description": "The node.js requirements to build this project.",
+  "author": "Fredrik Jonsson",
+  "license": "GPL-2.0",
+  "babel": {
+    "exclude": [
+      "**/*.min.js",
+      "**/esm/*.js"
+    ],
+    "presets": [
+      "@babel/preset-env"
+    ]
+  },
+  "browserslist": [
+    "> 0.5%",
+    "last 2 versions",
+    "Firefox ESR",
+    "not dead"
+  ],
+  "devDependencies": {
+    "@alpinejs/focus": "^3.15.12",
+    "@babel/cli": "^8.0.4",
+    "@babel/core": "^8.0.1",
+    "@babel/preset-env": "^8.0.2",
+    "@biomejs/biome": "^2.5.15",
+    "@tailwindcss/cli": "^4.3.3",
+    "@tailwindcss/typography": "^0.5.20",
+    "alpinejs": "^3.15.12",
+    "daisyui": "^5.6.22",
+    "htmx-ext-multi-swap": "^2.0.2",
+    "htmx.org": "^2.0.10",
+    "nodemon": "^3.1.14",
+    "npm-run-all2": "^9.0.2"
+  },
+  "scripts": {
+    "heroku-postbuild": "npm run build",
+    "build": "npm-run-all --print-label --parallel build:*",
+    "watch": "npm-run-all --print-label --parallel watch:*",
+    "lint": "biome ci",
+    "build:js": "babel ./hypha/static_src/javascript --out-dir ./hypha/static_compiled/js",
+    "build:tailwind": "tailwindcss -i hypha/static_src/css/main.css -o hypha/static_compiled/css/tailwind-output.css --minify",
+    "build:wagtail-admin": "mkdir -p hypha/static_compiled/css && cp hypha/static_src/css/wagtail_global_admin.css hypha/static_compiled/css/",
+    "build:images": "babel ./hypha/static_src/images --out-dir ./hypha/static_compiled/images --copy-files",
+    "watch:js": "babel --watch ./hypha/static_src/javascript --out-dir ./hypha/static_compiled/js",
+    "watch:tailwind": "tailwindcss -i hypha/static_src/css/main.css -o hypha/static_compiled/css/tailwind-output.css --watch",
+    "watch:lint": "nodemon --exec \"npm run lint\" --watch ./hypha/static_src/javascript --watch ./hypha/static_src/css --ext js,css",
+    "dev:build": "npm-run-all --print-label --serial clean --parallel dev:build:*",
+    "dev:build:js": "npm run build:js",
+    "dev:build:lint": "npm run lint",
+    "dev:build:tailwind": "tailwindcss -i hypha/static_src/css/main.css -o hypha/static_compiled/css/tailwind-output.css",
+    "dev:build:wagtail-admin": "npm run build:wagtail-admin",
+    "dev:build:images": "npm run build:images",
+    "collectstatic": "python manage.py collectstatic --no-post-process --noinput --verbosity 0 --settings=hypha.settings.dev",
+    "clean": "rm -rf ./static ./hypha/static_compiled"
+  },
+  "engines": {
+    "node": "24.x"
+  },
+  "private": true
+}

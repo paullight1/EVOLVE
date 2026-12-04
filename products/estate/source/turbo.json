@@ -1,0 +1,29 @@
+{
+  "$schema": "https://turbo.build/schema.json",
+  "tasks": {
+    "build": {
+      "dependsOn": [
+        "^build"
+      ],
+      "outputs": [
+        ".next/**",
+        "!.next/cache/**",
+        "dist/**",
+        "build/**",
+        "src/colors/*",
+        "src/tokens/**/*",
+        "public/**"
+      ]
+    },
+    "lint-translations": {
+      "cache": false,
+      "outputs": []
+    },
+    "prepare": {
+      "dependsOn": [
+        "^prepare"
+      ],
+      "cache": false
+    }
+  }
+}

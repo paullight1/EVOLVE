@@ -1,0 +1,52 @@
+{
+  "id": "openelis",
+  "directory": "products/lab/source",
+  "repository": "https://github.com/DIGI-UW/OpenELIS-Global-2",
+  "ref": "3.3.0",
+  "commit": "bcead488e7c6a633113a5981bb2131690c1dbab3",
+  "license": "MPL-2.0",
+  "provenance": "products/lab/source/UPSTREAM.json",
+  "import_scope": "new_snapshot",
+  "license_files": {
+    "LICENSE": "d8d2562a7cb68ffdfe91fc66af1ed4a8a4e272aa4ab59bea7451ba34b9aba3d4"
+  },
+  "upstream_tracked_files": 10766,
+  "tracked_file_list": "catalog/upstream-files/openelis.json.gz",
+  "tracked_file_list_sha256": "df7e2fbeae276d558844e6bd386d95ae1e1bf29c3bd4957d80df8af4a08313f6",
+  "upstream_gitlinks": {
+    "dataexport": "bc1c0d4967607743e3aea48fbd08be5a4d5daf95",
+    "tools/Liquibase-Outdated": "31ea11d6e9927371c88144571086f37cbb3ae771",
+    "tools/Password-Migrator": "8cb7c73433440d40698c9fe00b8b9ef08082ebe7",
+    "tools/analyzer-mock-server": "5bb050ac3899f79f3072296e6dbc0432402c89b9",
+    "tools/code-qa": "30528d176bd128b4765242d130f38ca9fb85d7b8",
+    "tools/openelis-analyzer-bridge": "853ea2806bb710169d70e697a336cdc2df325064"
+  },
+  "expanded_submodules": {
+    "tools/code-qa": "openelis-code-qa",
+    "tools/openelis-analyzer-bridge": "openelis-analyzer-bridge",
+    "tools/Liquibase-Outdated": "openelis-liquibase-legacy"
+  },
+  "unexpanded_submodules": {
+    "dataexport": {
+      "commit": "bc1c0d4967607743e3aea48fbd08be5a4d5daf95",
+      "repository": "https://github.com/DIGI-UW/dataexport.git",
+      "reason": "No explicit licence file or source licence header verified at pinned revision; source not vendored."
+    },
+    "tools/Password-Migrator": {
+      "commit": "8cb7c73433440d40698c9fe00b8b9ef08082ebe7",
+      "repository": "https://github.com/DIGI-UW/Password-Migrator.git",
+      "reason": "No explicit licence file or source licence header verified at pinned revision; source not vendored."
+    },
+    "tools/analyzer-mock-server": {
+      "commit": "5bb050ac3899f79f3072296e6dbc0432402c89b9",
+      "repository": "https://github.com/DIGI-UW/analyzer-mock-server.git",
+      "reason": "No explicit licence file or source licence header verified at pinned revision; source not vendored."
+    }
+  },
+  "local_modifications": [
+    "frontend/index.html",
+    "frontend/public/manifest.json",
+    "frontend/src/components/Login.jsx",
+    "frontend/src/components/layout/Header.jsx"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "mortuary",
+  "catalog_id": "evolvemortuary",
+  "display_name": "Evolve Mortuary",
+  "profile": "mortuary",
+  "foundation": "frappe-v16",
+  "applications": [
+    "erpnext",
+    "evolve_branding"
+  ],
+  "source_paths": [
+    "foundations/frappe/frappe",
+    "foundations/frappe/erpnext",
+    "products/_frappe/evolve_branding"
+  ],
+  "branding_app": "evolve_branding",
+  "entry_path": "/app/stock",
+  "readiness": "foundation only; mortuary operational and clinical workflows not implemented",
+  "acceptance_gate": "Body identity, admissions/releases, refrigeration occupancy, medico-legal holds and auditable chain of custody must be implemented and validated."
+}

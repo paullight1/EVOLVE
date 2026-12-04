@@ -1,0 +1,2064 @@
+# This is a key of GitHub handles to real contributors' names and organizations,
+# to be used for preparing credits for release notes.
+---
+- github      : 19ATf72
+  name        : Micah Hobby
+  organization: Circle Interactive
+
+- github      : acrollet
+  name        : Adrian Rollett
+  organization: Roomify, LLC
+
+- github      : adam-devapp
+  name        : Adam Kwiatkowski
+  organization: DevApp
+
+- github      : adixon
+  name        : Alan Dixon
+  organization: Blackfly Solutions
+
+- github      : adriano66
+  name        : Adrian
+  organization: Future Processing
+
+- github      : agh1
+  name        : Andie Hunt
+  organization: AGH Strategies
+
+- github      : agileware
+  name        : Agileware Team
+  organization: Agileware Pty Ltd
+
+- github      : agileware-dev
+  name        : Agileware Team
+  organization: Agileware Pty Ltd
+
+- github      : agileware-fj
+  name        : Francis Whittle
+  organization: Agileware Pty Ltd
+
+- github      : agileware-iris
+  name        : Iris
+  organization: Agileware Pty Ltd
+
+- github      : agileware-justin
+  name        : Justin Freeman
+  organization: Agileware Pty Ltd
+
+- github      : agileware-pengyi
+  name        : Pengyi Zhang
+  organization: Agileware Pty Ltd
+
+- github      : ahed-compucorp
+  name        : Ahed Eid
+  organization: CompuCorp
+
+- github      : AHowiller
+  name        : Andreas Howiller
+  organization: civiservice.de
+
+- github      : ajdavis
+  name        : A. Jesse Jiryu Davis
+  organization: MongoDB
+
+- github      : ajesamson
+  name        : Samson Alajede
+
+- github      : AkA84
+  name        : Alessandro Verdura
+  organization: CompuCorp
+
+- github      : akosgarai
+  name        : Akos Garai
+
+- github      : akwizgran
+
+- github      : AlainBenbassat
+  name        : Alain Benbassat
+  organization: Business & Code
+
+- github      : alarmingcod
+
+- github      : albionbrown
+  name        : Josh Brown
+  organization: CEPR
+
+- name        : Alex Lee
+  organization: GMCVO Databases
+
+- name        : Alexander Ferreras
+
+- github      : alexandreSymbiotic
+
+- github      : alexmarketaccess
+  name        : Alex Block
+
+- github      : alexymik
+  name        : Alexy Mikhailichenko
+
+- github      : alietz
+  name        : Andreas Lietz
+  organization: Stiftung Pfadfinden
+
+- github      : alifrumin
+  name        : Alice Frumin
+  organization: AGH Strategies
+
+- github      : allinappli
+  name        : ALL IN APPLI
+
+- github      : allinappliadmin
+  name        : ALL IN APPLI admin
+
+- github      : amsharma9
+  name        : Amal Sharma
+  organization: Abhikalak Consultants
+
+- github      : Anatoleallain
+  name        : Anatole
+
+- name        : Andrew Walker
+
+- github      : andrew-cormick-dockery
+  name        : Andrew Cormick-Dockery
+  organization: Australian Greens
+
+- github      : andrewperry
+  name        : Andrew Perry
+  organization: Community Builders
+
+- github      : andrewpthompson
+  name        : Andrew Thompson
+
+- name        : Andy Clarke
+
+- github      : andyburnsco
+  name        : Andy Burns
+
+- github      : anemirovsky
+  name        : Anthony Nemirovsky
+  organization: Giant Rabbit
+
+- name        : Angela Cacciola
+  organization: Canine Companions for Independence
+
+- github      : angelajackson07
+  name        : Angela Jackson
+  organization: Circle Interactive
+
+- github      : angusfretwell
+  name        : Angus Fretwell
+  organization: Buildkite
+
+- github      : aniesshsethh
+  name        : Aniessh Sethh
+
+- name        : Anna Kovalova
+  organization: CompuCorp
+
+- name        : Anne Smale
+
+- name        : Anthony Colombo
+  organization: DreamSpace
+
+- github      : anthonyblond
+  name        : Anthony Blond
+
+- github      : anthonylindsay
+  name        : Anthony Lindsay
+  organization: Annertech
+
+- github      : antoinetielbeke
+  name        : Antoine
+
+- github      : AnwenW
+  name        : Anwen Williams
+  organization: BrightMinded Ltd
+
+- github      : applicado
+
+- github      : arborrow
+  name        : Anthony Borrow
+
+- github      : arminpkathrein
+  name        : Armin Kathrein
+
+- github      : arnaudbroes
+  name        : Arnaud Broes
+
+- github      : AronNovakInovae
+  name        : Aron Novak
+  organization: Gizra
+
+- github      : artem3
+  name        : Artem Goncharenko
+
+- github      : artfulrobot
+  name        : Rich Lott
+  organization: Artful Robot
+
+- github      : ArthegaAsdweri
+  name        : Daniel Hahn
+  organization: SYSTOPIA
+
+- github      : arthuralmeidap
+  name        : Arthur Almeida
+  organization: Neuwald Tecnologia da Informação
+
+- github      : AsylumSeekersCentre
+  name        : Asylum Seekers Centre
+
+- github      : autarch
+  name        : Dave Rolsky
+
+- github      : avallllovera
+  name        : Albert Vall-Llovera
+  organization: iXiam
+
+- github      : awasson
+  name        : Andrew Wasson
+  organization: Luna Design
+
+- github      : awestuk
+  name        : Andrew West
+  organization: Humanists UK
+
+- github      : awzilkie
+  name        : Adam Zilkie
+
+- github      : axon-obriend
+  name        : Dan O'Brien
+  organization: Ginkgo Street Labs
+
+- github      : aydun
+  name        : Aidan Saunders
+  organization: Squiffle Consulting
+
+- github      : baernm
+  name        : Matthias Bärnthaler
+
+- name        : Bashar Makhay
+
+- github      : bastienho
+  name        : Bastien Ho
+  organization: N.O.U.S. Open Usefull and Simple
+
+- github      : bb
+  name        : Benjamin Bock
+  organization: European Centre for Press and Media Freedom (ECPMF)
+
+- github      : bdpfreizeiten
+  name        : David Geisel
+  organization: Bund Deutscher PfadfinderInnen BaWue
+
+- github      : beatrizpaula03
+  name        : Paula Dizon
+  organization: Fuzion
+
+- github      : BeccaTregenna
+  name        : Becca Tregenna
+
+- name        : Ben Jarlett
+
+- github      : BettyDolfing
+  name        : Betty Dolfing
+
+- github      : bhahumanists
+  name        : Andrew West
+  organization: British Humanist Association
+
+- github      : bjendres
+  name        : Björn Endres
+  organization: SYSTOPIA
+
+- github      : bmango
+  name        : Ben Mango
+
+- github      : BorislavZlatanov
+  name        : Borislav Zlatanov
+
+- github      : borisson
+  name        : Joris Vercammen
+
+- github      : boskabouter007
+  name        : Paul Van Leemput
+
+- github      : braders
+  name        : Bradley Taylor
+  organization: BrightMinded Ltd
+
+- github      : breheret
+
+- github      : brendt
+  name        : Brent Roose
+
+- name        : Brian Hay
+
+- name        : Brian McFee
+
+- github      : briangflett
+  name        : Brian Flett
+  organization: Non Profit Tech Advisor
+
+- github      : brianPHM
+  name        : Brian Matemachani
+
+- github      : briennek
+  name        : Brienne K.
+  organization: Megaphone Technology Consulting
+
+- github      : brucew2013
+  name        : Bruce Wolfe
+  organization: Alcohol Justice
+
+- github      : bsilvern
+  name        : Bob Silvern
+
+- github      : bugfolder
+  name        : Robert J. Lang
+
+- github      : calbasi
+  name        : Joan Cervan Andreu
+  organization: calbasi.net
+
+- name        : Cath O'Connell
+
+- github      : cdhassell
+
+- github      : celinenicolas
+  name        : Celine Nicolas
+  organization: JMA Consulting
+
+- github      : chagrawil
+  name        : Charlie Wilder
+  organization: Monadnock Developmental Services
+
+- github      : chamilwijesooriya
+  name        : Chamil Wijesooriya
+  organization: MillerTech
+
+- github      : chanunc
+  name        : Chanun Chirattikanon
+
+- github      : chaplincircle
+
+- name        : Charles Register
+  organization: Hemophilia of North Carolina
+
+- name        : Cheryl Chase
+  organization: Mathias Consulting
+
+- github      : chriscant
+  name        : Chris Cant
+  organization: PHD Computer Consultants Ltd
+
+- github      : chrisfromredfin
+  name        : Chris Wells
+  organization: Redfin Solutions
+
+- github      : chrisgaraffa
+  name        : Chris Garaffa
+  organization: AGH Strategies
+
+- github      : christianwach
+  name        : Christian Wach
+
+- name        : Christophe Golle
+
+- github      : christopher-yu
+  name        : Christopher Yu
+  organization: Giant Rabbit
+
+- github      : chumkui
+
+- github      : clarkac1
+  name        : Andy Clark
+
+- github      : clnlf
+  name        : Carlos Loeza
+  organization: Noah's Light Foundation
+
+- github      : coldrunKacper
+  name        : Kacper Warda
+  organization: CompuCorp
+
+- github      : colemanw
+  name        : Coleman Watts
+  organization: CiviCRM
+
+- github      : com2
+  name        : René Nieuwburg
+  organization: Comunica2
+
+- github      : composerjk
+  name        : Jeff Kellem
+  organization: ASMAC (American Society of Music Arrangers and Composers)
+
+- github      : coolbit
+  name        : Chandana Bandara
+  organization: CompuCorp
+
+- github      : cor73x
+  name        : Łukasz Krutul
+
+- github      : crusonweb
+  name        : Dan Cruson
+  organization: CrusonWeb
+
+- github      : cs-bennwas
+  organization: civiservice.de
+
+- github      : CsarRamos
+  name        : César Ramos
+  organization: iXiam
+
+- github      : cwerstuik
+  name        : Curtis Werstuik
+
+- github      : damilare1
+  name        : Damilare Adedoyin
+  organization: Wikimedia Foundation
+
+- name        : Daniel Martinez
+
+- github      : danielstrum
+  name        : Daniel Strum
+
+- github      : DanielvV
+  name        : Daniël van Vuuren
+
+- github      : darkdi
+  name        : Dmitry Rantovov
+  organization: Rant
+
+- github      : darrick
+  name        : Darrick Servis
+  organization: Davis Media Access
+
+- name        : Dave Schafer
+  organization: BackOffice Thinking
+
+- github      : davecivicrm
+  name        : Dave Greenberg
+
+- github      : davejenx
+  name        : Dave Jenkins
+  organization: Circle Interactive
+
+- github      : davemoreton
+
+- github      : davialexandre
+  name        : Davi Alexandre
+  organization: CompuCorp
+
+- name        : David Tarrant
+  organization: Nubay Services
+
+- github      : davidjosephhayes
+  name        : David Hayes
+  organization: Black Brick Software
+
+- github      : davisagli
+  name        : David Glick
+  organization: Glick Software
+
+- github      : Dawnthorn
+  name        : Peter Haight
+  organization: Giant Rabbit
+
+- github      : dbw2bit
+
+- github      : dbwells
+  name        : Dan Wells
+  organization: Calvin Theological Seminary
+
+- name        : Dean Valentine
+  organization: National Democratic Institute
+
+- github      : deb1990
+  name        : Debarshi Bhaumik
+  organization: CompuCorp
+
+- github      : deepak-srivastava
+  name        : Deepak Srivastava
+
+- github      : dejan9393
+  name        : Dejan Lukic
+  organization: Community Builders
+
+- github      : demeritcowboy
+  name        : Dave D
+
+- name        : Dennis Gray
+
+- github      : dereklewis123
+  name        : Derek Lewis
+
+- github      : destrieux
+
+- github      : detsieber
+  name        : Detlev Sieber
+  organization: civiservice.de
+
+- github      : dev-allinappli
+  name        : dev ALL IN APPLI
+
+- github      : devappsoftware
+  organization: DevApp
+
+- github      : devarun
+  name        : Arun Singh
+
+- github      : devdavc
+  name        : David Cativo
+  organization: DevApp
+
+- github      : DieEinzigWahreWarsteinerin
+  name        : Evita Wagner
+  organization: ASMAC (American Society of Music Arrangers and Composers)
+
+- name        : Diego Viegas
+  organization: dotPro
+
+- name        : Dina London
+  organization: Jvillage Network
+
+- github      : djnatedagreat
+  name        : Nate Frank
+  organization: New York State Senate
+
+- github      : dkguru
+  organization: Jesper Angelo
+
+- github      : dlobo
+  name        : Donald Lobo
+
+- github      : don-alejandro-z
+
+- github      : dontub
+  name        : Dominic Tubach
+  organization: SYSTOPIA
+
+- github      : dptarrant
+  name        : Dave T
+
+- github      : dsnopek
+  name        : David Snopek
+  organization: myDropWizard
+
+- github      : dstorozhuk
+  name        : Dima
+  organization: iTech4Web
+
+- github      : dsuguy2007
+  name        : Tommy Sheppard
+
+- github      : duncan-s-white
+  name        : Duncan Stanley White
+
+- github      : dvhirst
+  name        : Donald Hirst
+
+- github      : dwoods-encircle
+  name        : Darren Woods
+  organization: enCircle Solutions Ltd.
+
+- github      : Eaiman
+  name        : Eaiman Shoshi
+
+- github      : edvanleeuwen
+  name        : Ed van Leeuwen
+  organization: Centrale Organisatie van Voetbal Scheidsrechters (COVS)
+
+- github      : edzelopez
+  name        : Edsel Lopez
+  organization: JMA Consulting
+
+- github      : eightiesguy
+  name        : Jonny Toomey
+
+- github      : eileenmcnaughton
+  name        : Eileen McNaughton
+  organization: Wikimedia Foundation
+
+- github      : ejegg
+  name        : Elliott Eggleston
+  organization: Wikimedia Foundation
+
+- github      : elcapo
+  name        : Carlos Capote
+
+- github      : Elennio
+  name        : Elennio Dec
+
+- github      : elinw
+
+- github      : elisseck
+  name        : Eli Lisseck
+  organization: Giant Rabbit
+
+- github      : encircle
+  name        : Darren Woods
+  organization: enCircle Solutions Ltd.
+
+- github      : erawat
+  name        : Erawat Chamanont
+
+- github      : ergonlogic
+  name        : Christopher Gervais
+  organization: Ergon Logic Enterprises
+
+- github      : ericfg
+  name        : Eric Goldhagen
+  organization: Openflows
+
+- github      : ErichBSchulz
+  name        : Erich Schulz
+
+- github      : ErikHommel
+  name        : Erik Hommel
+  organization: CiviCoop
+
+- github      : Erioldoesdesign
+  name        : Eriol Fox
+  organization: Third Sector Design
+
+- github      : esantanche
+  name        : Emanuele Santanchè
+
+- name        : Evan Chute
+
+- name        : Evan Summers
+  organization: National Democratic Institute
+
+- name        : F. M. Andrimont
+
+- github      : Fabian-SYSTOPIA
+  name        : Fabian Schuttenberg
+  organization: SYSTOPIA
+
+- name        : Fatih Ateş
+
+- name        : Fedor Khodkov
+
+- name        : Fen Labalme
+  organization: CivicActions
+
+- name        : Fernando Rodríguez
+  organization: Amnistía Internacional España
+
+- github      : fhs2qqp9ws-ux
+  name        : Nadaillac
+
+- github      : fkohrt
+  name        : Florian Kohrt
+
+- github      : fliespl
+  name        : Arkadiusz Rzadkowolski
+
+- github      : francescbassas
+  name        : Francesc Bassas i Bullich
+
+- github      : franslyml
+  name        : Fransly
+
+- github      : freeform-sg
+  name        : S.Gray
+  organization: Freeform Solutions
+
+- github      : freephile
+  name        : Greg Rundlett
+  organization: eQuality Technology
+
+- github      : Freewindrider
+
+- github      : gah242s
+  name        : Greg Harris
+  organization: Team Expansion
+
+- github      : galgeek
+  name        : Barbara Miller
+
+- github      : gareth-circle
+  name        : Gareth Hodgkinson
+  organization: Circle Interactive
+
+- github      : garethdylan361
+  name        : Gareth Small
+
+- github      : gboudrias
+  name        : Guillaume Boudrias
+  organization: Coop SymbioTIC
+
+- github      : gellweiler
+  name        : Sebastian Gellweiler
+  organization: craft-coders.de
+
+- github      : gemmapotaka
+  name        : Gemma Potaka
+  organization: Fuzion
+
+- github      : gibsonoliver
+
+- github      : ginkgofjg
+  name        : Frank Gómez
+  organization: Ginkgo Street Labs
+
+- github      : ginkgomzd
+  name        : Michael Z Daryabeygi
+  organization: Ginkgo Street Labs
+
+- github      : giovannidalmas1967
+  name        : Giovanni Dalmas
+
+- github      : gitressa
+
+- github      : gngn23
+  name        : Gerhard Weber
+  organization: civiservice.de
+
+- name        : Graham Smith
+  organization: Edinburgh College
+
+- github      : GreysonStalcup
+  name        : Greyson Stalcup
+
+- github      : grischard
+  name        : Guillaume Rischard
+
+- github      : guanhuan
+  name        : Guanhuan Chen
+  organization: CompuCorp
+
+- github      : GuillaumeSorel
+  name        : Guillaume Sorel
+  organization: GESTAD - gestad.fr
+
+- github      : Guydn
+
+- github      : guyiac
+  name        : Guy Iaccarino
+  organization: Greenleaf Advancement
+
+- github      : GValFr35
+
+- github      : h-c-c
+  name        : Peter Hartmann
+  organization: Hartmann Computer Consulting
+
+- github      : hansrossel
+  name        : Hans Rossel
+  organization: KOBA
+
+- github      : heitzjm
+  name        : Jean-Marie HEITZ
+  organization: Union des Eglises Protestantes d'Alsace et de Lorraine (Volunteer)
+
+- github      : herbdool
+  name        : Herb van den Dool
+  organization: Freeform Solutions
+
+- name        : Hershel Robinson
+  organization: CiviHosting
+
+- github      : highfalutin
+  name        : Noah Miller
+  organization: Lemniscus
+
+- github      : hoegrammer
+  name        : Naomi Rosenberg
+
+- name        : Holly Hanks
+  organization: AGH Strategies
+
+- github      : homotechsual
+  name        : Mikey O'Toole
+
+- github      : hosseinamin
+  name        : Hossein Amin
+
+- github      : howardshand
+  name        : Howard Shand
+  organization: The University of the West Indies
+
+- github      : HROliver
+  name        : Heather Oliver
+  organization: Red Hot Irons
+
+- name        : Hugo do Carmo
+
+- github      : IamDrowsy
+  name        : Albrecht Schmidt
+
+- github      : igorpavlov
+  name        : Igor Pavlov
+  organization: CompuCorp
+
+- github      : in2part
+
+- github      : ineffyble
+  name        : Effy Elden
+
+- github      : IProSoft
+  name        : Artur Śmigielski
+
+- github      : irenemeisel
+  name        : Irene Meisel
+
+- github      : irritatie
+  name        : Matthijs Keijser
+  organization: CiviCoop
+
+- github      : iswilson
+  name        : Ian Wilson
+  organization: Registered Nurses' Association of Ontario
+
+- github      : ivan-compucorp
+  name        : Ivan
+  organization: CompuCorp
+
+- github      : J0WI
+
+- github      : jaapjansma
+  name        : Jaap Jansma
+  organization: CiviCoop
+
+- github      : jackaponte
+  name        : Jack Aponte
+  organization: Palante Technology Cooperative
+
+- github      : jackgleeson
+  name        : Jack Gleeson
+  organization: Wikimedia Foundation
+
+- github      : jackrabbithanna
+  name        : Mark Hanna
+  organization: Skvare
+
+- github      : JacquesVanH
+
+- github      : JadeGaunt
+  name        : Jade Gaunt
+
+- name        : James van der Hoven
+
+- github      : JamesBugden314
+  name        : James Bugden
+
+- github      : jamie-tillman
+  name        : Jamie Tillman
+
+- github      : jamienovick
+  name        : Jamie Novick
+  organization: CompuCorp
+
+- name        : Jane Hanley
+  organization: AGH Strategies
+
+- github      : jaomalley
+
+- github      : javiya-rupal
+  name        : Rupal Javiya
+
+- github      : Jazz-Man
+  name        : JazzMan
+
+- github      : jboeke
+  name        : Jonathan Boeke
+  organization: Avietech
+
+- github      : jcorlew
+  name        : Josh Corlew
+  organization: AGH Strategies
+
+- github      : jensschuppe
+  name        : Jens Schuppe
+  organization: SYSTOPIA
+
+- github      : jernic
+  name        : Jeremy Nicholls
+  organization: SEN Magazine
+
+- github      : jeromelebleu
+  name        : Jérôme Lebleu
+
+- github      : jfilter
+  name        : Johannes Filter
+  organization: civico GmbH
+
+- github      : JGaunt
+  name        : Jade Gaunt
+  organization: GMCVO Databases
+
+- github      : jgillmanjr
+  name        : Jason Gillman Jr.
+  organization: Liquid Web, Inc.
+
+- github      : jgrygierek
+  name        : Jarek
+
+- github      : jitendrapurohit
+  name        : Jitendra Purohit
+  organization: Fuzion
+
+- github      : JKingsnorth
+  name        : John Kingsnorth
+
+- github      : jmacarthur98
+
+- github      : jmcclelland
+  name        : Jamie McClelland
+  organization: Progressive Technology Project
+
+- github      : jmcheung
+  name        : Jon-Man Cheung
+  organization: GMCVO Databases
+
+- github      : jmdh
+  name        : Dominic Hargreaves
+
+- github      : JO0st
+  name        : Joost Fock
+
+- github      : joannechester
+  name        : Joanne Chester
+
+- github      : joapta
+
+- github      : joels341
+  name        : Joel Stevens
+
+- github      : JoeMurray
+  name        : Joe Murray
+  organization: JMA Consulting
+
+- github      : jofranz
+  name        : Johannes Franz
+  organization: SYSTOPIA
+
+- github      : johanv
+  name        : Johan Vervloet
+
+- github      : johncronan
+  name        : John Kyle Cronan
+
+- github      : JohnFF
+  name        : John Kirk
+  organization: CiviFirst
+
+- github      : johntwyman
+  name        : John Twyman
+  organization: Australian Greens
+
+- github      : jonathandhn
+  name        : Jonathan Dahan
+
+- github      : jonesinator
+  name        : Aaron Jones
+
+- github      : jorich-2000
+  name        : Jonathan Richardson
+
+- github      : joseltorres
+  name        : Jose Torres
+  organization: Professional Exchange Service Corporation
+
+- github      : josephlacey
+  name        : Joseph Lacey
+
+- github      : joshgowans
+  name        : Josh Gowans
+  organization: CiviCRM
+
+- github      : jptillman
+
+- github      : JSProffitt
+  name        : Jeremy Proffitt
+  organization: Ezodesign
+
+- github      : jsuchogorska
+  name        : Joanna Suchogórska
+  organization: Future Processing
+
+- name        : Julia Koelsch
+  organization: Spry Digital
+
+- github      : JuanSartor
+  name        : Juan Ignacio Sartor
+
+- name        : Julian Libor
+
+- name        : Julie Hall
+  organization: Custom Websites to Go
+
+- github      : jusfreeman
+  name        : Justin Freeman
+  organization: Agileware
+
+- github      : justinmosier
+  name        : Justin Mosier
+  organization: Mosier Consulting
+
+- github      : jvos
+
+- github      : kainuk
+  name        : Klaas Eikelboom
+  organization: CiviCoop
+
+- github      : Kajakaran
+  name        : Kajakaran Balakrishnan
+  organization: Veda Consulting
+
+- github      : kapn1966
+  name        : Keith Nunn
+  organization: kapn*net Technology Services
+
+- github      : KarinG
+  name        : Karin Gerritsen
+  organization: Semper IT
+
+- github      : karthik-awebon
+  name        : Karthikeyan Balasubramanian
+  organization: Awebon Technologies
+
+- github      : kartik1000
+  name        : Kartik Kathuria
+
+- github      : kaspernowak
+  name        : Kasper Nowak
+  organization: NowaTech
+
+- github      : kcristiano
+  name        : Kevin Cristiano
+  organization: Tadpole Collective
+
+- github      : kenwest
+  name        : Ken West
+
+- github      : kerasai
+  name        : Will Long
+
+- github      : kernie
+  name        : Maarten Becker
+  organization: Ingenieurbüro Dr. Maarten Becker
+
+- github      : kewljuice
+  name        : Wouter Hechtermans
+  organization: Calibrate
+
+- github      : kgoess
+  name        : Kevin Goess
+
+- github      : khorporative
+  name        : Aivars
+
+- github      : kirk-circle
+  name        : Kirk Jackson
+  organization: Circle Interactive
+
+- github      : klevie
+  name        : Kevin Levie
+  organization: Levity
+
+- github      : kngs
+  name        : Karen Stevenson
+  organization: Greenleaf Advancement
+
+- github      : konadave
+  name        : David Reedy Jr
+  organization: Klangsoft
+
+- github      : kreynen
+  name        : Kevin Reynen
+
+- name        : Kristine Chan
+
+- github      : krisztin
+  name        : Christina
+
+- github      : kryptothesuperdog
+  name        : Andrew West
+  organization: British Humanist Association
+
+- github      : kurund
+  name        : Kurund Jalmi
+  organization: Third Sector Design
+
+- github      : kzalewski
+  name        : Ken Zalewski
+  organization: New York State Senate
+
+- github      : lalgwebdev
+  name        : Tony Maynard-Smith
+
+- name        : Larry Berger
+  organization: SLB Radio Productions
+
+- github      : larssandergreen
+  name        : Lars Sander-Green
+  organization: Wikimedia Foundation
+
+- github      : laryn
+  name        : Laryn Kragt Bakker
+  organization: CEDC
+
+- github      : laurynnlowe
+  name        : Laurynn Lowe
+
+- github      : lcdservices
+  name        : Brian Shaughnessy
+  organization: Lighthouse Consulting and Design
+
+- github      : Leanwebstart
+  name        : Serge Lachapelle
+
+- github      : lemacarl
+  name        : Carl Andrew Lema
+  organization: Kanzu Code
+
+- github      : lenajukna
+  name        : Lena Jukna
+  organization: SYSTOPIA
+
+- github      : Levi-70
+  name        : Levi.k
+
+- github      : liblogger
+  name        : Helen MacDonald
+  organization: Glasgow Women's Library
+
+- github      : liedekef
+  name        : Franky Van Liedekerke
+  organization: E-Dynamics
+
+- github      : lisandro-compucorp
+  name        : Lisandro
+  organization: CompuCorp
+
+- github      : litespeedmarc
+  name        : Marc Brazeau
+
+- name        : Lizz Trudeau
+  organization: Drupal Association
+
+- github      : loganbear
+  name        : Logan Bear
+  organization: DignityUSA
+
+- github      : lolaslade
+  name        : Lola Slade
+  organization: Freeform Solutions
+
+- name        : Lorenzo Ardizzone
+
+- github      : lsmithgo
+  name        : Lionel Smith-Gordon
+
+- github      : ltaliano
+  name        : Lisa Taliano
+  organization: National Urban League
+
+- github      : lucky091588
+
+- github      : lukasfelixkraft
+
+- github      : lunar-debian
+
+- name        : Lutz Frommberger
+
+- github      : lyyana
+  name        : Yuliyana Liyana
+  organization: Oxfam Germany
+
+- github      : madhavimalgaonkar
+  name        : Madhavi Malgaonkar
+  organization: OSSeed Technologies
+
+- github      : madsferak
+  name        : Mads Mitchell
+  organization: Humanism Scotland
+
+- name        : Madura Krishnamoorthy
+  organization: CompuCorp
+
+- github      : magnolia61
+  name        : Richard van Oosterhout
+
+- github      : maitrepylos
+  name        : Gérard Ernaelsten
+  organization: Formatux
+
+- name        : Manish Zope
+
+- github      : marcineqpol
+  name        : Marcin Lewandowski
+
+- github      : MarcMichalsky
+  name        : Marc Koch
+  organization: forumZFD
+
+- github      : marcusjwilson
+  name        : Marcus J Wilson
+  organization: Pooka & Co
+
+- github      : mariav0
+  name        : Maria Vogel
+  organization: civiservice.de
+
+- github      : mark-rodgers
+  name        : Mark Rodgers
+
+- github      : MarshCastle
+  name        : Martin Castle
+  organization: Circle Interactive
+
+- github      : martinh-pw
+  name        : Martin Hansen
+  organization: PeaceWorks Technology Solutions
+
+- github      : masetto
+  name        : Samuele Masetto
+  organization: PERORA SRL
+
+- github      : mathavanveda
+  name        : Mathavan Veeramuthu
+  organization: Veda Consulting
+
+- name        : Matt Allard
+  organization: City of Winnipeg, Manitoba
+
+- github      : Matt5K
+
+- github      : MattTrim1
+  name        : Matt Trim
+  organization: Circle Interactive
+
+- github      : mattwire
+  name        : Matthew Wire
+  organization: MJW Consulting
+
+- name        : Maureen Parks
+  organization: Minnesota Association of Veterinary Technicians
+
+- github      : maxtsero
+  name        : Max Tsero
+  organization: Atomic Development
+
+- github      : maynardsmith
+
+- github      : mc0e
+  name        : Andrew McNaughton
+
+- github      : mecachisenros
+  name        : Andrei Mondoc
+
+- github      : MegaphoneJon
+  name        : Jon Goldberg
+  organization: Megaphone Technology Consulting
+
+- github      : megaphonetech-dennis
+  name        : Dennis P. Osorio
+  organization: Megaphone Technology Consulting
+
+- github      : mepps
+  name        : Maggie Epps
+  organization: Wikimedia Foundation
+
+- github      : mfb
+  name        : Mark Burdett
+  organization: Electronic Frontier Foundation
+
+- github      : mflandorfer
+  organization: Greenpeace CEE
+
+- github      : mglaman
+  name        : Matt Glaman
+  organization: Bluehorn Digital
+
+- github      : mgribaudo
+  name        : Marcello Gribaudo
+
+- github      : mhurwicz
+  name        : Michael Hurwicz
+
+- github      : mi-kon
+  name        : Mike Kondrashin
+  organization: CompuCorp
+
+- name        : Michael Lueck
+  organization: Lueck Data Systems
+
+- github      : michaelmcandrew
+  name        : Michael McAndrew
+  organization: Third Sector Design
+
+- github      : michau
+  name        : Michal Mach
+  organization: Caltha
+
+- name        : Mick Collopy
+
+- github      : mickadoo
+  name        : Michael Devery
+  organization: CompuCorp
+
+- github      : midtsveen
+  name        : Erik Midtsveen
+
+- github      : mihaelmladenov
+  name        : Mihael Mladenov
+
+- github      : mikaweinstein
+  name        : Mika Weinstein
+  organization: AGH Strategies
+
+- github      : mikeybeck
+  name        : Mike Beck
+  organization: Fuzion
+
+- github      : MikeyMJCO
+  name        : Mikey O'Toole
+  organization: MJCO
+
+- name        : Milli Aje
+  organization: Debre-Genet Holy Trinity Ethiopian Orthodox Tewahedo Church
+
+- github      : MiltoxBeyond
+  name        : Milton Zurita
+
+- name        : Mirela Stanila
+  organization: CompuCorp
+
+- github      : MiyaNoctem
+  name        : Camilo Rodriguez
+  organization: CompuCorp
+
+- github      : mlutfy
+  name        : Mathieu Lutfy
+  organization: Coop SymbioTIC
+
+- github      : mmauroy
+  name        : Matthias de Mauroy
+  organization: CYIM
+
+- github      : mmyriam
+  organization: Coop SymbioTIC
+
+- github      : mohamedziada
+  name        : Mohamed Ziada
+
+- github      : mollux
+  name        : Mattias Michaux
+
+- github      : monishdeb
+  name        : Monish Deb
+  organization: JMA Consulting
+
+- github      : mountev
+  name        : Mountev Ltd
+  organization: Mountev Ltd
+
+- github      : mukeshcompucorp
+  name        : Mukesh Ram
+  organization: CompuCorp
+
+- github      : MundMBo
+  name        : Marvin Müller
+
+- github      : muniodiego
+  name        : Diego Muñio
+
+- github      : munkeywolf00
+  name        : David Cativo
+
+- github      : mwestergaard
+  name        : Mark Westergaard
+  organization: iXiam
+
+- github      : nathannaveen
+
+- github      : nbrettell
+  name        : Nathan Brettell
+
+- name        : Neil Zampella
+
+- github      : netzih
+
+- github      : nfreesto
+  name        : Nathan Freestone
+  organization: Giant Rabbit
+
+- github      : nganivet
+  name        : Nicolas Ganivet
+  organization: CiviDesk
+
+- github      : NicolasdRa
+  name        : Nicolás di Rago
+  organization: Supertemplates UG
+
+- github      : nielosz
+  name        : Niels Heinemann
+  organization: Kompetenzzentrum Technik-Diversity-Chancengleichheit
+
+- github      : n-as-in-nice
+  name        : Nina
+
+- github      : nirodaonline
+  name        : Miguel Almeida
+
+- github      : nishant-bhorodia
+  name        : Nishant Bhorodia
+
+- github      : nowszy
+  name        : Pawel Nowak
+
+- github      : octo-happiness
+  name        : Octo Happiness
+
+- github      : ogomez78
+  name        : Osvaldo Gomez
+  organization: Upleaf
+
+- github      : olayiwola-compucorp
+  name        : Olayiwola Odunsi
+  organization: Compuco
+
+- github      : olivierh65
+  name        : Olivier Hertrich
+
+- github      : omarabuhussein
+  name        : Omar Abu Hussein
+  organization: CompuCorp
+
+- github      : omarlopesino
+  name        : Omar Mohamad
+  organization: MetaDrop
+
+- github      : onlyjob
+  name        : Dmitry Smirnov
+
+- github      : otetard
+  name        : Olivier Tétard
+
+- name        : Owen Pearson
+  organization: Skylark Technology
+
+- github      : ozhamlet
+
+- github      : PassionateBytes
+  name        : Paul Bütof
+  organization: Passionate Bytes Solutions
+
+- name        : Patrick Corbett
+  organization: Redfin Solutions
+
+- github      : patricklam
+  name        : Patrick Lam
+  organization: University of Waterloo
+
+- name        : Paul Butler
+  organization: Hudson-Essex-Terraplane Club
+
+- name        : Paul Treadaway
+
+- github      : pbarmak
+  name        : Paul Barmak
+
+- github      : pbatroff
+  name        : Philipp Batroff
+  organization: SYSTOPIA
+
+- github      : pboling
+  name        : Peter Boling
+
+- github      : peetcreative
+  name        : Peter Klausing
+  organization: 5Knoten
+
+- github      : penguintrax
+  name        : Barbara Forbes-Lyons
+  organization: Lyons Digital Media
+
+- github      : petednz
+  name        : Peter Davis
+  organization: Fuzion
+
+- name        : Peter Bull
+
+- name        : Peter Petrik
+  organization: Skvare
+
+- github      : Peter-Reck
+
+- github      : peth-systopia
+  name        : Martin Peth
+  organization: SYSTOPIA
+
+- github      : pfigel
+  name        : Patrick Figel
+  organization: Greenpeace Central and Eastern Europe
+
+- github      : philmb
+  name        : Phil Morice Brubaker
+  organization: Just Hope
+
+- github      : philmck
+  name        : Phil McKerracher
+
+- github      : pillarsdotnet
+  name        : Bob Vincent
+
+- github      : pminf
+  name        : Philipp Michael
+  organization: Parlamentwatch e.V.
+
+- github      : pnbpss
+  name        : Panu Boonpromsook
+
+- github      : pokhiii
+  name        : Abhishek Pokhriyal
+  organization: ColoredCow
+
+- github      : powdevel
+  name        : Beto Aveiga
+  organization: PowDevel
+
+- github      : pradpnayak
+  name        : Pradeep Nayak
+  organization: Circle Interactive
+
+- github      : pratik-joshi
+  name        : Pratik Joshi
+
+- github      : pratikshad
+  name        : Pratiksha Dubey
+  organization: Web Access
+
+- github      : prondubuisi
+  name        : Onyemenam Ndubuisi
+
+- github      : PrzemyslawTabor
+  name        : Przemysław Tabor
+
+- github      : pzukowicz
+  name        : Patryk Żukowicz
+  organization: TechSoup
+
+- github      : quicksketch
+  name        : Nate Lampton
+  organization: Lullabot
+
+- github      : quimgil
+  name        : Quim Gil
+
+- github      : rafe-murray
+  name        : Rafe Murray
+  organization: JMA Consulting
+
+- github      : ranjit-git
+
+- github      : Rar9
+
+- name        : Rareș Pamfil
+
+- github      : rashedulislam
+  name        : Md Rashedul Islam
+  organization: Grype Digital Inc.
+
+- github      : rasmuswinter
+  name        : Rasmus Winter
+  organization: Outlandish
+
+- github      : RaulJMCD
+
+- github      : ray-wright
+  name        : Ray Wright
+
+- github      : rbaugh
+  name        : Richard Baugh
+
+- github      : redcuillin
+
+- github      : reecebenson
+  name        : Reece Benson
+  organization: Circle Interactive
+
+- name        : Renaee Churches
+  organization: Play Australia
+
+- github      : reneolivo
+  name        : René Olivo
+  organization: CompuCorp
+
+- github      : rennieh
+  name        : Rennie Harrison
+  organization: AGH Strategies
+
+- github      : revati90
+  name        : Revati Gawas
+  organization: OSSeed Technologies LLP
+
+- github      : RexAK
+  name        : Rex Keal
+
+- github      : rgilman
+  name        : Robert Gilman
+  organization: Context Institute
+
+- github      : RhiCircle
+  name        : Rhiannon Davies
+  organization: Circle Interactive
+
+- name        : Richard Edgar
+
+- github      : RisingOrange
+  name        : Jakub Fidler
+
+- github      : robbrandt
+  name        : Rob Brandt
+  organization: Botanical Society of America
+
+- github      : robertgarrigos
+  name        : Robert Garrigos
+
+- github      : robfenwickuk
+  name        : Robin Fenwick
+
+- github      : robinbowes
+  name        : Robin Bowes
+
+- name        : Robyn Perry
+  organization: Progressive Technology Project
+
+- github      : rohankatkar
+  name        : Rohan Katkar
+  organization: CiviCRM
+
+- github      : routinet
+  name        : Steve Binkowski
+
+- github      : rthouvenin
+  name        : Romain Thouvenin
+
+- github      : rtobias81
+  name        : Randy Tobias
+  organization: Technology & Beyond
+
+- github      : rubofvil
+  name        : Rubén Pineda
+  organization: iXiam
+
+- github      : ryanlrobinson
+  name        : Ryan L. Robinson
+
+- github      : RyanMorash
+  name        : Ryan Morash
+  organization: Tech Valley Center of Gravity
+
+- github      : sadashivdalvi
+  name        : Sadashiv
+  organization: Gokhalemethod
+
+- name        : Samuel Haskell
+
+- github      : samuelsov
+  name        : Samuel Vanhove
+  organization: Coop SymbioTIC
+
+- github      : SarahFG
+  name        : Sarah Farrell-Graham
+
+- github      : saurabhbatra96
+  name        : Saurabh Batra
+
+- github      : savionlee
+  name        : Savion Lee
+
+- github      : scardinius
+  name        : Tomasz Pietrzkowski
+  organization: Caltha
+
+- github      : scoobird
+  name        : Morgan Robinson
+  organization: Palante Technology Cooperative
+
+- github      : sdoijad
+  name        : Sachin Doijad
+  organization: Skvare
+
+- github      : sdragnev
+  name        : Stan Dragnev
+
+- github      : seamuslee001
+  name        : Seamus Lee
+  organization: JMA Consulting
+
+- name        : Sean Prónay
+  organization: Apple Street Market
+
+- github      : seanmadsen
+  name        : Sean Madsen
+  organization: Left Join Labs
+
+- github      : sebalis
+  name        : Sebastian Lisken
+  organization: civiservice.de
+
+- github      : semseysandor
+  name        : Sandor Semsey
+  organization: Reflexive Communications
+
+- github      : shahrukh-compuco
+  name        : Muhammad Shahrukh
+  organization: CompuCo
+
+- name        : Shailesh Lende
+
+- github      : shaneonabike
+  name        : Shane Bill
+  organization: Coop SymbioTIC
+
+- github      : sharique
+  name        : Sharique Ahmed Farooqui
+
+- name        : Sheila Burkett
+  organization: Spry Digital
+
+- name        : Shira Miller
+
+- github      : shitijg
+  name        : Shitij Gugnani
+  organization: CompuCorp
+
+- github      : simonjohnparker
+  name        : Simon John Parker
+
+- github      : Sinjinsmiley
+  name        : Simon East
+  organization: North Essex Heritage
+
+- github      : Sjord
+  name        : Sjoerd Langkemper
+
+- github      : sluc23
+  name        : Luciano Spiegel
+  organization: iXiam
+
+- github      : smaen123
+  organization: Kilakwa Associates
+
+- name        : small biz
+
+- github      : spalmstr
+  name        : Stephen Palmstrom
+
+- github      : spencerbrooks
+  name        : Spencer Brooks
+  organization: Brooks Digital
+
+- github      : sqweets
+  name        : Ellen Hendricks
+  organization: Spry Digital
+
+- github      : StefanoBrandimarte
+
+- github      : stesi561
+  name        : Luke Stewart
+  organization: Fuzion
+
+- github      : stevekessler
+  name        : Steve Kessler
+  organization: CiviDesk
+
+- name        : Stevel
+
+- github      : StijnVanhandsaeme
+
+- github      : stoob
+  name        : Stuart Gaston
+  organization: Korlon
+
+- name        : Stuart Parker
+
+- github      : stuart897
+  name        : Stuart
+  organization: NIAB
+
+- github      : sunilpawar
+  name        : Sunil Pawar
+  organization: Skvare
+
+- github      : sunnycs121
+  name        : Hassan Farooq
+  organization: BackOffice Thinking
+
+- github      : sushant-cividesk
+
+- github      : sushantpaste
+  name        : Sushant Paste
+  organization: OSSeed Technologies LLP
+
+- github      : swastikpareek
+  name        : Swastik Pareek
+  organization: QED42
+
+- github      : systopia
+  name        : SYSTOPIA
+  organization: SYSTOPIA
+
+- github      : syxys1
+  name        : Sylvain Plante
+
+- github      : tacman
+  name        : Tac Tacelosky
+  organization: Survos
+
+- github      : tamarmeir
+  name        : Tamar Meir
+  organization: Forest CRM Consulting
+
+- github      : tanyabouman
+  name        : Tanya Bouman
+
+- github      : tapashdatta
+
+- github      : tarunnjoshi
+  name        : Tarun Joshi
+  organization: Colored Cow
+
+- github      : tbember
+  name        : Tiago Bember
+  organization: Giant Rabbit
+
+- github      : TBSliver
+  name        : Tom Bloor
+
+- github      : technomaz
+  name        : Mark
+
+- name        : Thomas Bacon
+
+- github      : thomst
+  name        : Thomas Leichtfuss
+  organization: SYSTOPIA
+
+- github      : thoni56
+  name        : Thomas Nilefalk
+  organization: Responsive Development Technologies
+
+- github      : tiotsop01
+  name        : Tiotsop Gerest
+
+- github      : tmannell
+  name        : Thomas Mannell
+  organization: Registered Nurses' Association of Ontario
+
+- github      : tobiaslounsbury
+  name        : Tobias Lounsbury
+
+- github      : TobiasVoigt
+  name        : Tobias Voigt
+  organization: civiservice.de
+
+- github      : Toby-fz
+  name        : Toby Messerli
+  organization: Fuzion
+
+- github      : tommybobo
+  name        : Tommy Bobo
+  organization: AGH Strategies
+
+- github      : TomRosenbloom
+  name        : Tom Rosenbloom
+
+- github      : torrance
+  name        : Torrance Hodgson
+
+- github      : totten
+  name        : Tim Otten
+  organization: CiviCRM
+
+- github      : tpokorra
+  name        : Timotheus Pokorra
+  organization: Hostsharing eG
+
+- github      : trakos
+  name        : Piotr Stankowski
+
+- github      : tresero
+  name        : Jon Griffin
+
+- github      : triprems
+  name        : William Rems
+  organization: University of Hawaii at Manoa - Center on Disability Studies
+
+- name        : Troy Mumm
+  organization: Third Sun
+
+- github      : tschuettler
+  name        : Thomas Schüttler
+  organization: Oxfam Germany
+
+- github      : tttp
+  name        : Xavier Dutoit
+  organization: Tech To The People
+
+- github      : tunbola
+  name        : Tunbola Ogunwande
+  organization: Timbsoft Technologies
+
+- github      : twocs
+  name        : Tom Anderson
+  organization: Flinders University of South Australia
+
+- github      : twomice
+  name        : Allen Shaw
+  organization: Joinery
+
+- github      : TychoSchottelius
+  name        : Tycho Schottelius
+  organization: SYSTOPIA
+
+- github      : ufundo
+  name        : Benjamin W
+
+- github      : universalhandle
+  name        : Frank J. Gómez
+
+- github      : upperholme
+  name        : Graham Mitchell
+  organization: MC3
+
+- github      : urlisse
+  name        : Stéphane Lussier
+  organization: Coop SymbioTIC
+
+- github      : UshaMakoa
+  name        : Usha F. Matisson
+  organization: Makoa
+
+- github      : ustramooner
+  name        : Ben van Klinken
+
+- github      : vakeesan26
+  name        : Vakees K
+
+- github      : valfr35
+  name        : Valéry Gouleau
+
+- github      : VangelisP
+  name        : Vangelis Pantazis
+  organization: iXiam
+
+- github      : varshith
+  name        : Vinu Varshith Sekar
+  organization: CompuCorp
+
+- github      : VasanthaKaje
+  name        : Vasantha Kaje
+
+- github      : vedantrathore
+  name        : Vedant Rathore
+
+- github      : Vgratioulet
+  name        : Véronique Gratioulet
+  organization: ATD Fourth World
+
+- github      : vikaskumar14786
+  name        : Vikas Kumar
+
+- github      : vingle
+  name        : Nicol Wistreich
+
+- github      : vinugawade
+  name        : Vinay Gawade
+  organization: OSSeed Technologies LLP
+
+- github      : vinuvarshith
+  name        : Vinu Varshith Sekar
+  organization: CompuCorp
+
+- github      : vitius1
+  name        : Vít Maňásek
+  organization: KAM z.s.
+
+- github      : volkjohn
+  name        : John Volk
+  organization: Youth Apostles Institute
+
+- github      : vurt2
+  name        : Martin Correll
+  organization: civiservice.de
+
+- github      : waddyvic
+  name        : Victor Huang
+
+- github      : wadelson
+  name        : Adelson
+  organization: Webstanz
+
+- github      : wannesderoy
+  name        : Wannes De Roy
+  organization: Calibrate
+
+- github      : wdecraene
+  organization: Wim De Craene
+
+- github      : webmaster-cses-org-uk
+  name        : Adam Wood
+  organization: CSES (Chelmsford Science and Engineering Society)
+
+- github      : WebmasterBouclier
+
+- github      : websiteexpress
+  name        : James Forbes Keir
+  organization: Website Express
+
+- github      : wikimediaWfan
+  name        : Wenjun Fan
+  organization: Wikimedia Foundation
+
+- name        : William Gordon
+  organization: British Humanist Association
+
+- github      : wintermoor
+  name        : Torben Bertram
+  organization: civiservice.de GmbH
+
+- github      : wmortada
+  name        : William Mortada
+  organization: Third Sector Design
+
+- github      : wyde22
+  name        : dewy
+  organization: OPEN
+
+- github      : xavi-xaloc
+
+- github      : xurizaemon
+  name        : Chris Burgess
+
+- github      : yaazkal
+  name        : Juan David Hurtado G.
+
+- github      : yashodha
+  name        : Yashodha Chaku
+  organization: CiviDesk
+
+- github      : YesusHDS
+
+- github      : yf-zhou
+  name        : Yifei Zhou
+  organization: JMA Consulting
+
+- github      : yogesh-compuco
+  name        : Yogesh Pawar
+  organization: Compuco
+
+- github      : yorkshirerose
+  name        : Rose
+  organization: Ruza Solutions
+
+- github      : yurg
+
+- github      : ziljah

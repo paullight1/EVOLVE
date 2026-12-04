@@ -1,0 +1,33 @@
+{
+  "id": "orpm",
+  "directory": "products/rent/source",
+  "repository": "https://github.com/bigprof-software/online-rental-property-manager",
+  "ref": "v26.13",
+  "commit": "20d0209edadc945eb708f5f2c2748ff86f68d3aa",
+  "license": "MIT",
+  "provenance": "products/rent/UPSTREAM.json",
+  "import_scope": "new_snapshot",
+  "license_files": {
+    "LICENSE": "e25a43a7175c42eef3886f3d64d97dc89893a76da293a095b308f062c7f4e6dc"
+  },
+  "upstream_tracked_files": 586,
+  "tracked_file_list": "catalog/upstream-files/orpm.json.gz",
+  "tracked_file_list_sha256": "a7cd878ead1251e5c0120dafd7ac943e7989f3daf7a579c444a20d763d772430",
+  "branding_changes": [
+    {
+      "path": "app/definitions.php",
+      "before_sha256": "20baed5fc93b8b77f656331429bf4941cc81b4d20de1bce9babb0f47b9b23d67",
+      "after_sha256": "e5a01bf378f7b2b45f98d76dc6c376e3d9aa71dd34ffbc4429684a282a7735c3"
+    },
+    {
+      "path": "app/header.php",
+      "before_sha256": "d499e07bd972370add10d41256df1bd029eb1a07a0438c51543195b1851694a4",
+      "after_sha256": "79b518d4c71fc45376ea9075bf4f44abec9100795c74cb409e9575598b0ede4d"
+    }
+  ],
+  "validation": {
+    "source_inventory": "all tracked non-gitlink paths retained",
+    "license_hashes": "unchanged",
+    "runtime": "not executed"
+  }
+}

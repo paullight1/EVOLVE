@@ -15,6 +15,9 @@ ROOT = Path(__file__).resolve().parents[2]
 PROFILES = ROOT / "products/_frappe/evolve_branding/evolve_branding/profiles.json"
 SOURCES = {
     "erpnext": "foundations/frappe/erpnext",
+    "lending": "foundations/frappe/lending",
+    "nigeria_compliance_via_digitax": "products/invoice/digitax",
+    "exim": "products/trade/exim",
     "hrms": "foundations/frappe/hrms",
     "crm": "foundations/frappe/crm",
     "education": "foundations/frappe/education",

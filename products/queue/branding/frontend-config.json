@@ -1,0 +1,8 @@
+{
+  "@openmrs/esm-service-queues-app": {
+    "dashboardTitle": {
+      "key": "evolveQueue",
+      "value": "Evolve Queue"
+    }
+  }
+}

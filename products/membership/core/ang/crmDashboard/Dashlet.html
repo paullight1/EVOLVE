@@ -1,0 +1,19 @@
+<div class="crm-dashlet-actions" ng-if="!$ctrl.isFullscreen">
+  <a href title="{{:: ts('Refresh') }}" ng-click="$ctrl.forceRefresh()" role="button" aria-label="{{:: ts('Refresh') }}">
+    <i class="crm-i fa-refresh" role="img" aria-hidden="true"></i>
+  </a>
+  <a href title="{{:: ts('View fullscreen') }}" ng-click="$ctrl.fullscreen()" role="button" aria-label="{{:: ts('View fullscreen') }}">
+    <i class="crm-i fa-expand" role="img" aria-hidden="true"></i>
+  </a>
+  <a href title="{{:: ts('Remove from dashboard') }}" ng-click="$ctrl.remove()" role="button" aria-label="{{:: ts('Remove from dashboard') }}">
+    <i class="crm-i fa-times" role="img" aria-hidden="true"></i>
+  </a>
+</div>
+<details class="crm-accordion-bold" ng-open="$ctrl.isOpen()" ng-on-toggle="$ctrl.onToggle($event)">
+  <summary class="crm-dashlet-header" ng-hide="$ctrl.isFullscreen">
+    <h3>{{:: $ctrl.dashlet.label }}</h3>
+  </summary>
+  <div class="crm-accordion-body crm-dashlet-content">
+    <form ng-if="$ctrl.dashlet.directive" ng-include="'~/crmDashboard/directives/' + $ctrl.dashlet.directive + '.html'"></form>
+  </div>
+</details>

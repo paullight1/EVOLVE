@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "id": "trade",
+  "catalog_id": "evolvetrade",
+  "display_name": "Evolve Trade",
+  "profile": "trade",
+  "foundation": "frappe-v16",
+  "applications": [
+    "erpnext",
+    "exim",
+    "evolve_branding"
+  ],
+  "source_paths": [
+    "foundations/frappe/frappe",
+    "foundations/frappe/erpnext",
+    "products/trade/exim",
+    "products/_frappe/evolve_branding"
+  ],
+  "branding_app": "evolve_branding",
+  "entry_path": "/app/exim",
+  "readiness": "source-imported; Nigerian trade localization and workflow acceptance pending",
+  "acceptance_gate": "Replace India-specific assumptions with verified Nigerian customs, FX, port and clearing-agent workflows. No live customs-system connector is supplied."
+}

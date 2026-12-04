@@ -1,0 +1,17 @@
+{% extends "base-apply.html" %}
+{% load i18n %}
+{% block title %}{% trans "Reset password" %}{% endblock %}
+
+{% block hero %}
+    <c-hero>
+        <c-hero.header title="{% trans 'Password change successful' %}" />
+    </c-hero>
+{% endblock %}
+
+{% block content %}
+    <div class="mt-6 w-full max-w-2xl">
+        <p>
+            <a href="{% url 'users:login' %}">{% trans "Log in" %}</a>
+        </p>
+    </div>
+{% endblock %}

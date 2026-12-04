@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-04",
+  "product_id": "evolverent",
+  "checks": [
+    {
+      "check": "Original tracked non-gitlink source paths retained",
+      "result": "passed",
+      "file_count": 586
+    },
+    {
+      "check": "Upstream licence/notice SHA-256s unchanged",
+      "result": "passed"
+    },
+    {
+      "check": "Product SVG XML syntax",
+      "result": "passed"
+    },
+    {
+      "path": "app/definitions.php",
+      "check": "PHP parser syntax (not runtime execution)",
+      "result": "passed"
+    },
+    {
+      "path": "app/header.php",
+      "check": "PHP parser syntax (not runtime execution)",
+      "result": "passed"
+    }
+  ],
+  "limitations": [
+    "Application dependency installation, database startup/migrations, browser rendering and end-to-end business workflows were not executed.",
+    "Successful source and syntax checks do not establish production readiness."
+  ]
+}

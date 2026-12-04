@@ -1,0 +1,17 @@
+{
+  "id": "openmrs-queue",
+  "directory": "products/queue/backend",
+  "repository": "https://github.com/openmrs/openmrs-module-queue",
+  "ref": "main (snapshot)",
+  "commit": "9377a74baea4c71a5232f81e5cdee812961bbd47",
+  "license": "MPL-2.0 with Healthcare Disclaimer",
+  "provenance": "products/queue/backend/UPSTREAM.json",
+  "import_scope": "new_snapshot",
+  "license_files": {
+    "license-header.txt": "63e1ff5fd9ffa49cd5d97eca86e4c12db491f4adf93c955c2486e633c70505e9"
+  },
+  "upstream_tracked_files": 123,
+  "tracked_file_list": "catalog/upstream-files/openmrs-queue.json.gz",
+  "tracked_file_list_sha256": "f44ac7fc179d61716bdd1466cb34438abb7b08723bf3bd5c4b5a5c737dc91462",
+  "local_modifications": []
+}

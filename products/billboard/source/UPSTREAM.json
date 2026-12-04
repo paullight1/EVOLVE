@@ -1,0 +1,17 @@
+{
+  "id": "xibo",
+  "directory": "products/billboard/source",
+  "repository": "https://github.com/xibosignage/xibo-cms",
+  "ref": "2026.11.88",
+  "commit": "631c04d0cf4ac9a092f183e167c46f1182a98d45",
+  "license": "AGPL-3.0-or-later",
+  "provenance": "products/billboard/source/UPSTREAM.json",
+  "import_scope": "new_snapshot",
+  "license_files": {
+    "LICENSE": "884b434957ba6883119590d1ce497fd444a9c8b7030b6efc4de825401c6725bf"
+  },
+  "upstream_tracked_files": 3467,
+  "tracked_file_list": "catalog/upstream-files/xibo.json.gz",
+  "tracked_file_list_sha256": "d618cabb2bfb726a4fdbd4344c904af1af60aa9e59e40ecd5bad42549aa5b56f",
+  "local_modifications": []
+}

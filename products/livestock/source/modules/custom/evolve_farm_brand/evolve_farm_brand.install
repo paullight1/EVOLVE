@@ -1,0 +1,17 @@
+<?php
+/**
+ * @file
+ * Evolve identity for farmOS. SPDX-License-Identifier: GPL-2.0-or-later
+ */
+declare(strict_types=1);
+/** Implements hook_install(). */
+function evolve_farm_brand_install() {
+  $config = \Drupal::configFactory();
+  $config->getEditable('system.site')->set('name', 'Evolve Livestock')->save();
+  $config->getEditable('system.date')->set('timezone.default', 'Africa/Lagos')->set('country.default', 'NG')->save();
+  $path = \Drupal::service('extension.list.module')->getPath('evolve_farm_brand');
+  $config->getEditable('gin.settings')
+    ->set('logo.use_default', FALSE)->set('logo.path', $path . '/logo.svg')
+    ->set('favicon.use_default', FALSE)->set('favicon.path', $path . '/icon.svg')
+    ->set('preset_accent_color', 'custom')->set('accent_color', '#087443')->save();
+}

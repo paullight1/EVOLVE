@@ -1,0 +1,5 @@
+/* Evolve presentation extension; no upstream attribution is hidden. */
+#crm-container #evolve-membership-brand { background: #F1F8F3; border-bottom: 3px solid #087443; padding: 14px 18px; margin-bottom: 18px; }
+#crm-container #evolve-membership-brand img { max-width: 100%; object-fit: contain; object-position: left; }
+#crm-container a.crm-button, #crm-container .crm-button input, #crm-container .btn-primary { background-color: #087443; border-color: #087443; color: #FFFFFF; }
+#crm-container a.crm-button:hover, #crm-container .btn-primary:hover { background-color: #065C35; border-color: #065C35; }

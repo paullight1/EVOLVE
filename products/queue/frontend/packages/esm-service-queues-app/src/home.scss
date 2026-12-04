@@ -1,0 +1,19 @@
+@use '@carbon/layout';
+@use '@openmrs/esm-styleguide/src/vars' as *;
+
+.tabList {
+  padding: 0;
+  background-color: $ui-background;
+}
+
+.tab {
+  min-width: 8.875rem;
+}
+
+.tabPanel {
+  padding: layout.$spacing-05 0 0;
+}
+
+.tabPanel > *:first-child {
+  margin-top: 0;
+}

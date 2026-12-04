@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "franchise",
+  "catalog_id": "evolvefranchise",
+  "display_name": "Evolve Franchise",
+  "profile": "franchise",
+  "foundation": "frappe-v16",
+  "applications": [
+    "erpnext",
+    "evolve_branding"
+  ],
+  "source_paths": [
+    "foundations/frappe/frappe",
+    "foundations/frappe/erpnext",
+    "products/_frappe/evolve_branding"
+  ],
+  "branding_app": "evolve_branding",
+  "entry_path": "/app/company",
+  "readiness": "shared ERP foundation; dedicated franchise contract and royalty workflows pending",
+  "acceptance_gate": "Franchise contracts, royalties, territorial rules, franchisee isolation and group reporting require configuration or development."
+}

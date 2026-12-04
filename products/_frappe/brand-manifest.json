@@ -174,6 +174,188 @@
       ],
       "status": "source-imported; runtime setup and acceptance pending",
       "catalog_id": "evolvemanufacturing"
+    },
+    {
+      "product": "maintenance",
+      "name": "Evolve Maintenance",
+      "profile_file": "products/maintenance/profile.json",
+      "brand_runtime": [
+        "Frappe boot app rail",
+        "website/login identity",
+        "navbar logo",
+        "document title/favicon",
+        "Evolve CSS"
+      ],
+      "status": "configured foundation; CMMS-specific work-order and mobile workflows require acceptance",
+      "catalog_id": "evolvemaintenance"
+    },
+    {
+      "product": "waste",
+      "name": "Evolve Waste",
+      "profile_file": "products/waste/profile.json",
+      "brand_runtime": [
+        "Frappe boot app rail",
+        "website/login identity",
+        "navbar logo",
+        "document title/favicon",
+        "Evolve CSS"
+      ],
+      "status": "foundation only; dedicated waste collection workflows not implemented",
+      "catalog_id": "evolvewaste"
+    },
+    {
+      "product": "funeral",
+      "name": "Evolve Funeral",
+      "profile_file": "products/funeral/profile.json",
+      "brand_runtime": [
+        "Frappe boot app rail",
+        "website/login identity",
+        "navbar logo",
+        "document title/favicon",
+        "Evolve CSS"
+      ],
+      "status": "foundation only; no complete funeral-management upstream identified",
+      "catalog_id": "evolvefuneral"
+    },
+    {
+      "product": "mortuary",
+      "name": "Evolve Mortuary",
+      "profile_file": "products/mortuary/profile.json",
+      "brand_runtime": [
+        "Frappe boot app rail",
+        "website/login identity",
+        "navbar logo",
+        "document title/favicon",
+        "Evolve CSS"
+      ],
+      "status": "foundation only; mortuary operational and clinical workflows not implemented",
+      "catalog_id": "evolvemortuary"
+    },
+    {
+      "product": "water",
+      "name": "Evolve Water",
+      "profile_file": "products/water/profile.json",
+      "brand_runtime": [
+        "Frappe boot app rail",
+        "website/login identity",
+        "navbar logo",
+        "document title/favicon",
+        "Evolve CSS"
+      ],
+      "status": "configured manufacturing foundation; water-production workflow acceptance pending",
+      "catalog_id": "evolvewater"
+    },
+    {
+      "product": "equipment",
+      "name": "Evolve Equipment",
+      "profile_file": "products/equipment/profile.json",
+      "brand_runtime": [
+        "Frappe boot app rail",
+        "website/login identity",
+        "navbar logo",
+        "document title/favicon",
+        "Evolve CSS"
+      ],
+      "status": "source-imported; equipment-specific setup and acceptance pending",
+      "catalog_id": "evolveequipment"
+    },
+    {
+      "product": "attendance",
+      "name": "Evolve Attendance",
+      "profile_file": "products/attendance/profile.json",
+      "brand_runtime": [
+        "Frappe boot app rail",
+        "website/login identity",
+        "navbar logo",
+        "document title/favicon",
+        "Evolve CSS"
+      ],
+      "status": "source-imported; device integration and attendance acceptance pending",
+      "catalog_id": "evolveattendance"
+    },
+    {
+      "product": "guard",
+      "name": "Evolve Guard",
+      "profile_file": "products/guard/profile.json",
+      "brand_runtime": [
+        "Frappe boot app rail",
+        "website/login identity",
+        "navbar logo",
+        "document title/favicon",
+        "Evolve CSS"
+      ],
+      "status": "foundation only; dedicated guard dispatch and patrol workflows not implemented",
+      "catalog_id": "evolveguard"
+    },
+    {
+      "product": "collections",
+      "name": "Evolve Collections",
+      "profile_file": "products/collections/profile.json",
+      "brand_runtime": [
+        "Frappe boot app rail",
+        "website/login identity",
+        "navbar logo",
+        "document title/favicon",
+        "Evolve CSS"
+      ],
+      "status": "source-imported; lending/collection workflow acceptance pending",
+      "catalog_id": "evolvecollections"
+    },
+    {
+      "product": "franchise",
+      "name": "Evolve Franchise",
+      "profile_file": "products/franchise/profile.json",
+      "brand_runtime": [
+        "Frappe boot app rail",
+        "website/login identity",
+        "navbar logo",
+        "document title/favicon",
+        "Evolve CSS"
+      ],
+      "status": "shared ERP foundation; dedicated franchise contract and royalty workflows pending",
+      "catalog_id": "evolvefranchise"
+    },
+    {
+      "product": "quality",
+      "name": "Evolve Quality",
+      "profile_file": "products/quality/profile.json",
+      "brand_runtime": [
+        "Frappe boot app rail",
+        "website/login identity",
+        "navbar logo",
+        "document title/favicon",
+        "Evolve CSS"
+      ],
+      "status": "source-imported; manufacturing quality workflow acceptance pending",
+      "catalog_id": "evolvequality"
+    },
+    {
+      "product": "invoice",
+      "name": "Evolve Invoice",
+      "profile_file": "products/invoice/profile.json",
+      "brand_runtime": [
+        "Frappe boot app rail",
+        "website/login identity",
+        "navbar logo",
+        "document title/favicon",
+        "Evolve CSS"
+      ],
+      "status": "source-imported; provider onboarding and compliance acceptance pending",
+      "catalog_id": "evolveinvoice"
+    },
+    {
+      "product": "trade",
+      "name": "Evolve Trade",
+      "profile_file": "products/trade/profile.json",
+      "brand_runtime": [
+        "Frappe boot app rail",
+        "website/login identity",
+        "navbar logo",
+        "document title/favicon",
+        "Evolve CSS"
+      ],
+      "status": "source-imported; Nigerian trade localization and workflow acceptance pending",
+      "catalog_id": "evolvetrade"
     }
   ]
 }

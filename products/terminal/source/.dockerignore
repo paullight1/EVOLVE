@@ -1,0 +1,10 @@
+target/
+node_modules/
+packages/
+apps/
+docs/
+deploy/
+.git/
+.github/
+*.md
+assets/

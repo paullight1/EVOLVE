@@ -1,0 +1,23 @@
+@use '@carbon/layout';
+@use '@openmrs/esm-styleguide/src/vars' as *;
+
+.appointmentList {
+  margin: layout.$spacing-05;
+
+  & > div {
+    background-color: $ui-02;
+  }
+}
+
+.tabs {
+  grid-column: span 2;
+}
+
+.tab {
+  min-width: 12rem;
+}
+
+.tabPanel {
+  padding: 0;
+  margin: layout.$spacing-05;
+}

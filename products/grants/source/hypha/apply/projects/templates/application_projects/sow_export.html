@@ -1,0 +1,16 @@
+{% extends "base-pdf.html" %}
+{% load i18n %}
+
+{% block content %}
+    <h1>{{ org_name }} {% trans "Scope of Work" %}</h1>
+    <p><b>{% trans "Project title" %}</b>: <a href="{{ project_link }}">{{ title }}</a></p>
+    <p><b>{% trans "Project ID" %}</b>: {{ id }}</p>
+
+    <hr>
+
+    <!-- SOW fields data in paragraph format-->
+    {% for field_name, field_value in sow_data.items %}
+        <p><b>{{ field_name }}</b></p>
+        <p>{{ field_value|safe|default:"-" }}</p>
+    {% endfor %}
+{% endblock %}

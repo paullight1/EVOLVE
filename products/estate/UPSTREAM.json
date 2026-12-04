@@ -1,0 +1,205 @@
+{
+  "id": "condo",
+  "directory": "products/estate/source",
+  "repository": "https://github.com/open-condo-software/condo",
+  "ref": "release-v5.36.3",
+  "commit": "c4a8779fdf64da1f835e8957ce2f9a1b46f54b9a",
+  "license": "MIT",
+  "provenance": "products/estate/UPSTREAM.json",
+  "import_scope": "new_snapshot",
+  "license_files": {
+    "LICENSE": "1c5b2ed60b78bd2e22059a00585fbc0394980bf664c610e533bf87b5d13cb16b"
+  },
+  "upstream_tracked_files": 6260,
+  "tracked_file_list": "catalog/upstream-files/condo.json.gz",
+  "tracked_file_list_sha256": "e87c0a67c38478e78d10bccc2dce38b70e567452f270be3d33ad0f7b19c7be19",
+  "unexpanded_submodules": {
+    ".helm": {
+      "url": "../infrastructure-condo.git",
+      "commit": "feb23beb11c8c790f1fa2ab2124b998776872322",
+      "reason": "Separate upstream extension/infrastructure repository; not included in the imported core snapshot or claimed as delivered functionality."
+    },
+    "apps/accruals-gateway": {
+      "url": "git@github.com:open-condo-software/condo-accruals-gateway.git",
+      "commit": "047127295e448672f664a43b24af589852874d64",
+      "reason": "Separate upstream extension/infrastructure repository; not included in the imported core snapshot or claimed as delivered functionality."
+    },
+    "apps/announcements": {
+      "url": "git@github.com:open-condo-software/condo-announcements.git",
+      "commit": "6e92bbd50e34733ac3fe814043eca71e9c2cb65c",
+      "reason": "Separate upstream extension/infrastructure repository; not included in the imported core snapshot or claimed as delivered functionality."
+    },
+    "apps/asterisk-bot": {
+      "url": "git@github.com:open-condo-software/condo-asterisk-bot.git",
+      "commit": "36cb6735e5704b4034501ea4a0426063679dcf64",
+      "reason": "Separate upstream extension/infrastructure repository; not included in the imported core snapshot or claimed as delivered functionality."
+    },
+    "apps/b2b-payments-gateway": {
+      "url": "git@github.com:open-condo-software/condo-b2b-payments-gateway.git",
+      "commit": "7e15ffea802cf8840956afb91c6b1431a15f8808",
+      "reason": "Separate upstream extension/infrastructure repository; not included in the imported core snapshot or claimed as delivered functionality."
+    },
+    "apps/billing-connector": {
+      "url": "git@github.com:open-condo-software/condo-billing-connector.git",
+      "commit": "b75ffa56530deae9203a5e40f48c67b8c0172673",
+      "reason": "Separate upstream extension/infrastructure repository; not included in the imported core snapshot or claimed as delivered functionality."
+    },
+    "apps/callcenter": {
+      "url": "git@github.com:open-condo-software/condo-callcenter.git",
+      "commit": "7c1070e9bf3fdde5f7dca36e7cb05927d9dc0bcf",
+      "reason": "Separate upstream extension/infrastructure repository; not included in the imported core snapshot or claimed as delivered functionality."
+    },
+    "apps/classifiers-api": {
+      "url": "git@github.com:open-condo-software/condo-classifiers-api.git",
+      "commit": "ca7f767ac1b2e54430eb5073508f42ffb19127b8",
+      "reason": "Separate upstream extension/infrastructure repository; not included in the imported core snapshot or claimed as delivered functionality."
+    },
+    "apps/debt-management": {
+      "url": "git@github.com:open-condo-software/condo-debt-management.git",
+      "commit": "fc188bb22395b257f222ccc54ac9ae018bdedcc8",
+      "reason": "Separate upstream extension/infrastructure repository; not included in the imported core snapshot or claimed as delivered functionality."
+    },
+    "apps/documents": {
+      "url": "git@github.com:open-condo-software/condo-documents.git",
+      "commit": "3838ee924176cc8f96a3c33987ed73a5a3cb5b08",
+      "reason": "Separate upstream extension/infrastructure repository; not included in the imported core snapshot or claimed as delivered functionality."
+    },
+    "apps/ecom-gateway": {
+      "url": "git@github.com:open-condo-software/condo-ecom-gateway.git",
+      "commit": "e98c3fdb5ac74fc3ed6a2c31feca2d6b2eb09add",
+      "reason": "Separate upstream extension/infrastructure repository; not included in the imported core snapshot or claimed as delivered functionality."
+    },
+    "apps/employee-bot": {
+      "url": "git@github.com:open-condo-software/condo-employee-bot.git",
+      "commit": "01ec210e4a8a1f5f626c4cc9c650d833d6ee23fb",
+      "reason": "Separate upstream extension/infrastructure repository; not included in the imported core snapshot or claimed as delivered functionality."
+    },
+    "apps/eps": {
+      "url": "git@github.com:open-condo-software/condo-eps.git",
+      "commit": "45c2a1806d66b4c0ba708988a1dfb4ac9b65c4f1",
+      "reason": "Separate upstream extension/infrastructure repository; not included in the imported core snapshot or claimed as delivered functionality."
+    },
+    "apps/external-api": {
+      "url": "git@github.com:open-condo-software/condo-external-api.git",
+      "commit": "222d06cfacf22a36c45f51606461f0525a7aec7f",
+      "reason": "Separate upstream extension/infrastructure repository; not included in the imported core snapshot or claimed as delivered functionality."
+    },
+    "apps/insurance": {
+      "url": "git@github.com:open-condo-software/condo-insurance.git",
+      "commit": "db33c1cb98e1bc1fc355ad8c6820545d6f3a8a65",
+      "reason": "Separate upstream extension/infrastructure repository; not included in the imported core snapshot or claimed as delivered functionality."
+    },
+    "apps/meter-importer": {
+      "url": "git@github.com:open-condo-software/condo-meter-importer.git",
+      "commit": "ad749cdc6cd325df173cc6796d72f4bd9e37d187",
+      "reason": "Separate upstream extension/infrastructure repository; not included in the imported core snapshot or claimed as delivered functionality."
+    },
+    "apps/news-greenhouse": {
+      "url": "git@github.com:open-condo-software/condo-news-greenhouse.git",
+      "commit": "d85431e79021edd0119ba5f7a2545e831886cdc8",
+      "reason": "Separate upstream extension/infrastructure repository; not included in the imported core snapshot or claimed as delivered functionality."
+    },
+    "apps/news-telegram-api": {
+      "url": "git@github.com:open-condo-software/condo-news-telegram-api.git",
+      "commit": "8047f09377a0206a1f9ebc265705ed61998406a7",
+      "reason": "Separate upstream extension/infrastructure repository; not included in the imported core snapshot or claimed as delivered functionality."
+    },
+    "apps/news-telegram-web": {
+      "url": "git@github.com:open-condo-software/condo-news-telegram-web.git",
+      "commit": "f6ab5b9f7a5d18ae19d50bb15b6fb90c5a8d1bc7",
+      "reason": "Separate upstream extension/infrastructure repository; not included in the imported core snapshot or claimed as delivered functionality."
+    },
+    "apps/pass": {
+      "url": "git@github.com:open-condo-software/condo-pass.git",
+      "commit": "bd121c093b2b919ddb93e25f1b4ae9b46e71258e",
+      "reason": "Separate upstream extension/infrastructure repository; not included in the imported core snapshot or claimed as delivered functionality."
+    },
+    "apps/pos-integration": {
+      "url": "git@github.com:open-condo-software/condo-pos-integration.git",
+      "commit": "a74008d1b40bd88f9714ceafd85b13567b3db2b8",
+      "reason": "Separate upstream extension/infrastructure repository; not included in the imported core snapshot or claimed as delivered functionality."
+    },
+    "apps/property-ai-assistant": {
+      "url": "git@github.com:open-condo-software/condo-property-ai-assistant.git",
+      "commit": "9c99f31ff6d3ddb8b9653b6cd3976b36bbb97b41",
+      "reason": "Separate upstream extension/infrastructure repository; not included in the imported core snapshot or claimed as delivered functionality."
+    },
+    "apps/property-importer": {
+      "url": "git@github.com:open-condo-software/condo-property-importer.git",
+      "commit": "a64692b67b1d2cf145ac4a4fd88e821dc9c6b7b2",
+      "reason": "Separate upstream extension/infrastructure repository; not included in the imported core snapshot or claimed as delivered functionality."
+    },
+    "apps/rb": {
+      "url": "git@github.com:open-condo-software/condo-rb.git",
+      "commit": "53d6ec3421f7c11be9edf1784cddfd089183de22",
+      "reason": "Separate upstream extension/infrastructure repository; not included in the imported core snapshot or claimed as delivered functionality."
+    },
+    "apps/registry-importer": {
+      "url": "git@github.com:open-condo-software/condo-registry-importer.git",
+      "commit": "3542fac45881c46068f329c07f635df6c00b0ac4",
+      "reason": "Separate upstream extension/infrastructure repository; not included in the imported core snapshot or claimed as delivered functionality."
+    },
+    "apps/resident-app": {
+      "url": "git@github.com:open-condo-software/condo-resident-app.git",
+      "commit": "3de3411c4ff250457e197eeadd54f0555b728e9c",
+      "reason": "Separate upstream extension/infrastructure repository; not included in the imported core snapshot or claimed as delivered functionality."
+    },
+    "apps/telephony": {
+      "url": "git@github.com:open-condo-software/condo-telephony.git",
+      "commit": "d73f7542e7e3535cfdd67c897631c1c8ba8c0e03",
+      "reason": "Separate upstream extension/infrastructure repository; not included in the imported core snapshot or claimed as delivered functionality."
+    },
+    "apps/telephony-ws-api": {
+      "url": "git@github.com:open-condo-software/condo-telephony-ws-api.git",
+      "commit": "265802c9467f2fdf172e78a21d97cd35a81b65a3",
+      "reason": "Separate upstream extension/infrastructure repository; not included in the imported core snapshot or claimed as delivered functionality."
+    },
+    "apps/ticket-importer": {
+      "url": "git@github.com:open-condo-software/condo-ticket-importer.git",
+      "commit": "f627b0dd5bfeef8847644506dbaae4bf24a6c6d0",
+      "reason": "Separate upstream extension/infrastructure repository; not included in the imported core snapshot or claimed as delivered functionality."
+    }
+  },
+  "branding_changes": [
+    {
+      "path": "apps/condo/domains/common/components/Logo.tsx",
+      "before_sha256": "c8d92e399fb8e8941953e2efa8f01b06f884878e6dbbe65ef5489662f9f49c13",
+      "after_sha256": "24567de4990c22b27f0add56cb7f887a0e40b82715ccc1fe6c32f84d555d6f63"
+    },
+    {
+      "path": "apps/condo/lang/en/en.custom.json",
+      "before_sha256": "43616806faac58102a7fec5746f5a56c3954f5fea370483f11a2590839646879",
+      "after_sha256": "968748cc0725f07d8c3dbd8b03f82dcb7f28d2f0783dfef69cfa9790f93f5a18"
+    },
+    {
+      "path": "apps/condo/lang/en/en.json",
+      "before_sha256": "c21e0d2b037daadd6c43689a84fd6c5784c8eb4bde0a86ee1c515d0479d4b500",
+      "after_sha256": "104dbf558be830a8dbdd16368b6287ebb68c92c8b8430320be2239e4a9c8e654"
+    },
+    {
+      "path": "apps/condo/lang/es/es.custom.json",
+      "before_sha256": "4af819b2f517d4dcbaf6744b70ef486e702c6c847cba5585a628ecf80ad7ebf6",
+      "after_sha256": "60b03bf69f3c2959e1b0de811c0158fe23cdc478c7db317a3a80d5d91f60a869"
+    },
+    {
+      "path": "apps/condo/lang/es/es.json",
+      "before_sha256": "e2eddb0b921c0a3bfc3229f16c1bbc5e42d71416586e62b6715f3478bb958e08",
+      "after_sha256": "965133c75b9424942ca1bdeeba6ac43904ffbac352f66a36f99db4c485b11ba2"
+    },
+    {
+      "path": "apps/condo/lang/ru/ru.custom.json",
+      "before_sha256": "572846c019b5a411bd0cb4b0033b5d9d5acf71cc10854710727fa4c6360649fa",
+      "after_sha256": "d3adee77e60dda02b956f4fdf76ca09fdba9b9c48106dbc2026872ac62b2fea0"
+    },
+    {
+      "path": "apps/condo/lang/ru/ru.json",
+      "before_sha256": "0066e737f156acac192bfdb54d58b8d30e57b1189becbc6743133f5f668e57eb",
+      "after_sha256": "86ae581ade2e7e0a72d2edebc839528b1a2a48671ce58d16be775d64780f7941"
+    }
+  ],
+  "validation": {
+    "source_inventory": "all tracked non-gitlink paths retained",
+    "license_hashes": "unchanged",
+    "runtime": "not executed"
+  }
+}

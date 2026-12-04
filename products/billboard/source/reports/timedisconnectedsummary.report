@@ -1,0 +1,14 @@
+{
+  "name": "timedisconnectedsummary",
+  "description": "Time Connected Summary",
+  "class": "\\Xibo\\Report\\TimeDisconnectedSummary",
+  "type": "Report",
+  "output_type": "both",
+  "lucide_icon": "FileClock",
+  "url": "/reporting/time-connected-summary",
+  "sort_order": 4,
+  "hidden": 0,
+  "category": "Display",
+  "feature": "displays.reporting",
+  "adminOnly": 0
+}

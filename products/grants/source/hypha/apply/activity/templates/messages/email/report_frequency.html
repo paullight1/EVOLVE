@@ -1,0 +1,11 @@
+{% extends "messages/email/applicant_base.html" %}
+
+{% load i18n %}
+
+{% block content %}{# fmt:off #}
+{% blocktrans with title=source.title_text_display %}An {{ ORG_SHORT_NAME }} staff member has changed the reporting frequency of your project "{{ title }}".{% endblocktrans %}
+
+{% trans "The new schedule is" %}: {{ config.get_frequency_display }}
+
+{% trans "The next report is due" %}: {{ config.current_due_report.end_date }}
+{% endblock %}{# fmt:on #}

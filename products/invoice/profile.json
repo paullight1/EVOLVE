@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "id": "invoice",
+  "catalog_id": "evolveinvoice",
+  "display_name": "Evolve Invoice",
+  "profile": "invoice",
+  "foundation": "frappe-v16",
+  "applications": [
+    "erpnext",
+    "nigeria_compliance_via_digitax",
+    "evolve_branding"
+  ],
+  "source_paths": [
+    "foundations/frappe/frappe",
+    "foundations/frappe/erpnext",
+    "products/invoice/digitax",
+    "products/_frappe/evolve_branding"
+  ],
+  "branding_app": "evolve_branding",
+  "entry_path": "/app/nrs-settings",
+  "readiness": "source-imported; provider onboarding and compliance acceptance pending",
+  "acceptance_gate": "Requires the business\u2019s provider agreement, credentials, tax identity, sandbox validation and reconciliation. Source import does not confer tax certification."
+}

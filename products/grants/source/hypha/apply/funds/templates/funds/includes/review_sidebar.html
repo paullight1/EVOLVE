@@ -1,0 +1,55 @@
+{% load i18n review_tags heroicons %}
+
+{% with recommendation|traffic_light as traffic_light_html %}
+    {% with assigned_reviewers|reviews_score as score %}
+        {% if traffic_light_html or score %}
+            <div class="flex justify-around items-center p-2 mb-2 border rounded-box">
+                {% if traffic_light_html %}
+                    <span>{{ recommendation|traffic_light }}</span>
+                {% endif %}
+                {% if score %}
+                    <span class="font-medium">{{ score }}</span>
+                {% endif %}
+            </div>
+        {% endif %}
+    {% endwith %}
+{% endwith %}
+
+{% if not staff_reviewers_exist %}
+    <p class="p-2 mb-2 alert alert-info alert-soft">
+        {% heroicon_outline "information-circle" aria_hidden="true" class="opacity-80 size-5" %}
+        {% if request.user.is_org_faculty %}
+            {% trans "No staff reviewers yet" %}
+        {% else %}
+            {% trans "No public reviews yet" %}
+        {% endif %}
+    </p>
+{% endif %}
+
+<ul class="divide-y" id="id_reviewers" x-data='{showHiddenReviewers: false}'>
+
+    {% regroup assigned_reviewers by type as reviewers_list %}
+
+    {% for reviewer_type, reviewers in reviewers_list %}
+        {% for reviewer in reviewers %}
+            {% if reviewer_type.name in hidden_types %}
+                {% include 'funds/includes/review_sidebar_item.html' with reviewer=reviewer hidden=True %}
+
+                {% if forloop.last %}
+                    <li class="flex justify-around py-2">
+                        <button
+                            role="button"
+                            class="btn btn-ghost btn-sm"
+                            @click.prevent="showHiddenReviewers = !showHiddenReviewers"
+                        >
+                            <span x-show="!showHiddenReviewers">{% trans "Show more..." %}</span>
+                            <span x-cloak x-show="showHiddenReviewers">{% trans "Show less..." %}</span>
+                        </button>
+                    </li>
+                {% endif %}
+            {% else %}
+                {% include 'funds/includes/review_sidebar_item.html' with reviewer=reviewer %}
+            {% endif %}
+        {% endfor %}
+    {% endfor %}
+</ul>

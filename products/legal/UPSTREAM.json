@@ -1,0 +1,68 @@
+{
+  "id": "lexnebulis",
+  "directory": "products/legal/source",
+  "repository": "https://github.com/mcatsim/LexNebulis",
+  "ref": "v1.1.0",
+  "commit": "a142092f048b5655bf1fe33bd7db377a64e59090",
+  "license": "Apache-2.0",
+  "provenance": "products/legal/UPSTREAM.json",
+  "import_scope": "new_snapshot",
+  "license_files": {
+    "LICENSE": "f4a7c380c2f81fbecbc4305e35f895e4584feba93bede6a3d3269a5120e5d4bd"
+  },
+  "upstream_tracked_files": 293,
+  "tracked_file_list": "catalog/upstream-files/lexnebulis.json.gz",
+  "tracked_file_list_sha256": "4428fa3fb41d18d3ec421a535ed0e39c84f48cec169542d582d03df72e2e26e4",
+  "branding_changes": [
+    {
+      "path": "backend/app/config.py",
+      "before_sha256": "a6e328d3b14e3ffb54798aa2adb3d7a2ee5f2faf966b0d0a198cc144a21958db",
+      "after_sha256": "f98c03d5a7bbe1a717d25da6dafd57a7f6c178ba4def81e372bb44566c2dc0ed"
+    },
+    {
+      "path": "frontend/index.html",
+      "before_sha256": "d07e9c981cd1f91ff85b8177b1a2acd2b5418e7393b108e17e801f865faa819c",
+      "after_sha256": "a0e17135ba883a428373ca6f039aa0ffffe1657bc0dc3622e1bef8a5ef9acb5d"
+    },
+    {
+      "path": "frontend/src/App.tsx",
+      "before_sha256": "55941bc3d6e7bc5a6fe75a5529de27b511dacc39cc5cb89cb3b7e67a0ba577b1",
+      "after_sha256": "d2e521c805a37cb87bb6edede348de5b477f37c2db2957de0eb706b45af950fe"
+    },
+    {
+      "path": "frontend/src/auth/LoginPage.tsx",
+      "before_sha256": "582a4be21cdcbe8b96c2e1343390587b883892165e7901c8996f90af95ebc50a",
+      "after_sha256": "06e215418f2f15ddf7ca64c4d9d517b7c52516cf6943e9ea9f4958b08f809b5b"
+    },
+    {
+      "path": "frontend/src/auth/__tests__/LoginPage.test.tsx",
+      "before_sha256": "a8c30bd88f051f972a4d793918ba14f74288a2629610cff63b1497efdaa21d24",
+      "after_sha256": "5e8a6734460dfe0a66d27828472e50f9341cdce0f6151c76f77b567c5882cf1a"
+    },
+    {
+      "path": "frontend/src/components/AppLayout.tsx",
+      "before_sha256": "eb89a4c693d700961ef35ba061be05815fc4ece448aadd7889eddd97e3791203",
+      "after_sha256": "93198ae20ce231562f236e092722248997c34f3b12e2b19f420b4c36cdf6b3f4"
+    },
+    {
+      "path": "frontend/src/portal/PortalLayout.tsx",
+      "before_sha256": "2393a3e98f872eff21e3ae763e045eaf78428c057c18b71227b442738862e330",
+      "after_sha256": "604d07e028e63a4fb4fb57bccfb26294768a3f5c653fcc94ecf76bf01cb8ceb2"
+    },
+    {
+      "path": "frontend/src/portal/PortalLoginPage.tsx",
+      "before_sha256": "5156f639c76a0ff7a65dafb1f26299118936a4132d8ca3329335c896fed8b1b0",
+      "after_sha256": "cce1a26ab87771a8838f44a64bd436eaaeebcea9f963097129c7282e8b9bee73"
+    },
+    {
+      "path": "frontend/src/theme/theme.ts",
+      "before_sha256": "9bd8fc785f29ab653efba8f5c8c9b4f30ac06aa697b2fe21b84590e397a444cb",
+      "after_sha256": "f52ab5c9b8d577cb0a89699529e6608ccbc32e4dbf4e4b6f8e8078210e598ab4"
+    }
+  ],
+  "validation": {
+    "source_inventory": "all tracked non-gitlink paths retained",
+    "license_hashes": "unchanged",
+    "runtime": "not executed"
+  }
+}

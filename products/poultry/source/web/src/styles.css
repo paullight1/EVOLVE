@@ -1,0 +1,22 @@
+/* The app stylesheet, split by area (#1215). Cascade order is behaviour:
+   equal-specificity rules resolve by source order, so these imports run in
+   the order the rules had in the single file. Reorder only on purpose. */
+@import "./styles/tokens.css";
+@import "./styles/base.css";
+@import "./styles/audit.css";
+@import "./styles/controls.css";
+@import "./styles/splash.css";
+@import "./styles/dialogs.css";
+@import "./styles/daily-entry.css";
+@import "./styles/toolbar.css";
+@import "./styles/text-and-badges.css";
+@import "./styles/shell.css";
+@import "./styles/tables-and-cards.css";
+@import "./styles/day-strip.css";
+@import "./styles/expanded-lay-rate.css";
+@import "./styles/stock-bar.css";
+@import "./styles/help.css";
+@import "./styles/responsive.css";
+@import "./styles/notices.css";
+@import "./styles/named-picker.css";
+@import "./styles/fonts.css";

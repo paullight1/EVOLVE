@@ -1,0 +1,87 @@
+repos:
+  - repo: https://github.com/astral-sh/uv-pre-commit
+    rev: "0.13.10"
+    hooks:
+      - id: uv-export
+        name: uv-export requirements/prod.txt
+        args:
+          [
+            "--frozen",
+            "--no-group",
+            "dev",
+            "--no-group",
+            "docs",
+            "-o",
+            "requirements/prod.txt",
+          ]
+
+      - id: uv-export
+        name: uv-export requirements/dev.txt
+        args: ["--frozen", "--group", "dev", "-o", "requirements/dev.txt"]
+
+      - id: uv-export
+        name: uv-export requirements/docs.txt
+        args:
+          ["--frozen", "--only-group", "docs", "-o", "requirements/docs.txt"]
+
+      - id: uv-export
+        name: uv-export requirements/translate.txt
+        args:
+          [
+            "--frozen",
+            "--only-group",
+            "translate",
+            "-o",
+            "requirements/translate.txt",
+          ]
+
+  - repo: https://github.com/asottile/pyupgrade
+    rev: v3.22.0
+    hooks:
+      - id: pyupgrade
+
+  - repo: https://github.com/adamchainz/django-upgrade
+    rev: "1.33.0"
+    hooks:
+      - id: django-upgrade
+
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: "v0.17.6"
+    hooks:
+      # Run the linter.
+      - id: ruff-check
+        args: [--fix, --exit-non-zero-on-fix]
+      # Run the formatter.
+      - id: ruff-format
+
+  - repo: https://github.com/rtts/djhtml
+    rev: "3.0.11"
+    hooks:
+      - id: djhtml
+        files: .*/templates/.*\.html$
+
+  - repo: local
+    hooks:
+      - id: rustywind
+        name: rustywind Tailwind CSS class linter
+        language: node
+        additional_dependencies:
+          - rustywind@0.24.3
+        entry: rustywind
+        args: [--write]
+        types_or: [html, css]
+
+  - repo: https://github.com/biomejs/pre-commit
+    rev: "v2.6.8"
+    hooks:
+      - id: biome-check
+
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.30.0
+    hooks:
+      - id: gitleaks
+
+  - repo: https://github.com/crate-ci/typos
+    rev: v1.52.2
+    hooks:
+      - id: typos

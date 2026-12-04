@@ -1,0 +1,17 @@
+{
+  "id": "farmos",
+  "directory": "products/livestock/source",
+  "repository": "https://github.com/farmOS/farmOS",
+  "ref": "3.5.12",
+  "commit": "ced827d7a81dba044c9230feadc54ff9193e0856",
+  "license": "GPL-2.0-or-later",
+  "provenance": "products/livestock/source/UPSTREAM.json",
+  "import_scope": "new_snapshot",
+  "license_files": {
+    "LICENSE.txt": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643"
+  },
+  "upstream_tracked_files": 1318,
+  "tracked_file_list": "catalog/upstream-files/farmos.json.gz",
+  "tracked_file_list_sha256": "fa5fcf7dd8e650d508c05ca0879d0120e30e6a75691ea5944656ee7044457e95",
+  "local_modifications": []
+}

@@ -1,0 +1,62 @@
+{
+  "date": "2026-12-04",
+  "product_id": "evolvelegal",
+  "checks": [
+    {
+      "check": "Original tracked non-gitlink source paths retained",
+      "result": "passed",
+      "file_count": 293
+    },
+    {
+      "check": "Upstream licence/notice SHA-256s unchanged",
+      "result": "passed"
+    },
+    {
+      "check": "Product SVG XML syntax",
+      "result": "passed"
+    },
+    {
+      "path": "frontend/src/App.tsx",
+      "check": "Babel TS/JS syntax",
+      "result": "passed"
+    },
+    {
+      "path": "frontend/src/auth/LoginPage.tsx",
+      "check": "Babel TS/JS syntax",
+      "result": "passed"
+    },
+    {
+      "path": "frontend/src/auth/__tests__/LoginPage.test.tsx",
+      "check": "Babel TS/JS syntax",
+      "result": "passed"
+    },
+    {
+      "path": "frontend/src/components/AppLayout.tsx",
+      "check": "Babel TS/JS syntax",
+      "result": "passed"
+    },
+    {
+      "path": "frontend/src/portal/PortalLayout.tsx",
+      "check": "Babel TS/JS syntax",
+      "result": "passed"
+    },
+    {
+      "path": "frontend/src/portal/PortalLoginPage.tsx",
+      "check": "Babel TS/JS syntax",
+      "result": "passed"
+    },
+    {
+      "path": "frontend/src/theme/theme.ts",
+      "check": "Babel TS/JS syntax",
+      "result": "passed"
+    },
+    {
+      "check": "Modified Python settings AST syntax",
+      "result": "passed"
+    }
+  ],
+  "limitations": [
+    "Application dependency installation, database startup/migrations, browser rendering and end-to-end business workflows were not executed.",
+    "Successful source and syntax checks do not establish production readiness."
+  ]
+}

@@ -1,0 +1,26 @@
+from django.contrib import admin
+
+from .models import Event, Message
+
+
+class MessageInline(admin.TabularInline):
+    model = Message
+    readonly_fields = ("type", "recipient", "content", "status", "external_id")
+    can_delete = False
+
+    def has_add_permission(self, request, obj):
+        return False
+
+
+@admin.register(Event)
+class EventAdmin(admin.ModelAdmin):
+    list_display = ("type", "by", "when", "source")
+    list_filter = ("type", "when")
+    readonly_fields = ("type", "source", "when", "by")
+    inlines = (MessageInline,)
+
+    def has_add_permission(self, request):
+        return False
+
+    def has_delete_permission(self, *args):
+        return False

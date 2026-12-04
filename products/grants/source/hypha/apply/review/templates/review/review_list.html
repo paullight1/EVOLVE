@@ -1,0 +1,40 @@
+{% extends "base-apply.html" %}
+{% load i18n nh3_tags review_tags workflow_tags %}
+
+{% block title %}{% trans "Reviews" %}{% endblock %}
+
+{% block hero %}
+    <c-hero>
+        <c-hero.header
+            title="{% trans 'Reviews' %}"
+            subtitle="{% trans 'For' %} <a class='link link-hover' href='{% url 'funds:submissions:detail' submission.id %}'>{{ submission.title_text_display }}</a>"
+        >
+            {% if request.user|has_review_perm:submission %}
+                {% if request.user|has_draft:submission or request.user|can_review:submission %}
+                    {% include 'review/includes/review_button.html' with submission=submission %}
+                {% endif %}
+            {% endif %}
+        </c-hero.header>
+    </c-hero>
+{% endblock %}
+
+{% block content %}
+    <div class="overflow-x-auto my-4">
+        <table class="table table-pin-cols">
+            {% for answers in review_data.values %}
+                <tr>
+                    <th class="w-40 bg-base-200">{{ answers.question }}</th>
+                    {% for answer in answers.answers %}
+                        {% if forloop.parentloop.first %}
+                            <th class="static bg-base-200">{{ answer|safe }}</th>
+                        {% elif answers.question == _("Opinions") %}
+                            <td class="min-w-60">{{ answer }}</td>
+                        {% else %}
+                            <td class="min-w-60">{{ answer|nh3 }}</td>
+                        {% endif %}
+                    {% endfor %}
+                </tr>
+            {% endfor %}
+        </table>
+    </div>
+{% endblock %}

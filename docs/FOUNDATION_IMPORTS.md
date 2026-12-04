@@ -2,11 +2,11 @@
 
 ## Layout
 
-- `foundations/frappe/`: complete, pinned Frappe, ERPNext, HRMS, CRM, Education and Marley source trees.
+- `foundations/frappe/`: complete, pinned Frappe, ERPNext, HRMS, CRM, Education, Marley and Lending source trees.
 - `products/_frappe/`: the original Evolve branding app and common installation instructions.
 - `products/<name>/`: each product's setup guide, product profile or independent source tree, branding and deployment configuration.
 - `branding/`: shared Evolve identity and palette.
-- `catalog/products.json`: twenty requested product identities plus the existing Inventory and Marketplace companions.
+- `catalog/products.json`: fifty requested product identities plus the existing Inventory and Marketplace companions.
 - `catalog/sources.lock.json`: exact upstream repositories, refs, commits, licence paths/hashes and source-file lists.
 
 Imports contain tracked source files, not nested Git repositories. Compressed file lists under `catalog/upstream-files/` record the original tracked paths. This matters because some upstream `.gitignore` patterns also match files intentionally committed upstream. The catalogue check with `--require-git-index` detects accidental omissions when staging this monorepo.
@@ -35,3 +35,13 @@ The property offering has an original Evolve model scaffold. No ambiguously lice
 This is a mixed-licence repository. A product name or top-level directory does not replace an upstream licence. Refer to the exact files linked in the source register. Frappe's MIT framework does not change ERPNext's GPL licence; Apache Fineract's Apache licence does not change Mifos Web App's MPL licence. QloApps modules have their own terms. Evolve Facilities retains the upstream marks required by openMAINT/CMDBuild.
 
 No paid Odoo Enterprise modules, proprietary add-ons, commercial OEM keys or unlicensed third-party assets were imported. Source availability and attribution obligations continue to apply to modified covered applications when distributed or offered over a network, as their licences specify.
+
+## Products 151–180
+
+Thirty additional Evolve product identities are mapped into the same catalogue. They add 23 pinned source component records, including three licensed OpenELIS helper submodules; shared Frappe, farmOS and Hypha sources are reused through separate product profiles rather than duplicated. The new tracked-file inventories contain 70,231 imported upstream file paths.
+
+Unexpanded Condo extension gitlinks and OpenELIS helpers without verified licence grants are listed in their `UPSTREAM.json` records with exact URLs and commits. They are not included in the imported-file totals and must not be described as delivered functionality. The root repository contains real application source files for the included components, rather than unresolved source submodules.
+
+Review each product README before deployment. ERP profiles, OpenG2P addons, OpenMRS queue modules and the Lulan API have different runtime/dependency requirements. A branded vertical profile is not a completed custom domain implementation. In particular, Funeral, Mortuary, Waste, Aquaculture, Guard and several administrative workflows still need the work described in their guides.
+
+For a sparse checkout that contains only this new batch, run `python3 scripts/check_catalog.py --new-import --require-git-index`. A complete checkout must pass the default full catalogue check. The publication process reconstructs pinned sources, applies only the reviewed Evolve file overlay, and requires the resulting entire Git tree to match the locally verified tree before publishing a branch.

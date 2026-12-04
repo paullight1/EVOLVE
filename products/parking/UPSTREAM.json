@@ -1,0 +1,191 @@
+{
+  "id": "parkhub",
+  "directory": "products/parking/source",
+  "repository": "https://github.com/nash87/parkhub-php",
+  "ref": "v5.1.0",
+  "commit": "959981dfc6e6feee16a5b2bd331006d6ff2d97c8",
+  "license": "MIT",
+  "provenance": "products/parking/UPSTREAM.json",
+  "import_scope": "new_snapshot",
+  "license_files": {
+    "LICENSE": "2fbad863f2d1da743da91d7df71b5ace6ea1016d68e282a961bdb663ae903877",
+    "LICENSE-THIRD-PARTY.md": "8c2c98e9a03a1a7ba3ba58f4531b8c11500c78d898e38a9149423b22e91b78b8",
+    "LICENSES.md": "c670eda453438614aaeef565ac1c4949d095815818964a2277351b4920469c85",
+    "NOTICE": "4e43d2131fba8d9324679a7286f13dd366e312b702325208157dd3e50149bd27"
+  },
+  "upstream_tracked_files": 1750,
+  "tracked_file_list": "catalog/upstream-files/parkhub.json.gz",
+  "tracked_file_list_sha256": "0e7b7c6f24ddede655254805e7bf6e3328955057a23419ffa2f6610a1b8faaa1",
+  "branding_changes": [
+    {
+      "path": ".env.example",
+      "before_sha256": "cdda38445ec7efb0329324a9963bdf803ee7e6d1723c6b9a9300ea9a4d9b74dd",
+      "after_sha256": "e5dea4d18fe07e8c68932162c66b38465d24f9d3b744848e2115e23a09946832"
+    },
+    {
+      "path": "docker-compose.yml",
+      "before_sha256": "df415cb7456e955d5e0318e7648c2ccffdc7fa61c82b33e5aae024857424e275",
+      "after_sha256": "1d89290cff6ceb9a203de1b0e47dc1aa1fc0f251f7e39dc2774f56a68413c04a"
+    },
+    {
+      "path": "parkhub-web/public/favicon.svg",
+      "before_sha256": "f14175452fbe32c111b6c4a7f5df3b2d158d9e2a2f62698bae83b26b62daac03",
+      "after_sha256": "0b752b21b603ae138511597ac0cd09d7fbff8674b1f15f3c2cd513a6f1d7fde4"
+    },
+    {
+      "path": "parkhub-web/public/manifest.json",
+      "before_sha256": "d00b841a6138c5b1a27ee43f3403a3d0ad3f746aebe8091f1e5cc491e262d90f",
+      "after_sha256": "9abc4699f21fbaf1988a963a7cf5b22013d6d5d111330cd9f77e0d4bd5870ceb"
+    },
+    {
+      "path": "parkhub-web/public/offline.html",
+      "before_sha256": "eb285cb1e6a476006eb4281443cb56d97b2382fdbdc67eecefecfb8ea5e4dc21",
+      "after_sha256": "1cb6c0fe93eea753a2be739d65d810d0dfeea1983bf2227669f36709f605b80b"
+    },
+    {
+      "path": "parkhub-web/src/components/Layout.test.tsx",
+      "before_sha256": "1c9be580a1a66d978b4d2b4c3a88abab8b25ac3fcd7bb1d818b47ac2a1218be9",
+      "after_sha256": "0e7053e27719daa631b1242e54b73f99ae36cfc51900ff4e75f91948adc5445a"
+    },
+    {
+      "path": "parkhub-web/src/components/Layout.tsx",
+      "before_sha256": "40977f9dc1309e99d417a441da005abbee6015c56f96685a95979711fbc30ef5",
+      "after_sha256": "0b491eeea2969f9ec4c87f551148f21d46cfe1eab59c6547a1ed40d5e084bfad"
+    },
+    {
+      "path": "parkhub-web/src/design-v5/App.tsx",
+      "before_sha256": "d981f91a6dc0719745002856d238cff3e28f57ddb0ebdbdfe696b15c31ac3366",
+      "after_sha256": "32abe977868f59552927d5f867fb91b2eb71c02119964bf09a275fe4f8fb8cde"
+    },
+    {
+      "path": "parkhub-web/src/design-v5/sidebar/ColumnsSidebar.tsx",
+      "before_sha256": "498cabd6e47dc2d292bd90a71bf2887a3ecb376a58c1fb3c657f156a0d4382ed",
+      "after_sha256": "93bce4b0038a15c195441af6d9724a1b421f918c5813c4ed02d8622c28df8fb0"
+    },
+    {
+      "path": "parkhub-web/src/design-v5/sidebar/MarbleSidebar.tsx",
+      "before_sha256": "5670ac126895a2f246df30f645e4bb9743ce6efcaf053e6a9c0271ea1e8ff195",
+      "after_sha256": "5dcbaa67fd5ec29f4e419b66013a7d954d33a1a44e41893e97f70f2ff4dcc588"
+    },
+    {
+      "path": "parkhub-web/src/design-v5/sidebar/MinimalSidebar.tsx",
+      "before_sha256": "f84a8ba263f34e2821cdff4cd463e96059332bdc52841bc0be03f8ceb6668a48",
+      "after_sha256": "22e75bd94d35b8317aeb7c56bce0fe1c3396eb62e210ba7225b3c1a38f387353"
+    },
+    {
+      "path": "parkhub-web/src/hooks/usePageTitle.test.tsx",
+      "before_sha256": "4d21f301f079c628bb3e76e60a4b263d51fd8b3718e62f6deca4087d115707b0",
+      "after_sha256": "48692a54f0c2615a4f05df805bb5134313ea44ce2785699238ba55c3cef68699"
+    },
+    {
+      "path": "parkhub-web/src/hooks/usePageTitle.ts",
+      "before_sha256": "8f07108fb7ab303ed67f989b8723fc5b2d6638d01024bd9608d9ba8741b1b10d",
+      "after_sha256": "2fb528b87a2e1175a75f011c5443bdd1beb95bee548e8657eed09103c9627bd9"
+    },
+    {
+      "path": "parkhub-web/src/i18n/locales/de.ts",
+      "before_sha256": "fad25f18f3987ac97f1c23193a9c9bf1f863a12a21f5d5502577030224ae3784",
+      "after_sha256": "184453f3f8cc22eb3dee28b3a39b8154243294299646fc303dcfd5b9ef262841"
+    },
+    {
+      "path": "parkhub-web/src/i18n/locales/en.ts",
+      "before_sha256": "42b1e460152d12b500bc4389a90c3e568b53616eef20616c5d6722a96a6b4aa1",
+      "after_sha256": "ca8307855d2efe83bb5c54ef6ade521d72cfd593b35302d7920aae7efffe9f9f"
+    },
+    {
+      "path": "parkhub-web/src/i18n/locales/es.ts",
+      "before_sha256": "4fe3f5d38bd4e569fa73de4869d392edfc60359f77fcc4396174f9a8095c590d",
+      "after_sha256": "8693650bb0d2943d6094e5651b5d06249e2646fe9d3b1e34190e8571e263cbe6"
+    },
+    {
+      "path": "parkhub-web/src/i18n/locales/fr.ts",
+      "before_sha256": "6254c916a6b8f85d311a5d06a1a29d105a560daabf43f3e2b7589c651d46d081",
+      "after_sha256": "46f98e40849d069a936140bc0a85eae83330bdf47c8b1ccc001fa89d07484973"
+    },
+    {
+      "path": "parkhub-web/src/i18n/locales/it.ts",
+      "before_sha256": "6cd7cd2129cb20a4d5e910eb253db28ac4e5bda2e038b25a6494b5c7e7a112be",
+      "after_sha256": "e24cebd44ea4271c95f8b0471f2adf2205989603fb900cebe759f76a8825edec"
+    },
+    {
+      "path": "parkhub-web/src/i18n/locales/ja.ts",
+      "before_sha256": "47e3d9c9dc0e84d74d916187e96b79856b34fa122d83027353b8a5ad2e3c83de",
+      "after_sha256": "68f8cc53e40daeb0f1abece5eee6333166f0403e7430c9e4f52e14606079b699"
+    },
+    {
+      "path": "parkhub-web/src/i18n/locales/pl.ts",
+      "before_sha256": "b36ae764bf07220a12e4e466adbf3fccdacb191def2efc4fed5c51c2b6d2bc42",
+      "after_sha256": "bfc146bcd8142415d671e2ae655c815b92f10f6c08e59164ef16a844eeb15351"
+    },
+    {
+      "path": "parkhub-web/src/i18n/locales/pt.ts",
+      "before_sha256": "d418588b6b5f6481b056b8c2ca044b45a9fc75394dbff85d57fc31d27cc5ec28",
+      "after_sha256": "c2c5c7b46dab807055bfa7b4162e844578df58c6d7b9471353156f94d6b12ca5"
+    },
+    {
+      "path": "parkhub-web/src/i18n/locales/tr.ts",
+      "before_sha256": "859e17b8eff71acf598a935ee62bf7479756dfeb04e50cf7d29f0906ac078267",
+      "after_sha256": "773d936df3f731a881b3a53152de6588f8ddd2699f56dd38cf79d8c46ba3f463"
+    },
+    {
+      "path": "parkhub-web/src/i18n/locales/zh.ts",
+      "before_sha256": "9a628513e8e2b46bcd380c313d3365b65a9a9c0722fdc2d5a7e03ce311cacd89",
+      "after_sha256": "0ffd9a7d3848c30454ad8c37103e01c0bc4970017715e619b69b7254a2206836"
+    },
+    {
+      "path": "parkhub-web/src/pages/index.astro",
+      "before_sha256": "a541724b0d59f5450b6efbc962e91194fee98c7a1aebed1bf923667a112505d0",
+      "after_sha256": "de34af0863e30a5abe4f03797c19252b0e50e76a4519ff009d4abcb1a90369de"
+    },
+    {
+      "path": "parkhub-web/src/pages/v5.astro",
+      "before_sha256": "b2d8af32a808ec8a3174d8e42efc530171d4cbd966af1013e5fc0d19eecfeb9f",
+      "after_sha256": "d413fb0daa1408f5dc352423f365979f67cc81be697c7fbb3b5b670c4cea8789"
+    },
+    {
+      "path": "parkhub-web/src/styles/global.css",
+      "before_sha256": "ff836e885d1ee067ad942bb0c8f871b7114796f0eabe2d7fe7025965dd56944b",
+      "after_sha256": "50cd14a812f17164528b058a67d68a046a4b02790df211ccb03cf41d6d32f72b"
+    },
+    {
+      "path": "parkhub-web/src/views/ForgotPassword.test.tsx",
+      "before_sha256": "cca754208def106ae89a0207882c5c49e645a3ed6ea38e7d805f241c709ab45f",
+      "after_sha256": "f0f4eef2a20ff0513ffaaa84548108dd8958f5663e40cb5ddda54a9c7e15a644"
+    },
+    {
+      "path": "parkhub-web/src/views/ForgotPassword.tsx",
+      "before_sha256": "9b8a766686c19df0a8199cdf1f75015afdedecac7bd25aeac0c2d901bb719b80",
+      "after_sha256": "0d02e9ae6572119c3ea2744f741850d3fee6a5c8c0a80281c62d9223ce768f0c"
+    },
+    {
+      "path": "parkhub-web/src/views/Login.test.tsx",
+      "before_sha256": "982b26a8a597c284324146f68932b6cc9b2aebc561153f3a84e2a606f92b43c0",
+      "after_sha256": "2913ca88cd8a20bd3200fa054cf9172c385cd50b815c593406ee7cbc7addd0d6"
+    },
+    {
+      "path": "parkhub-web/src/views/Login.tsx",
+      "before_sha256": "c4e92b7798d487cd79aca5eb7ff42b37af6c6cf83e5604c91190c8ef28cf27f9",
+      "after_sha256": "48ad090e90b26410d99cfff46e903944cb18da3e3274f4ff06584515b2038073"
+    },
+    {
+      "path": "parkhub-web/src/views/Register.test.tsx",
+      "before_sha256": "822d41843e2cc68f622a3002b0324ddef422a48a61333ec35a730e39fc7ae448",
+      "after_sha256": "1a5577e028e27c5f291436f8f638fad48f327c97c904bda7f9f508b4914fcb95"
+    },
+    {
+      "path": "parkhub-web/src/views/Register.tsx",
+      "before_sha256": "1586fa30e4dfbc0901346df9461d6dd4ac3f7fbdf5f7d9e0237d50e338486d57",
+      "after_sha256": "f4b162a97a620dcdd1f7e459007a617454f75d0580d4c2881ec146db50cf4e98"
+    },
+    {
+      "path": "parkhub-web/src/views/Welcome.tsx",
+      "before_sha256": "08555cb34454b973c4fdb518e892245054787821d6bef13c3d486cbe46e6594d",
+      "after_sha256": "c4ab3991fd5ee2106178665878c46f0c26355ab85f5929e75f16a10430cd8b99"
+    }
+  ],
+  "validation": {
+    "source_inventory": "all tracked non-gitlink paths retained",
+    "license_hashes": "unchanged",
+    "runtime": "not executed"
+  }
+}

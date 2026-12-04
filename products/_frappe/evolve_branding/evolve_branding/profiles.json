@@ -125,5 +125,140 @@
     "home": "/app/manufacturing",
     "acceptance": "BOM, work order, material consumption, scrap/yield, production cost and finished goods.",
     "readiness": "source-imported; runtime setup and acceptance pending"
+  },
+  "maintenance": {
+    "name": "Evolve Maintenance",
+    "apps": [
+      "erpnext",
+      "evolve_branding"
+    ],
+    "home": "/app/asset-maintenance",
+    "acceptance": "Configure failure categories, spare-parts workflows, technician access and preventive plans for each facility.",
+    "readiness": "configured foundation; CMMS-specific work-order and mobile workflows require acceptance"
+  },
+  "waste": {
+    "name": "Evolve Waste",
+    "apps": [
+      "erpnext",
+      "evolve_branding"
+    ],
+    "home": "/app/customer",
+    "acceptance": "Recurring waste routes, bin inventory, missed-pickup handling, weighing, disposal-site reconciliation and a connected billing/dispatch adapter remain development work.",
+    "readiness": "foundation only; dedicated waste collection workflows not implemented"
+  },
+  "funeral": {
+    "name": "Evolve Funeral",
+    "apps": [
+      "erpnext",
+      "evolve_branding"
+    ],
+    "home": "/app/customer",
+    "acceptance": "A dedicated deceased-person case record, next-of-kin authorization, service scheduling and chain of custody must be implemented.",
+    "readiness": "foundation only; no complete funeral-management upstream identified"
+  },
+  "mortuary": {
+    "name": "Evolve Mortuary",
+    "apps": [
+      "erpnext",
+      "evolve_branding"
+    ],
+    "home": "/app/stock",
+    "acceptance": "Body identity, admissions/releases, refrigeration occupancy, medico-legal holds and auditable chain of custody must be implemented and validated.",
+    "readiness": "foundation only; mortuary operational and clinical workflows not implemented"
+  },
+  "water": {
+    "name": "Evolve Water",
+    "apps": [
+      "erpnext",
+      "evolve_branding"
+    ],
+    "home": "/app/manufacturing",
+    "acceptance": "Configure sachet/bottle pack sizes, treatment and microbiology checks, batch traceability, yields, wastage and required factory records.",
+    "readiness": "configured manufacturing foundation; water-production workflow acceptance pending"
+  },
+  "equipment": {
+    "name": "Evolve Equipment",
+    "apps": [
+      "erpnext",
+      "evolve_branding"
+    ],
+    "home": "/app/asset-maintenance",
+    "acceptance": "Validate calendar/cycle-based scheduling, downtime, spare-parts reservation and escalation for the target equipment.",
+    "readiness": "source-imported; equipment-specific setup and acceptance pending"
+  },
+  "attendance": {
+    "name": "Evolve Attendance",
+    "apps": [
+      "erpnext",
+      "hrms",
+      "evolve_branding"
+    ],
+    "home": "/app/attendance",
+    "acceptance": "Test overnight shifts, missed check-ins, device imports, biometric consent/access and payroll reconciliation.",
+    "readiness": "source-imported; device integration and attendance acceptance pending"
+  },
+  "guard": {
+    "name": "Evolve Guard",
+    "apps": [
+      "erpnext",
+      "hrms",
+      "evolve_branding"
+    ],
+    "home": "/app/shift-assignment",
+    "acceptance": "Guard posts, client-site rosters, patrol checkpoints, incident escalation and proof-of-patrol remain development work.",
+    "readiness": "foundation only; dedicated guard dispatch and patrol workflows not implemented"
+  },
+  "collections": {
+    "name": "Evolve Collections",
+    "apps": [
+      "erpnext",
+      "lending",
+      "evolve_branding"
+    ],
+    "home": "/app/loan",
+    "acceptance": "Validate arrears assignment, notices, payment allocation, settlement controls, borrower permissions and the applicable collection procedures.",
+    "readiness": "source-imported; lending/collection workflow acceptance pending"
+  },
+  "franchise": {
+    "name": "Evolve Franchise",
+    "apps": [
+      "erpnext",
+      "evolve_branding"
+    ],
+    "home": "/app/company",
+    "acceptance": "Franchise contracts, royalties, territorial rules, franchisee isolation and group reporting require configuration or development.",
+    "readiness": "shared ERP foundation; dedicated franchise contract and royalty workflows pending"
+  },
+  "quality": {
+    "name": "Evolve Quality",
+    "apps": [
+      "erpnext",
+      "evolve_branding"
+    ],
+    "home": "/app/quality-inspection",
+    "acceptance": "Validate calibration, document approval, CAPA, non-conformance escalation, lot release and evidence needed for each manufacturer.",
+    "readiness": "source-imported; manufacturing quality workflow acceptance pending"
+  },
+  "invoice": {
+    "name": "Evolve Invoice",
+    "apps": [
+      "erpnext",
+      "nigeria_compliance_via_digitax",
+      "evolve_branding"
+    ],
+    "home": "/app/nrs-settings",
+    "acceptance": "Requires the business\u2019s provider agreement, credentials, tax identity, sandbox validation and reconciliation. Source import does not confer tax certification.",
+    "readiness": "source-imported; provider onboarding and compliance acceptance pending"
+  },
+  "trade": {
+    "name": "Evolve Trade",
+    "apps": [
+      "erpnext",
+      "exim",
+      "evolve_branding"
+    ],
+    "home": "/app/exim",
+    "acceptance": "Replace India-specific assumptions with verified Nigerian customs, FX, port and clearing-agent workflows. No live customs-system connector is supplied.",
+    "readiness": "source-imported; Nigerian trade localization and workflow acceptance pending"
   }
 }

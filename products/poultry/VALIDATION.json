@@ -1,0 +1,59 @@
+{
+  "date": "2026-12-04",
+  "result": "passed_static_import_and_branding_checks",
+  "component_count": 10,
+  "product_count": 7,
+  "upstream_tracked_paths": 21364,
+  "source_counts": {
+    "cluckwork": 2718,
+    "farmos": 1318,
+    "openmrs-patient-management": 1349,
+    "openmrs-queue": 123,
+    "lulan": 145,
+    "xibo": 3467,
+    "openelis-code-qa": 14,
+    "openelis-analyzer-bridge": 450,
+    "openelis-liquibase-legacy": 1014,
+    "openelis": 10766
+  },
+  "changed_upstream_paths": [
+    "products/poultry/source/web/index.html",
+    "products/poultry/source/web/src/components/FarmBrand.test.tsx",
+    "products/poultry/source/web/src/components/FarmBrand.tsx",
+    "products/poultry/source/web/src/i18n/en.ts",
+    "products/poultry/source/web/src/i18n/es.ts",
+    "products/poultry/source/web/src/i18n/tl.ts",
+    "products/poultry/source/web/src/routes/AppLayout.test.tsx",
+    "products/poultry/source/web/src/styles/tokens.css",
+    "products/poultry/source/web/src/theme/farmTokens.ts",
+    "products/poultry/source/web/vite.config.ts",
+    "products/queue/frontend/packages/esm-service-queues-app/src/config-schema.ts",
+    "products/terminal/source/crates/lulan-api/openapi.json",
+    "products/terminal/source/crates/lulan-api/src/lib.rs",
+    "products/lab/source/frontend/index.html",
+    "products/lab/source/frontend/public/manifest.json",
+    "products/lab/source/frontend/src/components/Login.jsx",
+    "products/lab/source/frontend/src/components/layout/Header.jsx"
+  ],
+  "checks": [
+    "Every imported tracked path exists",
+    "All declared upstream licence hashes unchanged",
+    "Baseline Git blobs compared; changed paths recorded",
+    "No source-escaping symlinks",
+    "Product guides and identity assets exist",
+    "Brand SVG XML and JSON parsed",
+    "Compose and Drupal module YAML parsed",
+    "Xibo configuration keys verified against pinned BrandService",
+    "Xibo preparation copies five files, is idempotent and rejects changed customer branding",
+    "OpenMRS dashboard config matches supplied title",
+    "OpenELIS native colour fields verified"
+  ],
+  "not_run": [
+    "Native .NET, Java, Rust, PHP and Drupal builds",
+    "Node 26 frontend build for Cluckwork",
+    "Full OpenMRS O3 distribution compatibility",
+    "Database migrations and deployment",
+    "Browser rendering / screenshots",
+    "Clinical, farm, terminal, display or payment acceptance"
+  ]
+}

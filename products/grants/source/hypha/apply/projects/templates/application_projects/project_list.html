@@ -1,0 +1,29 @@
+{% extends "base-apply.html" %}
+
+{% load render_table from django_tables2 %}
+{% load i18n static %}
+
+{% block title %}{% trans "Projects" %}{% endblock %}
+
+{% block hero %}
+    <c-hero>
+        <c-hero.header
+            title="{% trans 'All Projects' %} ({{ table.rows|length }})"
+            subtitle="{% trans 'View, Search and filter all projects' %}"
+        />
+    </c-hero>
+{% endblock %}
+
+{% block content %}
+    <div class="my-4">
+        {% if table %}
+            {% include "funds/includes/table_filter_and_search.html" with search_term=search_term search_placeholder="projects" use_search=True %}
+
+            <div class="overflow-x-auto mb-4 border-b rounded-b-box border-x">
+                {% render_table table %}
+            </div>
+        {% else %}
+            <p class="p-4">{% trans "No Projects Available." %}</p>
+        {% endif %}
+    </div>
+{% endblock content %}

@@ -1,0 +1,89 @@
+{% extends "base-apply.html" %}
+{% load render_table from django_tables2 %}
+{% load i18n static statusbar_tags workflow_tags %}
+
+{% block title %}{% trans "Dashboard" %}{% endblock %}
+
+{% block hero %}
+    <c-hero>
+        <c-hero.header title="{% trans 'Dashboard' %}" />
+    </c-hero>
+{% endblock %}
+
+{% block content %}
+    <div class="flex flex-col gap-8 my-4">
+        <section>
+            {% include "dashboard/includes/submissions-waiting-for-review.html" with in_review_count=awaiting_reviews.count my_review=awaiting_reviews.submissions display_more=awaiting_reviews.display_more %}
+        </section>
+
+        {% if my_flagged.count %}
+            <section id="submissions-flagged">
+                <h2 class="section-header">
+                    <a href="{% url "apply:submissions:list" %}?query=flagged:@me">
+                        {% trans "Your flagged submissions" %}
+                        <span class="badge badge-soft badge-secondary">
+                            {{ my_flagged.count }}
+                        </span>
+                    </a>
+                </h2>
+
+                <c-submission-list
+                    show_more_link="{% url 'apply:submissions:list' %}?query=reviewer:@me"
+                    variant="table"
+                    rounded-top
+                    :submissions="my_flagged.objects"
+                    :show_more="my_flagged.display_more"
+                />
+            </section>
+        {% endif %}
+
+        {% if my_reviewed.count %}
+            <section>
+                <h2 class="section-header">
+                    <a href="{% url "apply:submissions:list" %}?query=reviewed-by:@me">
+                        {% trans "Your previous reviews" %}
+                        <span class="badge badge-soft badge-secondary">{{ my_reviewed.count }}</span>
+                    </a>
+                </h2>
+                <c-submission-list
+                    show_more_link="{% url 'apply:submissions:list' %}?query=reviewed-by:@me"
+                    variant="table"
+                    rounded-top
+                    :submissions="my_reviewed.objects"
+                    :show_more="my_reviewed.display_more"
+                />
+            </section>
+        {% endif %}
+
+        {% if my_submissions_exists %}
+            <section>
+                <h2 class="section-header">{% trans "My submissions" %}</h2>
+                <div class="overflow-hidden border border-base-200 rounded-box shadow-xs">
+                    <div
+                        hx-get="{% url 'dashboard:applicant_submissions' %}"
+                        hx-trigger="load"
+                        id="submissions_list"
+                        class="list"
+                    >
+                        {% for dummy_item in per_section_items %}
+                            <div class="animate-pulse list-row min-h-40">
+                                <div class="mt-5 ms-4 lg:max-w-[30%] h-9 bg-base-300 "></div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </section>
+        {% endif %}
+
+        {% if historical_submissions.count %}
+            <section id="submission-history">
+                <h2 class="section-header">
+                    {% trans "Submission history" %}
+                </h2>
+                <div class="overflow-x-auto border border-base-200 rounded-box shadow-xs">
+                    {% render_table historical_submissions.table %}
+                </div>
+            </section>
+        {% endif %}
+    </div>
+{% endblock %}

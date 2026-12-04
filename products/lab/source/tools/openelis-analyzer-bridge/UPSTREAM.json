@@ -1,0 +1,17 @@
+{
+  "id": "openelis-analyzer-bridge",
+  "directory": "products/lab/source/tools/openelis-analyzer-bridge",
+  "repository": "https://github.com/DIGI-UW/openelis-analyzer-bridge",
+  "ref": "pinned OpenELIS submodule",
+  "commit": "853ea2806bb710169d70e697a336cdc2df325064",
+  "license": "MPL-2.0",
+  "provenance": "products/lab/source/tools/openelis-analyzer-bridge/UPSTREAM.json",
+  "import_scope": "new_snapshot",
+  "license_files": {
+    "LICENSE.md": "2c31ef53f662a1281b280c0575a8c9b5742da2ef9bbab51603af9c8d1fcaa512"
+  },
+  "upstream_tracked_files": 450,
+  "tracked_file_list": "catalog/upstream-files/openelis-analyzer-bridge.json.gz",
+  "tracked_file_list_sha256": "2bc6e391c10dca36004e460fc6247b02f5e8c485fdaad11786a9c90ba098adaa",
+  "local_modifications": []
+}

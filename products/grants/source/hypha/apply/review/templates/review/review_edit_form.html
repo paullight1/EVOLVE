@@ -1,0 +1,87 @@
+{% extends "base-apply.html" %}
+{% load i18n static %}
+{% block title %}{{ title }}{% endblock %}
+
+{% block alpine_scripts %}
+    {{ block.super }}
+    <script defer src="{% static 'js/behaviours/review-score.js' %}"></script>
+{% endblock %}
+
+{% block hero %}
+    <c-hero>
+        <c-hero.header
+            title="{{ title }}"
+            subtitle="{% trans 'For' %} <a class='link link-hover' href='{% url 'funds:submissions:detail' submission.id %}'>{{ submission.title }}</a>"
+        />
+    </c-hero>
+{% endblock %}
+
+
+{% block content %}
+    {% include "forms/includes/form_errors.html" with form=form %}
+    <div class="relative my-8" x-data="reviewScore">
+        <!-- Review score sticky display -->
+        <div class="flex absolute inset-y-0 right-0 z-20 flex-col justify-end pointer-events-none">
+            <div
+                class="sticky bottom-4 py-1.5 px-3 shadow-sm pointer-events-auto bg-neutral text-neutral-content"
+                x-cloak
+                x-show="showScore"
+            >
+                <p class="font-semibold">{% trans "Score" %}</p>
+                <p>{% trans "Total:" %} <span x-text="totalScore">-</span></p>
+                <p>{% trans "Average:" %} <span x-text="averageScore">-</span></p>
+            </div>
+        </div>
+
+        <form id="review-form-edit" class="max-w-3xl form" action="" method="post" novalidate>
+            {% csrf_token %}
+            {% for hidden in form.hidden_fields %}
+                {{ hidden }}
+            {% endfor %}
+
+            {% for field in form.visible_fields %}
+                {# to be replaced with better logic when we use stream form #}
+                {% ifchanged field.field.group %}
+                    {% for key, value in form.titles.items %}
+                        {% if key == field.field.group %}
+                            <h2>{{ value }}</h2>
+                        {% endif %}
+                    {% endfor %}
+                {% endifchanged %}
+
+                {% if field.field %}
+                    {% include "forms/includes/field.html" %}
+                {% else %}
+                    <div class="max-w-none field-block prose">
+                        <div>
+                            {{ field }}
+                        </div>
+                    </div>
+                {% endif %}
+            {% endfor %}
+            <div class="flex flex-wrap gap-2 items-center mt-4">
+
+                <button
+                    class="btn btn-primary"
+                    type="submit"
+                    name="submit"
+                >
+                    {% trans "Submit" %}
+                </button>
+
+                {% if not object.id or object.is_draft %}
+                    <button class="btn btn-secondary btn-outline"
+                            type="submit"
+                            name="{{ form.draft_button_name }}"
+                    >
+                        {% trans "Save draft" %}
+                    </button>
+                {% endif %}
+            </div>
+        </form>
+    </div>
+{% endblock %}
+
+{% block extra_js %}
+    <script src="{% static 'js/review-form-actions.js' %}"></script>
+{% endblock %}

@@ -1,0 +1,207 @@
+# Auto-regenerate downstream packages.lock.json on Dependabot NuGet PRs (#203).
+#
+# Dependabot bumps a package in ONE project and regenerates only THAT project's
+# lock file; every downstream project's lock then fails CI's `--locked-mode`
+# restore with NU1004. This heals them automatically. When the bump moves
+# Aspire.Hosting.AppHost, it also pushes the new .github/aspire-bundle.fingerprint
+# (the CI check on the Aspire CLI bundle), which CI's aspire-fingerprint job
+# computed from a fresh download; this workflow runs no Aspire code. Without
+# that value it still pushes the locks and warns. A manual Aspire bump uses the
+# command that check prints. When and why: the design doc's 2026-11-20 amendment.
+#
+# SECURITY MODEL (see docs/superpowers/specs/2026-07-25-dependabot-lockfix-design.md):
+#   - Runs `on: workflow_run`, so the job definition comes from the DEFAULT
+#     branch, never the PR — the PR author cannot change what executes.
+#   - `compute` runs the untrusted restore with no write credentials (only
+#     `actions: read`, to fetch CI's fingerprint artifact from a public repo);
+#     `commit` holds the write token and runs ZERO project code. A restore-time
+#     exploit thus has no token to push with.
+#   - `commit` takes from the artifact only the 10 lock files (each must parse as
+#     JSON) and the fingerprint file (it must pass the fingerprint grammar, checked
+#     by the trusted script).
+#   - The push uses a GitHub App token, not GITHUB_TOKEN: a GITHUB_TOKEN push
+#     would NOT re-trigger CI (recursion prevention), so the PR would never go
+#     green. The App identity != dependabot[bot], so the re-triggered CI is
+#     gated out below (no loop).
+#
+# INERT UNTIL MERGED: workflow_run always runs the default-branch copy, so this
+# does nothing until it lands on main; and it fails closed until the two
+# LOCKFIX_APP_* secrets exist in the `app-token` environment (#1131).
+#
+# SIDE EFFECT: these commits make Dependabot refuse @dependabot rebase on the PR
+# for its lifetime (the branch counts as hand-edited). A PR that later conflicts
+# with main is unstuck with @dependabot recreate, never a rebase. Runbook:
+# .github/AGENTS.md (#1410).
+
+name: Dependabot lockfix
+
+on:
+  workflow_run:
+    workflows: ["CI"]
+    types: [completed]
+
+# Least privilege by default; each job widens only what it needs.
+permissions: {}
+
+concurrency:
+  # Serialize per branch; never cancel — a cancel mid-push could leave no fix.
+  group: lockfix-${{ github.event.workflow_run.head_branch }}
+  cancel-in-progress: false
+
+jobs:
+  compute:
+    name: Regenerate lock files (no credentials)
+    runs-on: ubuntu-26.04
+    # Provenance gate. Requires BOTH actor and triggering_actor to be Dependabot
+    # (a re-run keeps actor but changes triggering_actor), run_attempt == 1, the
+    # nuget branch prefix, and a numeric repo-id match (never a fork).
+    if: >-
+      github.event.workflow_run.event == 'pull_request' &&
+      github.event.workflow_run.actor.login == 'dependabot[bot]' &&
+      github.event.workflow_run.triggering_actor.login == 'dependabot[bot]' &&
+      github.event.workflow_run.run_attempt == 1 &&
+      startsWith(github.event.workflow_run.head_branch, 'dependabot/nuget/') &&
+      github.event.workflow_run.head_repository.id == github.event.repository.id
+    permissions:
+      actions: read # the Aspire bundle fingerprint artifact of the CI run that triggered this
+    steps:
+      - name: Check out the exact commit CI ran on
+        uses: actions/checkout@v7
+        with:
+          # The immutable SHA the gate validated, NOT head_branch (a moving ref
+          # an attacker could advance after the gate passed: TOCTOU).
+          ref: ${{ github.event.workflow_run.head_sha }}
+          persist-credentials: false
+
+      - name: Setup .NET SDK
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+          # No cache: a privileged workflow_run reading a PR-populated cache is a
+          # documented poisoning surface, and this job restores fresh anyway.
+          cache: false
+
+      # When the PR changes the Aspire version, its CI fingerprints a fresh
+      # download and leaves the file as an artifact (ci.yml, aspire-fingerprint
+      # job, which runs no restore and reads no cache). This job runs no Aspire code:
+      # it takes that file only when it names the PR's Aspire version and the
+      # committed one names another. A run without the artifact keeps the
+      # committed file. Like the restore, the script runs from the PR checkout;
+      # the commit job accepts the result only in the fingerprint grammar.
+      - name: Download the Aspire bundle fingerprint CI wrote
+        if: hashFiles('.github/aspire-bundle.fingerprint') != ''
+        continue-on-error: true
+        uses: actions/download-artifact@v8
+        with:
+          name: aspire-bundle-fingerprint
+          path: ${{ runner.temp }}/ci-fingerprint
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ github.token }}
+
+      - name: Take CI's fingerprint when the Aspire version changed
+        if: hashFiles('.github/aspire-bundle.fingerprint') != ''
+        run: .github/scripts/aspire-bundle-fingerprint.sh --adopt "$RUNNER_TEMP/ci-fingerprint/aspire-bundle.fingerprint"
+
+      - name: Regenerate every lock file
+        env:
+          # Restore into a throwaway dir, not the shared global cache.
+          NUGET_PACKAGES: ${{ runner.temp }}/nuget-packages
+        run: >-
+          dotnet restore Cluckwork.slnx --force-evaluate
+          --configfile .github/nuget.lockfix.config
+
+      - name: Upload the regenerated lock files
+        uses: actions/upload-artifact@v7
+        with:
+          name: lockfiles
+          if-no-files-found: error
+          # The fingerprint lives under .github/, which upload-artifact skips by default.
+          include-hidden-files: true
+          retention-days: 1
+          # These 10 lock paths (every project in Cluckwork.slnx; the two AppHost ones
+          # were missing from the hand-written #203 list) and the Aspire fingerprint
+          # span src/, tests/ and .github/, so the artifact's
+          # least-common-ancestor is the repo root: each file is preserved with
+          # its full repo-relative path. lockfix-apply.sh relies on this: it
+          # reads each lock back out at $ARTIFACT_DIR/<repo-relative-path>.
+          path: |
+            src/Cluckwork.Domain/packages.lock.json
+            src/Cluckwork.Application/packages.lock.json
+            src/Cluckwork.Infrastructure/packages.lock.json
+            src/Cluckwork.Api/packages.lock.json
+            src/Cluckwork.AppHost/packages.lock.json
+            src/Cluckwork.Analyzers/packages.lock.json
+            tests/Cluckwork.Domain.Tests/packages.lock.json
+            tests/Cluckwork.Application.Tests/packages.lock.json
+            tests/Cluckwork.Api.IntegrationTests/packages.lock.json
+            tests/Cluckwork.AppHost.Tests/packages.lock.json
+            .github/aspire-bundle.fingerprint
+
+  commit:
+    name: Commit and push the refreshed locks
+    needs: compute
+    runs-on: ubuntu-26.04
+    # The App secrets live in the `app-token` environment, limited to main and
+    # release/v*.*.x (#1131). workflow_run sets GITHUB_REF to the default
+    # branch, so the `main` rule admits this job whatever the Dependabot
+    # branch is called.
+    environment:
+      name: app-token
+      deployment: false
+    permissions:
+      contents: write
+    steps:
+      # The classifier and the path allowlist must come from TRUSTED code, never
+      # the PR checkout (which a PR could have replaced). Default branch only.
+      - name: Check out trusted tooling (default branch)
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+          path: trusted
+
+      - name: Mint a short-lived GitHub App token
+        id: app
+        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
+        with:
+          client-id: ${{ secrets.LOCKFIX_APP_CLIENT_ID }}
+          private-key: ${{ secrets.LOCKFIX_APP_PRIVATE_KEY }}
+          # Cap the token at the one permission this job needs. The same App now
+          # also backs the Release workflow, which needs pull-requests and issues
+          # write — without this cap those would ride along into the TOKEN held
+          # by the job that pushes to a Dependabot branch.
+          #
+          # Be precise about what this does and does not buy. It caps the token
+          # the action RETURNS. It does not cap the PRIVATE KEY on the line
+          # above, which can mint a token carrying the App's full grant. So
+          # widening the App does widen what any job holding this secret could
+          # obtain — the cap makes that a deliberate act rather than the default,
+          # it does not make it impossible. What actually keeps this job narrow
+          # is the surrounding design: it runs no PR-controlled code (see the
+          # header), and the script it does run comes from the default-branch
+          # checkout. Accepted as residual risk rather than split into a second
+          # App; revisit if a consumer ever needs a permission that would be
+          # damaging here.
+          permission-contents: write
+
+      - name: Check out the PR head for pushing
+        uses: actions/checkout@v7
+        with:
+          # Same immutable SHA as compute. Pushing a commit built on this SHA is
+          # a fast-forward ONLY if the branch tip still equals it — a built-in
+          # compare-and-swap (see the non-force push below).
+          ref: ${{ github.event.workflow_run.head_sha }}
+          token: ${{ steps.app.outputs.token }}
+          path: pr
+
+      - name: Download the regenerated lock files
+        uses: actions/download-artifact@v8
+        with:
+          name: lockfiles
+          path: ${{ runner.temp }}/locks
+
+      - name: Apply, classify, and push
+        env:
+          ARTIFACT_DIR: ${{ runner.temp }}/locks
+          HEAD_BRANCH: ${{ github.event.workflow_run.head_branch }}
+        run: bash trusted/.github/scripts/lockfix-apply.sh

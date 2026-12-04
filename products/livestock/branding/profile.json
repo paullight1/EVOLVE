@@ -1,0 +1,14 @@
+{
+  "id": "evolvelivestock",
+  "display_name": "Evolve Livestock",
+  "primary": "#087443",
+  "hover": "#065C35",
+  "dark": "#153C2C",
+  "surface": "#F1F8F3",
+  "accent": "#2A9A64",
+  "locale": "en-NG",
+  "timezone": "Africa/Lagos",
+  "currency": "NGN",
+  "country": "NG",
+  "note": "Deployment defaults to configure; does not imply currency or workflow localisation has been completed."
+}

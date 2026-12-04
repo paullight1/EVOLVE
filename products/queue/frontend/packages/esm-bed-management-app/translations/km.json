@@ -1,0 +1,22 @@
+{
+  "actions": "Actions",
+  "addBed": "Add bed",
+  "allocationStatus": "Allocated",
+  "bedId": "Bed ID",
+  "beds": "Beds",
+  "checkFilters": "Check the filters above",
+  "description": "Description",
+  "editBedTag": "Edit Bed Tag",
+  "error": "Error",
+  "errorCreatingForm": "Error creating bed",
+  "errorFetchingbedInformation": "Error fetching bed information",
+  "filterByOccupancyStatus": "Filter by occupancy status",
+  "ids": "Id",
+  "name": "Name",
+  "no": "No",
+  "No data": "No data to display",
+  "or": "or",
+  "save": "Save",
+  "viewBeds": "View beds",
+  "yes": "Yes"
+}

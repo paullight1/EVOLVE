@@ -1,0 +1,16 @@
+{
+  "id": "lending",
+  "directory": "foundations/frappe/lending",
+  "repository": "https://github.com/frappe/lending",
+  "ref": "version-16",
+  "commit": "c3135b9d3df27dbe889e5d78c2eeabdd1ef594ab",
+  "license": "GPL-3.0",
+  "provenance": "foundations/frappe/lending/UPSTREAM.json",
+  "import_scope": "new_snapshot",
+  "license_files": {
+    "license.txt": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+  },
+  "upstream_tracked_files": 688,
+  "tracked_file_list": "catalog/upstream-files/lending.json.gz",
+  "tracked_file_list_sha256": "01377b51ebb48674b4da4753316216014463d9a459e0b5aa194daefdaa1f9854"
+}

@@ -1,0 +1,68 @@
+{% load i18n invoice_tools humanize heroicons %}
+{% load can from permission_tags %}
+
+<section id="invoices" class="card card-border">
+    <header class="card-header">
+        <h2 class="card-title">{% trans "Invoices" %}</h2>
+
+        {% can "add_invoice" object as can_add_invoice %}
+        {% if can_add_invoice %}
+            <a
+                class="btn btn-primary btn-sm"
+                href="{% url "apply:projects:invoice" pk=object.pk %}"
+            >
+                {% trans "Add Invoice" %}
+            </a>
+        {% endif %}
+    </header>
+
+    <div class="overflow-x-auto p-2"  x-data="{ showrejected: false }">
+        {% if object.invoices.not_rejected %}
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>{% trans "Date submitted" %}</th>
+                        <th>{% trans "Invoice date" %}</th>
+                        <th>{% trans "Invoice no." %}</th>
+                        <th>{% trans "Status" %}</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody hx-get="{% url 'apply:projects:partial-invoices-status' pk=object.pk %}" hx-trigger="invoicesUpdated from:body">
+                    {% include "application_projects/partials/invoice_status_table.html" with invoices=object.invoices.not_rejected rejected=False %}
+                </tbody>
+            </table>
+        {% else %}
+            <p class="p-4 text-sm text-fg-muted">{% trans "No active invoices yet." %}</p>
+        {% endif %}
+
+        {% if object.invoices.rejected %}
+            <p class="mb-2 text-center">
+                {% trans "Show rejected" as showrejectedtext %}
+                {% trans "Hide rejected" as hiderejectedtext %}
+                <button
+                    class="btn btn-sm btn-ghost"
+                    @click.prevent="showrejected = ! showrejected"
+                    x-text="showrejected ? '{{ hiderejectedtext }}' : '{{ showrejectedtext }}'"
+                >
+                    {{ showrejectedtext }}
+                </button>
+            </p>
+
+            <table class="table" x-show="showrejected">
+                <thead>
+                    <tr>
+                        <th>{% trans "Date submitted" %}</th>
+                        <th>{% trans "Invoice date" %}</th>
+                        <th>{% trans "Invoice no." %}</th>
+                        <th>{% trans "Status" %}</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody id="rejected-invoice-table" hx-get="{% url 'apply:projects:partial-rejected-invoices-status' pk=object.pk %}" hx-trigger="rejectedInvoicesUpdated from:body">
+                    {% include "application_projects/partials/invoice_status_table.html" with invoices=object.invoices.rejected rejected=True %}
+                </tbody>
+            </table>
+        {% endif %}
+    </div>
+</section>

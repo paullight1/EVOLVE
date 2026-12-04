@@ -1,0 +1,38 @@
+{
+  "date": "2026-12-04",
+  "products": 15,
+  "new_source_snapshots": 6,
+  "tracked_upstream_paths": 10725,
+  "frappe_profiles_total": 25,
+  "checks": {
+    "frappe_branding_contract_tests": {
+      "passed": 8,
+      "failed": 0,
+      "covers": [
+        "old twelve profiles retained",
+        "thirteen new profile IDs",
+        "app-rail internal IDs preserved",
+        "new product names reach serialized website boot",
+        "site separation",
+        "supported settings writes"
+      ]
+    },
+    "python_syntax": "passed: original Evolve Frappe extension, helper and tests",
+    "javascript_syntax": "passed: Membership extension and OpenG2P title module",
+    "xml_svg": "passed: changed OpenG2P templates and new assets, Membership extension manifest",
+    "source_inventory": "passed: six complete tracked-path inventories",
+    "licence_hashes": "passed: retained upstream licence files"
+  },
+  "not_executed": [
+    "Frappe Bench/database and migrations",
+    "OpenG2P Odoo17 distribution and external addon resolution",
+    "CiviCRM PHP/CMS runtime and resource rendering",
+    "live payment, NRS/DigiTax, customs, SMS, email or biometrics",
+    "customer production deployment"
+  ],
+  "notes": [
+    "Funeral, Mortuary, Waste and Guard use explicitly labeled foundations; dedicated vertical workflows remain development work.",
+    "EXIM version-16 declares Frappe/ERPNext >=16,<17, correcting the earlier version-15 research limitation.",
+    "Membership core remains unmodified; branding is a separate native CiviCRM extension."
+  ]
+}

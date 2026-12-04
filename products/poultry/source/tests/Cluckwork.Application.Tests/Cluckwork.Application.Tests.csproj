@@ -1,0 +1,38 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- One seam-surface fixture declares a function pointer (#847). -->
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp" />
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp.Analyzer.Testing" />
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp.Workspaces" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="Architecture/Data/coupling-matrix.md" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Cluckwork.Domain\Cluckwork.Domain.csproj" />
+    <ProjectReference Include="..\..\src\Cluckwork.Application\Cluckwork.Application.csproj" />
+    <ProjectReference Include="..\..\src\Cluckwork.Infrastructure\Cluckwork.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\src\Cluckwork.Analyzers\Cluckwork.Analyzers.csproj" />
+  </ItemGroup>
+
+  <!-- The source guards parse src/ with the symbols the compiler defines,
+       including the SDK's implicit framework symbols such as
+       NETCOREAPP3_1_OR_GREATER (#1053). They exist only after
+       AddImplicitDefineConstants runs, so embed them from a target. -->
+  <Target Name="EmbedDefineConstants" AfterTargets="AddImplicitDefineConstants" BeforeTargets="GetAssemblyAttributes">
+    <ItemGroup>
+      <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute">
+        <_Parameter1>DefineConstants</_Parameter1>
+        <_Parameter2>$(DefineConstants)</_Parameter2>
+      </AssemblyAttribute>
+    </ItemGroup>
+  </Target>
+
+</Project>

@@ -1,0 +1,8 @@
+<?xml version="1.0"?>
+<extension key="org.evolve.membership" type="module">
+  <file>evolvemembership</file><name>Evolve Membership</name>
+  <description>Evolve names, logo and presentation for CiviCRM membership deployments.</description>
+  <license>AGPL-3.0</license><maintainer><author>Evolve</author></maintainer>
+  <version>0.1.0</version><releaseDate>2026-12-04</releaseDate><develStage>beta</develStage>
+  <compatibility><ver>6.21</ver></compatibility>
+</extension>

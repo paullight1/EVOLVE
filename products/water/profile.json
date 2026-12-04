@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "water",
+  "catalog_id": "evolvewater",
+  "display_name": "Evolve Water",
+  "profile": "water",
+  "foundation": "frappe-v16",
+  "applications": [
+    "erpnext",
+    "evolve_branding"
+  ],
+  "source_paths": [
+    "foundations/frappe/frappe",
+    "foundations/frappe/erpnext",
+    "products/_frappe/evolve_branding"
+  ],
+  "branding_app": "evolve_branding",
+  "entry_path": "/app/manufacturing",
+  "readiness": "configured manufacturing foundation; water-production workflow acceptance pending",
+  "acceptance_gate": "Configure sachet/bottle pack sizes, treatment and microbiology checks, batch traceability, yields, wastage and required factory records."
+}

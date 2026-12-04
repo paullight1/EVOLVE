@@ -1,0 +1,8 @@
+# Run from source/, with the upstream compose file first.
+name: evolvebillboard
+services:
+  cms-web:
+    image: evolve/billboard:2026.11.88
+    build:
+      context: .
+      dockerfile: Dockerfile

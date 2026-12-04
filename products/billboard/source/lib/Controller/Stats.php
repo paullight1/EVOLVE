@@ -1,0 +1,960 @@
+<?php
+/*
+ * Xibo Digital Signage
+ * Copyright (C) 2006-2026 Xibo Signage Ltd
+ *
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU Affero General Public License as published
+ * by the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+ * GNU Affero General Public License for more details.
+ *
+ * You should have received a copy of the GNU Affero General Public License
+ * along with this program. If not, see <https://www.gnu.org/licenses/>.
+ *
+ * This program is also available under a commercial licence from
+ * Xibo Signage Ltd. See https://xibosignage.com/terms
+ */
+namespace Xibo\Controller;
+
+use Carbon\Carbon;
+use OpenApi\Attributes as OA;
+use Psr\Http\Message\ResponseInterface;
+use Slim\Http\Response as Response;
+use Slim\Http\ServerRequest as Request;
+use Xibo\Factory\DisplayFactory;
+use Xibo\Helper\DateFormatHelper;
+use Xibo\Helper\Random;
+use Xibo\Helper\SendFile;
+use Xibo\Service\ReportServiceInterface;
+use Xibo\Storage\StorageServiceInterface;
+use Xibo\Storage\TimeSeriesStoreInterface;
+use Xibo\Support\Exception\InvalidArgumentException;
+use Xibo\Support\Exception\NotFoundException;
+
+/**
+ * Class Stats
+ * @package Xibo\Controller
+ */
+#[OA\Schema(
+    schema: 'StatisticsData',
+    properties: [
+        new OA\Property(property: 'type', type: 'string'),
+        new OA\Property(property: 'display', type: 'string'),
+        new OA\Property(property: 'displayId', type: 'integer'),
+        new OA\Property(property: 'layout', type: 'string'),
+        new OA\Property(property: 'layoutId', type: 'integer'),
+        new OA\Property(property: 'media', type: 'string'),
+        new OA\Property(property: 'mediaId', type: 'integer'),
+        new OA\Property(property: 'widgetId', type: 'integer'),
+        new OA\Property(property: 'scheduleId', type: 'integer'),
+        new OA\Property(property: 'numberPlays', type: 'integer'),
+        new OA\Property(property: 'duration', type: 'integer'),
+        new OA\Property(property: 'start', type: 'string'),
+        new OA\Property(property: 'end', type: 'string'),
+        new OA\Property(property: 'statDate', type: 'string'),
+        new OA\Property(property: 'tag', type: 'string')
+    ]
+)]
+#[OA\Schema(
+    schema: 'TimeDisconnectedData',
+    properties: [
+        new OA\Property(property: 'display', type: 'string'),
+        new OA\Property(property: 'displayId', type: 'integer'),
+        new OA\Property(property: 'duration', type: 'integer'),
+        new OA\Property(property: 'start', type: 'string'),
+        new OA\Property(property: 'end', type: 'string'),
+        new OA\Property(property: 'isFinished', type: 'boolean')
+    ]
+)]
+class Stats extends Base
+{
+    public function __construct(
+        private readonly StorageServiceInterface $store,
+        private readonly TimeSeriesStoreInterface $timeSeriesStore,
+        private readonly ReportServiceInterface $reportService,
+        private readonly DisplayFactory $displayFactory,
+    ) {
+    }
+
+    /**
+     * @param Request $request
+     * @param Response $response
+     * @return ResponseInterface|Response
+     */
+    public function availableReports(Request $request, Response $response): Response|ResponseInterface
+    {
+        return $response
+            ->withStatus(200)
+            ->withJson([
+                'availableReports' => $this->reportService->listReports(),
+            ]);
+    }
+
+    #[OA\Get(
+        path: '/stats',
+        operationId: 'statsSearch',
+        tags: ['statistics']
+    )]
+    #[OA\Parameter(
+        name: 'type',
+        description: 'The type of stat to return. Layout|Media|Widget',
+        in: 'query',
+        required: false,
+        schema: new OA\Schema(type: 'string')
+    )]
+    #[OA\Parameter(
+        name: 'fromDt',
+        description: 'The start date for the filter. Default = 24 hours ago',
+        in: 'query',
+        required: false,
+        schema: new OA\Schema(type: 'string')
+    )]
+    #[OA\Parameter(
+        name: 'toDt',
+        description: 'The end date for the filter. Default = now.',
+        in: 'query',
+        required: false,
+        schema: new OA\Schema(type: 'string')
+    )]
+    #[OA\Parameter(
+        name: 'statDate',
+        description: 'The statDate filter returns records that are greater than or equal a particular date', // phpcs:ignore
+        in: 'query',
+        required: false,
+        schema: new OA\Schema(type: 'string')
+    )]
+    #[OA\Parameter(
+        name: 'statId',
+        description: 'The statId filter returns records that are greater than a particular statId',
+        in: 'query',
+        required: false,
+        schema: new OA\Schema(type: 'string')
+    )]
+    #[OA\Parameter(
+        name: 'displayId',
+        description: 'An optional display Id to filter',
+        in: 'query',
+        required: false,
+        schema: new OA\Schema(type: 'integer')
+    )]
+    #[OA\Parameter(
+        name: 'displayIds',
+        description: 'An optional array of display Id to filter',
+        in: 'query',
+        required: false,
+        schema: new OA\Schema(type: 'array', items: new OA\Items(type: 'integer'))
+    )]
+    #[OA\Parameter(
+        name: 'layoutId',
+        description: 'An optional array of layout Id to filter',
+        in: 'query',
+        required: false,
+        schema: new OA\Schema(type: 'array', items: new OA\Items(type: 'integer'))
+    )]
+    #[OA\Parameter(
+        name: 'parentCampaignId',
+        description: 'An optional Parent Campaign ID to filter',
+        in: 'query',
+        required: false,
+        schema: new OA\Schema(type: 'integer')
+    )]
+    #[OA\Parameter(
+        name: 'mediaId',
+        description: 'An optional array of media Id to filter',
+        in: 'query',
+        required: false,
+        schema: new OA\Schema(type: 'array', items: new OA\Items(type: 'integer'))
+    )]
+    #[OA\Parameter(
+        name: 'campaignId',
+        description: 'An optional Campaign Id to filter',
+        in: 'query',
+        required: false,
+        schema: new OA\Schema(type: 'integer')
+    )]
+    #[OA\Parameter(
+        name: 'returnDisplayLocalTime',
+        description: 'true/1/On if the results should be in display local time, otherwise CMS time',
+        in: 'query',
+        required: false,
+        schema: new OA\Schema(type: 'boolean')
+    )]
+    #[OA\Parameter(
+        name: 'returnDateFormat',
+        description: 'A PHP formatted date format for how the dates in this call should be returned.',
+        in: 'query',
+        required: false,
+        schema: new OA\Schema(type: 'string')
+    )]
+    #[OA\Parameter(
+        name: 'embed',
+        description: 'Should the return embed additional data, options are layoutTags,displayTags and mediaTags', // phpcs:ignore
+        in: 'query',
+        required: false,
+        schema: new OA\Schema(type: 'string')
+    )]
+    #[OA\Response(
+        response: 200,
+        description: 'successful operation',
+        content: new OA\JsonContent(
+            type: 'array',
+            items: new OA\Items(ref: '#/components/schemas/StatisticsData')
+        )
+    )]
+    /**
+     * Stats API
+     *
+     * @param Request $request
+     * @param Response $response
+     * @return ResponseInterface|Response
+     * @throws InvalidArgumentException
+     * @throws \Xibo\Support\Exception\GeneralException
+     * @throws \Xibo\Support\Exception\NotFoundException
+     */
+    public function grid(Request $request, Response $response): Response|ResponseInterface
+    {
+        $sanitizedQueryParams = $this->getSanitizer($request->getQueryParams());
+
+        $fromDt = $sanitizedQueryParams->getDate('fromDt', ['default' => Carbon::now()->subDay()]);
+        $toDt = $sanitizedQueryParams->getDate('toDt', ['default' => Carbon::now()]);
+        $type = strtolower($sanitizedQueryParams->getString('type', ['default' => '']));
+
+        $displayId = $sanitizedQueryParams->getInt('displayId');
+        $displays = $sanitizedQueryParams->getIntArray('displayIds', ['default' => []]);
+        $layoutIds = $sanitizedQueryParams->getIntArray('layoutId', ['default' => []]);
+        $mediaIds = $sanitizedQueryParams->getIntArray('mediaId', ['default' => []]);
+        $statDate = $sanitizedQueryParams->getDate('statDate');
+        $statDateLessThan = $sanitizedQueryParams->getDate('statDateLessThan');
+        $statId = $sanitizedQueryParams->getString('statId');
+        $campaignId = $sanitizedQueryParams->getInt('campaignId');
+        $parentCampaignId = $sanitizedQueryParams->getInt('parentCampaignId');
+        $eventTag = $sanitizedQueryParams->getString('eventTag');
+
+        // Return formatting
+        $returnDisplayLocalTime = $sanitizedQueryParams->getCheckbox('returnDisplayLocalTime');
+        $returnDateFormat = $sanitizedQueryParams->getString(
+            'returnDateFormat',
+            ['default' => DateFormatHelper::getSystemFormat()]
+        );
+
+        // Embed Tags
+        $embed = explode(',', $sanitizedQueryParams->getString('embed', ['default' => '']));
+
+        // CMS timezone
+        $defaultTimezone = $this->getConfig()->getSetting('defaultTimezone');
+
+        // Paging
+        $start = $sanitizedQueryParams->getInt('start', ['default' => 0]);
+        $length = $sanitizedQueryParams->getInt('length', ['default' => 10]);
+
+        // Merge displayId and displayIds
+        if ($displayId != 0) {
+            $displays = array_unique(array_merge($displays, [$displayId]));
+        }
+
+        // Do not filter by display if super admin and no display is selected
+        // Super admin will be able to see stat records of deleted display, we will not filter by display later
+        $timeZoneCache = [];
+        $displayIds = $this->authoriseDisplayIds($displays, $timeZoneCache);
+
+        // Call the time series interface getStats
+        $resultSet = $this->timeSeriesStore->getStats(
+            [
+                'fromDt'=> $fromDt,
+                'toDt'=> $toDt,
+                'type' => $type,
+                'displayIds' => $displayIds,
+                'layoutIds' => $layoutIds,
+                'mediaIds' => $mediaIds,
+                'statDate' => $statDate,
+                'statDateLessThan' => $statDateLessThan,
+                'statId' => $statId,
+                'campaignId' => $campaignId,
+                'parentCampaignId' => $parentCampaignId,
+                'eventTag' => $eventTag,
+                'displayTags' => in_array('displayTags', $embed),
+                'layoutTags' => in_array('layoutTags', $embed),
+                'mediaTags' => in_array('mediaTags', $embed),
+                'start' => $start,
+                'length' => $length,
+            ]
+        );
+
+        $rows = [];
+        foreach ($resultSet->getArray() as $row) {
+            $entry = [];
+
+            // Load my row into the sanitizer
+            $sanitizedRow = $this->getSanitizer($row);
+
+            // Core details
+            $entry['id'] = $resultSet->getIdFromRow($row);
+            $entry['type'] = strtolower($sanitizedRow->getString('type'));
+            $entry['displayId'] = $sanitizedRow->getInt(('displayId'));
+
+            // Get the start/end date
+            $start = $resultSet->getDateFromValue($row['start']);
+            $end = $resultSet->getDateFromValue($row['end']);
+
+            if ($returnDisplayLocalTime) {
+                // Convert the dates to the display timezone.
+                if (!array_key_exists($entry['displayId'], $timeZoneCache)) {
+                    try {
+                        $display = $this->displayFactory->getById($entry['displayId']);
+                        $timeZoneCache[$entry['displayId']] = (empty($display->timeZone))
+                            ? $defaultTimezone
+                            : $display->timeZone;
+                    } catch (\Xibo\Support\Exception\NotFoundException $e) {
+                        $timeZoneCache[$entry['displayId']] = $defaultTimezone;
+                    }
+                }
+                $start = $start->tz($timeZoneCache[$entry['displayId']]);
+                $end = $end->tz($timeZoneCache[$entry['displayId']]);
+            }
+
+            $widgetId = $sanitizedRow->getInt('widgetId', ['default' => 0]);
+            $widgetName = $sanitizedRow->getString('media');
+            $widgetName = ($widgetName == '' &&  $widgetId != 0) ? __('Deleted from Layout') : $widgetName;
+
+            $entry['display'] = $sanitizedRow->getString('display', ['default' => __('Not Found')]);
+            $entry['layout'] = $sanitizedRow->getString('layout', ['default' => __('Not Found')]);
+            $entry['media'] = $widgetName;
+            $entry['numberPlays'] = $sanitizedRow->getInt('count');
+            $entry['duration'] = $sanitizedRow->getInt('duration');
+            $entry['start'] = $start->format($returnDateFormat);
+            $entry['end'] = $end->format($returnDateFormat);
+            $entry['layoutId'] = $sanitizedRow->getInt('layoutId', ['default' => 0]);
+            $entry['campaignId'] = $sanitizedRow->getInt('campaignId', ['default' => 0]);
+            $entry['widgetId'] = $widgetId;
+            $entry['mediaId'] = $sanitizedRow->getInt('mediaId', ['default' => 0]);
+            $entry['scheduleId'] = $sanitizedRow->getInt('scheduleId', ['default' => 0]);
+            $entry['tag'] = $sanitizedRow->getString('tag');
+            $entry['statDate'] = isset($row['statDate'])
+                ? $resultSet->getDateFromValue($row['statDate'])->format(DateFormatHelper::getSystemFormat())
+                : '';
+            $entry['engagements'] = $resultSet->getEngagementsFromRow($row);
+
+            // Tags
+            // ----
+            // Display tags
+            $tagFilter = $resultSet->getTagFilterFromRow($row);
+            if (in_array('displayTags', $embed)) {
+                $entry['displayTags'] = $tagFilter->dg ?? [];
+            }
+
+            // Layout tags
+            if (in_array('layoutTags', $embed)) {
+                $entry['layoutTags'] = $tagFilter->layout ?? [];
+            }
+
+            // Media tags
+            if (in_array('mediaTags', $embed)) {
+                $entry['mediaTags'] = $tagFilter->media ?? [];
+            }
+
+            $rows[] = $entry;
+        }
+
+        $this->getState()->template = 'grid';
+        $this->getState()->recordsTotal = $resultSet->getTotalCount();
+        $this->getState()->setData($rows);
+
+        return $this->render($request, $response);
+    }
+
+    /**
+     * Bandwidth Data
+     * @param Request $request
+     * @param Response $response
+     * @return ResponseInterface|Response
+     * @throws InvalidArgumentException
+     * @throws \Xibo\Support\Exception\ControllerNotImplemented
+     * @throws \Xibo\Support\Exception\GeneralException
+     * @throws \Xibo\Support\Exception\NotFoundException
+     */
+    public function bandwidthData(Request $request, Response $response): Response|ResponseInterface
+    {
+        $sanitizedParams = $this->getSanitizer($request->getParams());
+        $fromDt = $sanitizedParams->getDate(
+            'fromDt',
+            ['default' => $sanitizedParams->getDate('bandwidthFromDt')]
+        );
+        $toDt = $sanitizedParams->getDate('toDt', ['default' => $sanitizedParams->getDate('bandwidthToDt')]);
+
+        // Get an array of display id this user has access to.
+        $displayIds = [];
+
+        foreach ($this->displayFactory->query(null, []) as $display) {
+            $displayIds[] = $display->displayId;
+        }
+
+        if (count($displayIds) <= 0) {
+            throw new InvalidArgumentException(__('No displays with View permissions'), 'displays');
+        }
+
+        // Get some data for a bandwidth chart
+        $dbh = $this->store->getConnection();
+
+        $displayId = $sanitizedParams->getInt('displayId');
+        $params = array(
+            'month' => $fromDt
+                ->setDateTime($fromDt->year, $fromDt->month, 1, 0, 0)->format('U'),
+            'month2' => $toDt
+                ->addMonth()
+                ->setDateTime($toDt->year, $toDt->month, 1, 0, 0)->format('U')
+        );
+
+        $SQL = 'SELECT display.display, IFNULL(SUM(Size), 0) AS size ';
+
+        if ($displayId != 0) {
+            $SQL .= ', bandwidthtype.name AS type ';
+        }
+
+        // For user with limited access, return only data for displays this user has permissions to.
+        $joinType = ($this->getUser()->isSuperAdmin()) ? 'LEFT OUTER JOIN' : 'INNER JOIN';
+
+        $SQL .= ' FROM `bandwidth` ' .
+            $joinType . ' `display`
+                ON display.displayid = bandwidth.displayid 
+                AND display.displayId IN (' . implode(',', $displayIds) . ') ';
+
+        if ($displayId != 0) {
+            $SQL .= '
+                    INNER JOIN bandwidthtype
+                    ON bandwidthtype.bandwidthtypeid = bandwidth.type
+                ';
+        }
+
+        $SQL .= '  WHERE month > :month
+                AND month < :month2 ';
+
+        if ($displayId != 0) {
+            $SQL .= ' AND display.displayid = :displayid ';
+            $params['displayid'] = $displayId;
+        }
+
+        $SQL .= 'GROUP BY display.display ';
+
+        if ($displayId != 0) {
+            $SQL .= ' , bandwidthtype.name ';
+        }
+
+        $SQL .= 'ORDER BY display.display';
+
+        $sth = $dbh->prepare($SQL);
+
+        $sth->execute($params);
+
+        // Get the results
+        $results = $sth->fetchAll();
+
+        $maxSize = 0;
+        foreach ($results as $library) {
+            $maxSize = ($library['size'] > $maxSize) ? $library['size'] : $maxSize;
+        }
+
+        // Decide what our units are going to be, based on the size
+        $base = ($maxSize > 0) ? (int)floor(log($maxSize) / log(1024)) : 0;
+
+        $labels = [];
+        $data = [];
+        $backgroundColor = [];
+
+        foreach ($results as $row) {
+            // label depends whether we are filtered by display
+            if ($displayId != 0) {
+                $labels[] = $row['type'];
+            } else {
+                $labels[] = $row['display'] === null ? __('Deleted Displays') : $row['display'];
+            }
+            $backgroundColor[] = ($row['display'] === null) ? 'rgb(255,0,0)' : 'rgb(11, 98, 164)';
+            $data[] = round((double)$row['size'] / (pow(1024, $base)), 2);
+        }
+
+        // Set up some suffixes
+        $suffixes = array('bytes', 'k', 'M', 'G', 'T');
+
+        $bandwidthResult = [
+            'labels' => $labels,
+            'data' => $data,
+            'backgroundColor' => $backgroundColor,
+            'postUnits' => ($suffixes[$base] ?? '')
+        ];
+
+        if ($this->isJson($request)) {
+            $this->getState()->template = '';
+            $this->getState()->setData($bandwidthResult);
+        } else {
+            $this->getState()->extra = $bandwidthResult;
+        }
+
+        return $this->render($request, $response);
+    }
+
+    /**
+     * @param Request $request
+     * @param Response $response
+     * @return ResponseInterface|Response
+     * @throws InvalidArgumentException
+     * @throws \Xibo\Support\Exception\GeneralException
+     * @throws \Xibo\Support\Exception\NotFoundException
+     */
+    public function exportStatsCount(Request $request, Response $response): Response|ResponseInterface
+    {
+        $sanitizedParams = $this->getSanitizer($request->getParams());
+        $fromDt = $sanitizedParams->getDate('fromDt');
+        $toDt = $sanitizedParams->getDate('toDt');
+        $displayId = $sanitizedParams->getInt('displayId');
+
+        if ($fromDt != null) {
+            $fromDt->startOfDay();
+        }
+
+        if ($toDt != null) {
+            $toDt->addDay()->startOfDay();
+        }
+
+        // If fromDt and toDt are identical, assume an entire day
+        if ($fromDt != null && $toDt != null && $fromDt == $toDt) {
+            $toDt->addDay();
+        }
+
+        // Do not filter by display if super admin and no display is selected
+        // Super admin will be able to see stat records of deleted display, we will not filter by display later
+        $displayIds = [];
+        if (!$this->getUser()->isSuperAdmin()) {
+            foreach ($this->displayFactory->query() as $display) {
+                $displayIds[] = $display->displayId;
+            }
+
+            if (count($displayIds) <= 0) {
+                throw new InvalidArgumentException(__('No displays with View permissions'), 'displays');
+            }
+
+            if ($displayId != 0) {
+                if (!in_array($displayId, $displayIds)) {
+                    $displayIds = [-1];
+                } else {
+                    $displayIds = [$displayId];
+                }
+            }
+        } else {
+            if ($displayId != 0) {
+                $displayIds = [$displayId];
+            }
+        }
+
+        $resultSet = $this->timeSeriesStore->getExportStatsCount([
+            'fromDt' => $fromDt,
+            'toDt' => $toDt,
+            'displayIds' => $displayIds,
+        ]);
+
+        return $response
+            ->withStatus(200)
+            ->withJson($resultSet);
+    }
+
+    /**
+     * Outputs a CSV of stats
+     * @param Request $request
+     * @param Response $response
+     * @return ResponseInterface|Response
+     * @throws InvalidArgumentException
+     * @throws \Xibo\Support\Exception\ControllerNotImplemented
+     * @throws \Xibo\Support\Exception\GeneralException
+     * @throws \Xibo\Support\Exception\NotFoundException
+     */
+    public function export(Request $request, Response $response): Response|ResponseInterface
+    {
+        $sanitizedParams = $this->getSanitizer($request->getParams());
+        // We are expecting some parameters
+        $fromDt = $sanitizedParams->getDate('fromDt');
+        $toDt = $sanitizedParams->getDate('toDt');
+        $displayId = $sanitizedParams->getInt('displayId');
+        $tempFileName = $this->getConfig()->getSetting('LIBRARY_LOCATION')
+            . 'temp/stats_' . Random::generateString();
+        $isOutputUtc = $sanitizedParams->getCheckbox('isOutputUtc');
+
+        // Do not filter by display if super admin and no display is selected
+        // Super admin will be able to see stat records of deleted display, we will not filter by display later
+        $displayIds = [];
+        if (!$this->getUser()->isSuperAdmin()) {
+            // Get an array of display id this user has access to.
+            foreach ($this->displayFactory->query() as $display) {
+                $displayIds[] = $display->displayId;
+            }
+
+            if (count($displayIds) <= 0) {
+                throw new InvalidArgumentException(__('No displays with View permissions'), 'displays');
+            }
+
+            // Set displayIds as [-1] if the user selected a display for which they don't have permission
+            if ($displayId != 0) {
+                if (!in_array($displayId, $displayIds)) {
+                    $displayIds = [-1];
+                } else {
+                    $displayIds = [$displayId];
+                }
+            }
+        } else {
+            if ($displayId != 0) {
+                $displayIds = [$displayId];
+            }
+        }
+
+        if ($fromDt == null || $toDt == null) {
+            throw new InvalidArgumentException(__('Both fromDt/toDt should be provided'), 'fromDt/toDt');
+        }
+
+        $fromDt->startOfDay();
+        $toDt->addDay()->startOfDay();
+
+        // What if the fromdt and todt are exactly the same?
+        // in this case assume an entire day from midnight
+        // on the fromdt to midnight on the todt (i.e. add a day to the todt)
+        if ($fromDt == $toDt) {
+            $toDt->addDay();
+        }
+
+        // Get result set
+        $resultSet =  $this->timeSeriesStore->getStats([
+            'fromDt'=> $fromDt,
+            'toDt'=> $toDt,
+            'displayIds' => $displayIds,
+        ]);
+
+        $out = fopen($tempFileName, 'w');
+        fputcsv(
+            $out,
+            [
+                'Stat Date',
+                'Type',
+                'FromDT',
+                'ToDT',
+                'Layout',
+                'Campaign',
+                'Display',
+                'Media',
+                'Tag',
+                'Duration',
+                'Count',
+                'Engagements'
+            ]
+        );
+
+        $defaultTimezone = $this->getConfig()->getSetting('defaultTimezone');
+
+        while ($row = $resultSet->getNextRow()) {
+            $sanitizedRow = $this->getSanitizer($row);
+            $sanitizedRow->setDefaultOptions(['defaultIfNotExists' => true]);
+
+            // Read the columns
+            $type = strtolower($sanitizedRow->getString('type'));
+            $statDate = isset($row['statDate']) ? $resultSet->getDateFromValue($row['statDate']) : null;
+            $fromDt = $resultSet->getDateFromValue($row['start']);
+            $toDt = $resultSet->getDateFromValue($row['end']);
+            // MySQL stores dates in the timezone of the CMS,
+            // while MongoDB converts those dates to UTC before storing them.
+
+            // If we choose to retrieve the dates in UTC:
+            // MongoDB: We don't need to convert the dates as they are "already" in UTC
+            // MySQL: We need to convert the dates to UTC as they are in CMS Local Time
+
+            // If we choose to retrieve the dates in CMS Local Time:
+            // MongoDB: We need to convert the dates to CMS Local Time
+            // MySQL: We don't need to convert the dates, as they are "already" in CMS Local Time
+
+            // For MySQL, dates are already in CMS Local Time
+            // For MongoDB, dates are in UTC
+            if ($isOutputUtc) {
+                if ($this->timeSeriesStore->getEngine() == 'mysql') {
+                    $fromDt = $fromDt->setTimezone('UTC');
+                    $toDt = $toDt->setTimezone('UTC');
+                    $statDate = $statDate?->setTimezone('UTC');
+                }
+            } else {
+                if ($this->timeSeriesStore->getEngine() == 'mongodb') {
+                    $fromDt = $fromDt->setTimezone($defaultTimezone);
+                    $toDt = $toDt->setTimezone($defaultTimezone);
+                    $statDate = $statDate?->setTimezone($defaultTimezone);
+                }
+            }
+
+            $statDate = $statDate?->format(DateFormatHelper::getSystemFormat());
+            $fromDt = $fromDt->format(DateFormatHelper::getSystemFormat());
+            $toDt = $toDt->format(DateFormatHelper::getSystemFormat());
+
+            $engagements = $resultSet->getEngagementsFromRow($row, false);
+            $layout = $sanitizedRow->getString('layout', ['default' => __('Not Found')]);
+            $parentCampaign = $sanitizedRow->getString('parentCampaign', ['default' => '']);
+            $display = $sanitizedRow->getString('display', ['default' => __('Not Found')]);
+            $media = $sanitizedRow->getString('media', ['default' => '']);
+            $tag = $sanitizedRow->getString('tag', ['default' => '']);
+            $duration = $sanitizedRow->getInt('duration', ['default' => 0]);
+            $count = $sanitizedRow->getInt('count', ['default' => 0]);
+
+            fputcsv(
+                $out,
+                [
+                    $statDate,
+                    $type,
+                    $fromDt,
+                    $toDt,
+                    $layout,
+                    $parentCampaign,
+                    $display,
+                    $media,
+                    $tag,
+                    $duration,
+                    $count,
+                    $engagements
+                ]
+            );
+        }
+
+        fclose($out);
+
+        $this->setNoOutput(true);
+
+        return $this->render($request, SendFile::decorateResponse(
+            $response,
+            $this->getConfig()->getSetting('SENDFILE_MODE'),
+            $tempFileName,
+            'stats.csv'
+        )->withHeader('Content-Type', 'text/csv'));
+    }
+
+    #[OA\Get(
+        path: '/stats/timeDisconnected',
+        operationId: 'timeDisconnectedSearch',
+        tags: ['statistics']
+    )]
+    #[OA\Parameter(
+        name: 'fromDt',
+        description: 'The start date for the filter.',
+        in: 'query',
+        required: true,
+        schema: new OA\Schema(type: 'string')
+    )]
+    #[OA\Parameter(
+        name: 'toDt',
+        description: 'The end date for the filter.',
+        in: 'query',
+        required: true,
+        schema: new OA\Schema(type: 'string')
+    )]
+    #[OA\Parameter(
+        name: 'displayId',
+        description: 'An optional display Id to filter',
+        in: 'query',
+        required: false,
+        schema: new OA\Schema(type: 'integer')
+    )]
+    #[OA\Parameter(
+        name: 'displayIds',
+        description: 'An optional array of display Id to filter',
+        in: 'query',
+        required: false,
+        schema: new OA\Schema(items: new OA\Items(type: 'integer'), type: 'array')
+    )]
+    #[OA\Parameter(
+        name: 'returnDisplayLocalTime',
+        description: 'true/1/On if the results should be in display local time, otherwise CMS time',
+        in: 'query',
+        required: false,
+        schema: new OA\Schema(type: 'boolean')
+    )]
+    #[OA\Parameter(
+        name: 'returnDateFormat',
+        description: 'A PHP formatted date format for how the dates in this call should be returned.',
+        in: 'query',
+        required: false,
+        schema: new OA\Schema(type: 'string')
+    )]
+    #[OA\Response(
+        response: 200,
+        description: 'successful operation',
+        content: new OA\JsonContent(
+            type: 'array',
+            items: new OA\Items(ref: '#/components/schemas/TimeDisconnectedData')
+        )
+    )]
+    /**
+     * @param Request $request
+     * @param Response $response
+     * @return ResponseInterface|Response
+     * @throws InvalidArgumentException
+     * @throws \Xibo\Support\Exception\GeneralException
+     */
+    public function gridTimeDisconnected(Request $request, Response $response): Response
+    {
+        // CMS timezone
+        $defaultTimezone = $this->getConfig()->getSetting('defaultTimezone');
+
+        $params = $this->getSanitizer($request->getParams());
+        $fromDt = $params->getDate('fromDt');
+        $toDt = $params->getDate('toDt');
+        $displayId = $params->getInt('displayId');
+        $displays = $params->getIntArray('displayIds');
+        $returnDisplayLocalTime = $params->getCheckbox('returnDisplayLocalTime');
+        $returnDateFormat = $params->getString('returnDateFormat', 'Y-m-d H:i:s');
+
+        // Merge displayId and displayIds
+        if ($displayId != 0) {
+            $displays = array_unique(array_merge($displays, [$displayId]));
+        }
+
+        $timeZoneCache = [];
+        $displayIds = $this->authoriseDisplayIds($displays, $timeZoneCache);
+
+        $params = [];
+        $select = '
+            SELECT displayevent.eventDate, 
+                    display.displayId, 
+                    display.display, 
+                    displayevent.start, 
+                    displayevent.end
+        ';
+        $body = '
+              FROM displayevent
+                INNER JOIN display 
+                ON displayevent.displayId = display.displayId
+             WHERE 1 = 1 
+        ';
+
+        if (count($displays) > 0) {
+            $body .= ' AND display.displayId IN (' . implode(',', $displayIds) . ') ';
+        }
+
+        if ($fromDt != null) {
+            $body .= ' AND displayevent.start >= :start ';
+            $params['start'] = $fromDt->format('U');
+        }
+
+        if ($toDt != null) {
+            $body .= ' AND displayevent.end < :end ';
+            $params['end'] = $toDt->format('U');
+        }
+
+        // Sorting?
+        $filterBy = $this->gridRenderFilter([], $params);
+        $sortOrder = $this->gridRenderSort($params);
+
+        $order = '';
+        if (is_array($sortOrder)) {
+            $order .= 'ORDER BY ' . implode(',', $sortOrder);
+        }
+
+        $limit = '';
+
+        // Paging
+        $filterBy = $this->getSanitizer($filterBy);
+        if ($filterBy !== null && $filterBy->hasParam('start') && $filterBy->hasParam('length')) {
+            $limit = ' LIMIT ' . intval($filterBy->getInt('start', ['default' => 0])) . ', '
+                . $filterBy->getInt('length', ['default' => 10]);
+        }
+
+        $sql = $select . $body . $order . $limit;
+
+        // Run the main query
+        $rows = [];
+        foreach ($this->store->select($sql, $params) as $row) {
+            // Load my row into the sanitizer
+            $sanitizedRow = $this->getSanitizer($row);
+
+            $entry = [];
+            $entry['displayId'] = $sanitizedRow->getInt('displayId');
+            $entry['display'] = $sanitizedRow->getString('display');
+            $entry['isFinished'] = $row['end'] !== null;
+
+            // Get the start/end date
+            $start = DateFormatHelper::createFromTimestamp($row['start']);
+            $end = DateFormatHelper::createFromTimestamp($row['end']);
+
+            if ($returnDisplayLocalTime) {
+                // Convert the dates to the display timezone.
+                if (!array_key_exists($entry['displayId'], $timeZoneCache)) {
+                    try {
+                        $display = $this->displayFactory->getById($entry['displayId']);
+                        $timeZoneCache[$entry['displayId']] = (empty($display->timeZone))
+                            ? $defaultTimezone
+                            : $display->timeZone;
+                    } catch (NotFoundException $e) {
+                        $timeZoneCache[$entry['displayId']] = $defaultTimezone;
+                    }
+                }
+                $start = $start->tz($timeZoneCache[$entry['displayId']]);
+                $end = $end->tz($timeZoneCache[$entry['displayId']]);
+            }
+            $entry['start'] = $start->format($returnDateFormat);
+            $entry['end'] = $end->format($returnDateFormat);
+            $entry['duration'] = (int) $end->diffInSeconds($start, true);
+            $rows[] = $entry;
+        }
+
+        // Paging
+        if ($limit != '' && count($rows) > 0) {
+            $results = $this->store->select($select . $body, $params);
+            $this->getState()->recordsTotal = count($results);
+        }
+
+        $this->getState()->template = 'grid';
+        $this->getState()->setData($rows);
+        return $this->render($request, $response);
+    }
+
+    /**
+     * @param $displays
+     * @param $timeZoneCache
+     * @return array|int[]
+     * @throws \Xibo\Support\Exception\InvalidArgumentException|\Xibo\Support\Exception\NotFoundException
+     */
+    private function authoriseDisplayIds($displays, &$timeZoneCache): array
+    {
+        $displayIds = [];
+        $displaysAccessible = [];
+
+        if (!$this->getUser()->isSuperAdmin()) {
+            // Get an array of display id this user has access to.
+            foreach ($this->displayFactory->query() as $display) {
+                $displaysAccessible[] = $display->displayId;
+
+                // Cache the display timezone.
+                $timeZoneCache[$display->displayId] = $display->timeZone;
+            }
+
+            if (count($displaysAccessible) <= 0) {
+                throw new InvalidArgumentException(__('No displays with View permissions'), 'displays');
+            }
+
+            // Set displayIds as [-1] if the user selected a display for which they don't have permission
+            if (count($displays) <= 0) {
+                $displayIds = $displaysAccessible;
+            } else {
+                foreach ($displays as $key => $id) {
+                    if (!in_array($id, $displaysAccessible)) {
+                        unset($displays[$key]);
+                    } else {
+                        $displayIds[] = $id;
+                    }
+                }
+
+                if (count($displays) <= 0) {
+                    $displayIds = [-1];
+                }
+            }
+        } else {
+            $displayIds = $displays;
+        }
+
+        return $displayIds;
+    }
+}

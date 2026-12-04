@@ -1,0 +1,44 @@
+{
+  "product": "Evolve Assets",
+  "imported_on": "2026-12-04",
+  "sources": [
+    {
+      "repository": "https://github.com/grokability/snipe-it",
+      "ref": "v8.8.6",
+      "commit": "e808f09364e097d74f851f85cfbb0a925ee3bea6",
+      "directory": "core",
+      "license": "AGPL-3.0-or-later",
+      "license_file": "core/LICENSE",
+      "tracked_file_count": 10208,
+      "gitlinks": [],
+      "modified_upstream_paths": [
+        ".env.example",
+        "config/app.php",
+        "resources/views/layouts/basic.blade.php",
+        "resources/views/layouts/default.blade.php",
+        "resources/views/layouts/setup.blade.php",
+        "resources/views/partials/theme-mode-tenant-vars.blade.php",
+        "resources/views/setup/user.blade.php"
+      ],
+      "added_source_paths": [
+        "public/img/evolve-assets.svg",
+        "public/img/evolve-icon.png",
+        "public/img/evolve-icon.svg"
+      ],
+      "license_sha256": "91b65277959ec273763d28ef002e83a6b3fba57c7a35436c9e5b66536333d720"
+    }
+  ],
+  "source_layout": "Vendored source; nested Git metadata removed after recording the upstream snapshot.",
+  "branding": [
+    "SITE_NAME and app-name fallback: Evolve Assets",
+    "Setup logo/title and site-name defaults",
+    "Login/navbar use persisted site name; custom tenant branding retained",
+    "Green theme defaults and setup link colors",
+    "Evolve SVG favicon and PNG Apple icon"
+  ],
+  "validation": {
+    "source_and_config_wiring": "reviewed",
+    "php_composer_pint_tests": "not run: PHP and Composer unavailable",
+    "docker_runtime": "not run: Docker unavailable"
+  }
+}

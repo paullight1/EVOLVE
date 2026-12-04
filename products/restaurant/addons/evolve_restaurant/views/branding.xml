@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <!-- Only presentation records are extended; upstream copyright and licensing stay intact. -->
+    <record id="point_of_sale.menu_point_root" model="ir.ui.menu">
+        <field name="name">Evolve Restaurant</field>
+        <field name="web_icon">evolve_restaurant,static/description/icon.svg</field>
+    </record>
+    <template id="evolve_web_layout" name="Evolve Restaurant layout" inherit_id="web.layout">
+        <xpath expr="//title" position="attributes">
+            <attribute name="t-out">title or 'Evolve Restaurant'</attribute>
+        </xpath>
+        <xpath expr="//link[@rel='shortcut icon']" position="attributes">
+            <attribute name="t-att-href">'/evolve_restaurant/static/description/icon.svg'</attribute>
+            <attribute name="type">image/svg+xml</attribute>
+        </xpath>
+        <xpath expr="//head" position="inside">
+            <meta name="application-name" content="Evolve Restaurant"/>
+            <meta name="theme-color" content="#087443"/>
+        </xpath>
+    </template>
+    <template id="evolve_login" name="Evolve Restaurant sign in" inherit_id="web.login_layout">
+        <xpath expr="//div[@class='card-body']/t[@t-out='0']" position="before">
+            <div class="evolve-restaurant-login text-center mb-4">
+                <img src="/evolve_restaurant/static/description/wordmark.svg" alt="Evolve Restaurant" class="evolve-wordmark"/>
+                <p class="text-muted small mt-2 mb-0">Restaurant operations</p>
+            </div>
+        </xpath>
+    </template>
+    <template id="evolve_pos_index" name="Evolve Restaurant POS" inherit_id="point_of_sale.index">
+        <xpath expr="//title" position="replace"><title>Evolve Restaurant · POS</title></xpath>
+        <xpath expr="//link[@rel='icon']" position="attributes">
+            <attribute name="href">/evolve_restaurant/static/description/icon.svg</attribute>
+            <attribute name="type">image/svg+xml</attribute>
+        </xpath>
+        <xpath expr="//head" position="inside"><meta name="theme-color" content="#087443"/></xpath>
+    </template>
+</odoo>

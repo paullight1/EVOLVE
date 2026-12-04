@@ -1,0 +1,16 @@
+{
+  "repository": "https://github.com/apache/fineract",
+  "ref": "1.14.0",
+  "commit": "7923d9e6cb67611c506b6c527b64497996acdc58",
+  "imported_at": "2026-12-04",
+  "license": "Apache-2.0",
+  "tracked_files": 6518,
+  "license_files": {
+    "LICENSE_SOURCE": "ad2056de4c533af13b64d449bb7b60ff8350eac7d2464266f4341dc61bf420c1",
+    "NOTICE_SOURCE": "3e9b097df85708ed2f323ec56c2692e2dcce686a5e30969c5c096caae6fd05ca",
+    "LICENSE_RELEASE": "d5ca8eb4acee007fbb5ff50fc970ad666b804783efe1f6fa7e6bad62e50e1d76",
+    "NOTICE_RELEASE": "6b19c91d04f6a87a42e11a4040f534df6f0832f36c697579231c7c60e6ddd580"
+  },
+  "source_layout": "Full upstream tracked source snapshot; Evolve changes documented in ../EVOLVE_CHANGES.md",
+  "compatibility": "Mifos release v1.0.0-fineract1.14 explicitly targets Apache Fineract 1.14.0. Later backend releases must be qualified before upgrading."
+}

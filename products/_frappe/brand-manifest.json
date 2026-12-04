@@ -1,0 +1,179 @@
+{
+  "schema_version": 1,
+  "branding_app": "evolve_branding",
+  "products": [
+    {
+      "product": "retail",
+      "name": "Evolve Retail",
+      "profile_file": "products/retail/profile.json",
+      "brand_runtime": [
+        "Frappe boot app rail",
+        "website/login identity",
+        "navbar logo",
+        "document title/favicon",
+        "Evolve CSS"
+      ],
+      "status": "source-imported; runtime setup and acceptance pending",
+      "catalog_id": "evolveretail"
+    },
+    {
+      "product": "school",
+      "name": "Evolve School",
+      "profile_file": "products/school/profile.json",
+      "brand_runtime": [
+        "Frappe boot app rail",
+        "website/login identity",
+        "navbar logo",
+        "document title/favicon",
+        "Evolve CSS",
+        "standalone SPA title/logo branding"
+      ],
+      "status": "source-imported; runtime setup and acceptance pending",
+      "catalog_id": "evolveschool"
+    },
+    {
+      "product": "pharmacy",
+      "name": "Evolve Pharmacy",
+      "profile_file": "products/pharmacy/profile.json",
+      "brand_runtime": [
+        "Frappe boot app rail",
+        "website/login identity",
+        "navbar logo",
+        "document title/favicon",
+        "Evolve CSS",
+        "standalone SPA title/logo branding"
+      ],
+      "status": "source-imported; runtime setup and acceptance pending",
+      "catalog_id": "evolvepharmacy"
+    },
+    {
+      "product": "hospital",
+      "name": "Evolve Hospital",
+      "profile_file": "products/hospital/profile.json",
+      "brand_runtime": [
+        "Frappe boot app rail",
+        "website/login identity",
+        "navbar logo",
+        "document title/favicon",
+        "Evolve CSS",
+        "standalone SPA title/logo branding"
+      ],
+      "status": "source-imported; runtime setup and acceptance pending",
+      "catalog_id": "evolvehospital"
+    },
+    {
+      "product": "accounting",
+      "name": "Evolve Accounting",
+      "profile_file": "products/accounting/profile.json",
+      "brand_runtime": [
+        "Frappe boot app rail",
+        "website/login identity",
+        "navbar logo",
+        "document title/favicon",
+        "Evolve CSS"
+      ],
+      "status": "source-imported; runtime setup and acceptance pending",
+      "catalog_id": "evolveaccounting"
+    },
+    {
+      "product": "erp",
+      "name": "Evolve ERP",
+      "profile_file": "products/erp/profile.json",
+      "brand_runtime": [
+        "Frappe boot app rail",
+        "website/login identity",
+        "navbar logo",
+        "document title/favicon",
+        "Evolve CSS"
+      ],
+      "status": "source-imported; runtime setup and acceptance pending",
+      "catalog_id": "evolveerp"
+    },
+    {
+      "product": "hr",
+      "name": "Evolve HR",
+      "profile_file": "products/hr/profile.json",
+      "brand_runtime": [
+        "Frappe boot app rail",
+        "website/login identity",
+        "navbar logo",
+        "document title/favicon",
+        "Evolve CSS",
+        "standalone SPA title/logo branding"
+      ],
+      "status": "source-imported; runtime setup and acceptance pending",
+      "catalog_id": "evolvehr"
+    },
+    {
+      "product": "warehouse",
+      "name": "Evolve Warehouse",
+      "profile_file": "products/warehouse/profile.json",
+      "brand_runtime": [
+        "Frappe boot app rail",
+        "website/login identity",
+        "navbar logo",
+        "document title/favicon",
+        "Evolve CSS"
+      ],
+      "status": "source-imported; runtime setup and acceptance pending",
+      "catalog_id": "evolvewarehouse"
+    },
+    {
+      "product": "crm",
+      "name": "Evolve CRM",
+      "profile_file": "products/crm/profile.json",
+      "brand_runtime": [
+        "Frappe boot app rail",
+        "website/login identity",
+        "navbar logo",
+        "document title/favicon",
+        "Evolve CSS",
+        "standalone SPA title/logo branding"
+      ],
+      "status": "source-imported; runtime setup and acceptance pending",
+      "catalog_id": "evolvecrm"
+    },
+    {
+      "product": "procurement",
+      "name": "Evolve Procurement",
+      "profile_file": "products/procurement/profile.json",
+      "brand_runtime": [
+        "Frappe boot app rail",
+        "website/login identity",
+        "navbar logo",
+        "document title/favicon",
+        "Evolve CSS"
+      ],
+      "status": "source-imported; runtime setup and acceptance pending",
+      "catalog_id": "evolveprocurement"
+    },
+    {
+      "product": "property",
+      "name": "Evolve Property",
+      "profile_file": "products/property/profile.json",
+      "brand_runtime": [
+        "Frappe boot app rail",
+        "website/login identity",
+        "navbar logo",
+        "document title/favicon",
+        "Evolve CSS"
+      ],
+      "status": "first-party property/lease scaffold; not a complete property product",
+      "catalog_id": "evolveproperty"
+    },
+    {
+      "product": "manufacturing",
+      "name": "Evolve Manufacturing",
+      "profile_file": "products/manufacturing/profile.json",
+      "brand_runtime": [
+        "Frappe boot app rail",
+        "website/login identity",
+        "navbar logo",
+        "document title/favicon",
+        "Evolve CSS"
+      ],
+      "status": "source-imported; runtime setup and acceptance pending",
+      "catalog_id": "evolvemanufacturing"
+    }
+  ]
+}

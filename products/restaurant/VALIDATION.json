@@ -1,0 +1,28 @@
+{
+  "date": "2026-12-04",
+  "upstream_source_integrity": {
+    "product": "restaurant",
+    "expected_upstream_files": 51609,
+    "missing": [],
+    "modified_upstream_files": [],
+    "complete": true
+  },
+  "checks_passed": [
+    "Full tracked upstream file presence and SHA-256 byte equality",
+    "No nested Git repositories in product source",
+    "No upstream submodules or files larger than 90 MiB",
+    "Compose YAML parsing",
+    "Original shell script syntax",
+    "Odoo addon manifest/dependencies and all declared asset paths",
+    "Each XML inheritance target resolves against pinned upstream",
+    "POS navbar XML extension target",
+    "Original Python compilation and JavaScript syntax",
+    "Original SVG XML parsing"
+  ],
+  "not_run": [
+    "Docker image build",
+    "Database initialization",
+    "Full browser workflow against running application",
+    "Live payments or hardware"
+  ]
+}

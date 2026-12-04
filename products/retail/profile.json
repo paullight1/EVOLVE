@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "retail",
+  "display_name": "Evolve Retail",
+  "profile": "retail",
+  "foundation": "frappe-v16",
+  "applications": [
+    "erpnext",
+    "evolve_branding"
+  ],
+  "source_paths": [
+    "foundations/frappe/frappe",
+    "foundations/frappe/erpnext",
+    "products/_frappe/evolve_branding"
+  ],
+  "branding_app": "evolve_branding",
+  "entry_path": "/app/point-of-sale",
+  "readiness": "source-imported; runtime setup and acceptance pending",
+  "acceptance_gate": "POS sale, return, cash close and stock/account reconciliation.",
+  "catalog_id": "evolveretail"
+}

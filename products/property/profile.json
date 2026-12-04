@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "id": "property",
+  "display_name": "Evolve Property",
+  "profile": "property",
+  "foundation": "frappe-v16",
+  "applications": [
+    "erpnext",
+    "evolve_property",
+    "evolve_branding"
+  ],
+  "source_paths": [
+    "foundations/frappe/frappe",
+    "foundations/frappe/erpnext",
+    "products/property/evolve_property",
+    "products/_frappe/evolve_branding"
+  ],
+  "branding_app": "evolve_branding",
+  "entry_path": "/app/evolve-property",
+  "readiness": "first-party property/lease scaffold; not a complete property product",
+  "acceptance_gate": "Property and lease records only in this scaffold; rent billing, portals, overlap controls and deposits need implementation.",
+  "catalog_id": "evolveproperty"
+}

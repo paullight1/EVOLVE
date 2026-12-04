@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "product_family": "Evolve Business Suite",
+  "source_repository": "https://github.com/frappe/education",
+  "clone_url": "https://github.com/frappe/education.git",
+  "ref": "v16.1.0",
+  "commit_sha": "93bc7075753369457919720690f80c6d2207b5f2",
+  "license_spdx": "GPL-3.0",
+  "license_file": "license.txt",
+  "application_name": "education",
+  "upstream_tracked_file_count": 620,
+  "upstream_tracked_paths_sha256": "d756b7dfb295a31870a33d3d773a4768ac1b02ebf27ed70834e3395f69694147",
+  "imported_at": "2026-12-04T15:53:11.961147+00:00",
+  "import_method": "Complete tracked checkout at upstream tag, excluding .git metadata",
+  "upstream_modifications": [
+    {
+      "source": "education",
+      "path": "education/hooks.py",
+      "reason": "Runtime app title and launcher logo; retain module names, upstream authors and licences",
+      "upstream_sha256": "f85b0f1ba82db0937f7ba6d39d1e9a845caa26d17f7cf78dce9928acc5f2f3cf",
+      "evolve_sha256": "073086413cdd5f6bec7c46465074b065e5ad708f2741fd601b232ec03f8df85e"
+    },
+    {
+      "source": "education",
+      "path": "frontend/index.html",
+      "reason": "Standalone SPA title, favicon/CSS and identity script integration",
+      "upstream_sha256": "043cb696532dcfe9545a141c64de1994bf2e845b71a4529bfd08f68d6fe38c4d",
+      "evolve_sha256": "fd6c2b765b99c0d612937fe8340f64484c39eef01c0412b85abcfdd478778ea3"
+    },
+    {
+      "source": "education",
+      "path": "education/www/edu_portal.py",
+      "reason": "Branded fallback when an institution has not configured its own identity",
+      "upstream_sha256": "eba69a4ca5e23888eabb9d44a48573021b7fec636cd26b6665aec3d5b204de10",
+      "evolve_sha256": "5fbc3511ca63dab5bb3f35f2fb115fbc5b34d0042e749dd54eabf3f792bc7a52"
+    },
+    {
+      "source": "education",
+      "path": "education/public/node_modules",
+      "kind": "symlink",
+      "reason": "Replace an upstream developer-machine absolute asset link with the equivalent portable application-root node_modules link; hashes cover link-target bytes.",
+      "upstream_sha256": "b71832395d964d79f03d38f9d62638af1fee618a66742b7a2dbde46bf2ceee8f",
+      "evolve_sha256": "1bfa3cc32210aa4734fb88b665cd5e228b46d71326fdd49aeab023fe588e608c"
+    }
+  ],
+  "branding_layer": "../../../products/_frappe/evolve_branding",
+  "compatibility": "Pinned v16 series; manifest dependency ranges checked. Runtime compatibility not yet executed."
+}

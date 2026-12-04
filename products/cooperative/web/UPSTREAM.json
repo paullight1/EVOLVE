@@ -1,0 +1,13 @@
+{
+  "repository": "https://github.com/openMF/web-app",
+  "ref": "v1.0.0-fineract1.14",
+  "commit": "eba51e08eac1bd415dd62ac5e556b87c38cd0bef",
+  "imported_at": "2026-12-04",
+  "license": "MPL-2.0",
+  "tracked_files": 2686,
+  "license_files": {
+    "LICENSE": "1f256ecad192880510e84ad60474eab7589218784b9a50bc7ceee34c2b91f1d5"
+  },
+  "source_layout": "Full upstream tracked source snapshot; Evolve changes documented in ../EVOLVE_CHANGES.md",
+  "compatibility": "Mifos release v1.0.0-fineract1.14 explicitly targets Apache Fineract 1.14.0. Later backend releases must be qualified before upgrading."
+}

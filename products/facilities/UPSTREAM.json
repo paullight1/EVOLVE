@@ -1,0 +1,48 @@
+{
+  "product": "Evolve Facilities",
+  "imported_on": "2026-12-04",
+  "sources": [
+    {
+      "repository": "https://github.com/Pat-srl/cmdbuild",
+      "ref": "4.3.0",
+      "commit": "1f224a1179339af57c572630799ddbc63d45ae81",
+      "directory": "core",
+      "license": "AGPL-3.0-only",
+      "license_file": "core/COPYING",
+      "tracked_file_count": 7237,
+      "gitlinks": [],
+      "modified_upstream_paths": [
+        "ui/app/util/helper/SessionHelper.js",
+        "ui/app/view/main/header/Header.js",
+        "ui/openmaint/sass/var/colors.scss"
+      ],
+      "added_source_paths": [],
+      "license_sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+    }
+  ],
+  "source_layout": "Vendored source; nested Git metadata removed after recording the upstream snapshot.",
+  "application_resources": "resources/UPSTREAM.json; official openMAINT 2.4.2-4.3.0 empty/demo database dumps with models and workflows, losslessly XZ compressed",
+  "runtime": {
+    "url": "https://downloads.sourceforge.net/project/openmaint/2.4/Core%20updates/openmaint-2.4-4.3.0/openmaint-2.4.2-4.3.0.war",
+    "sha256": "e26f0da2c79cfb0cfe5b649778752d376a9783e07676a1e398064d1c92afc048",
+    "committed": false,
+    "prepare": "python3 deployment/prepare_runtime.py"
+  },
+  "branding": [
+    "Evolve Facilities co-brand heading and document-title prefix",
+    "Green openMAINT theme colors; original upstream logo artwork and outbound links unchanged",
+    "Pinned runtime preparation injects co-brand assets into the official UI without removing notices"
+  ],
+  "license_conditions": [
+    "Keep openMAINT/CMDBuild logos and their official links visible",
+    "Keep upstream copyright, COPYING, README.md and TRADEMARKS.md",
+    "Provide corresponding source to network users of modified deployments under AGPL terms; bundled third-party code keeps its own licenses"
+  ],
+  "validation": {
+    "official_resources_checksum": "passed",
+    "official_war_checksum": "passed",
+    "runtime_preparation": "passed",
+    "war_entry_preservation": "4,311 original entries; zero removed; only ui/index.html modified; two branding assets added",
+    "database_restore_and_application_start": "not run: requires Java 25/PostgreSQL/Tomcat; this environment has Java 21"
+  }
+}

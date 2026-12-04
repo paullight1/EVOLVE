@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "product_family": "Evolve Business Suite",
+  "source_repository": "https://github.com/frappe/hrms",
+  "clone_url": "https://github.com/frappe/hrms.git",
+  "ref": "v16.60.2",
+  "commit_sha": "81ab63c79fcbc8e0129dd24b9d25c75d9302bafd",
+  "license_spdx": "GPL-3.0",
+  "license_file": "license.txt",
+  "application_name": "hrms",
+  "imported_at": "2026-12-04T15:52:24.459901+00:00",
+  "import_method": "Complete tracked checkout at upstream tag, excluding .git metadata",
+  "upstream_modifications": [
+    {
+      "source": "hrms",
+      "path": "hrms/hooks.py",
+      "reason": "Runtime app title and launcher logo; retain module names, upstream authors and licences",
+      "upstream_sha256": "56dfd381cbc6287ffeac7df2b865c5d620e68252e3eb95b8c0330c1145ad9311",
+      "evolve_sha256": "c509787e3ed01add95fc6f296a5471626faaeb6d3baa54da14e2f05b443a4a46"
+    },
+    {
+      "source": "hrms",
+      "path": "frontend/index.html",
+      "reason": "Standalone SPA title, favicon/CSS and identity script integration",
+      "upstream_sha256": "13af59f42ca2ed45c906fbe757e1a6f7da23ae0fea307745982c1cf60bd8149e",
+      "evolve_sha256": "4f984a24cdad60189b037db54fa8eb5f8a88717d9c08c624b6a70ed403b0dc45"
+    },
+    {
+      "source": "hrms",
+      "path": "roster/index.html",
+      "reason": "Standalone SPA title, favicon/CSS and identity script integration",
+      "upstream_sha256": "0ff8a63f35ecc2012b164ef659ecd28793fe5116363c33f17f833cdebf75d35f",
+      "evolve_sha256": "af57468adad7a3d2a11cccf95db692a85d0754d6c90397205e229a34a402fdd6"
+    },
+    {
+      "source": "hrms",
+      "path": "frontend/src/views/Login.vue",
+      "reason": "HR login, layout, install prompt and PWA product name",
+      "upstream_sha256": "b9b2304cb18aebf220e6b9a3e912f6ae789d0123b2b398c416df658bccf66126",
+      "evolve_sha256": "a277d5a55f7ed83ce722c1e819e50a5a4f8a3762a348936c56202d7f2ae6c7f4"
+    },
+    {
+      "source": "hrms",
+      "path": "frontend/src/components/BaseLayout.vue",
+      "reason": "HR login, layout, install prompt and PWA product name",
+      "upstream_sha256": "ce9ed9b0f20c12f5d154039f11fe94d66309bcf014eeb8f719466d73d8f47c87",
+      "evolve_sha256": "7bccd917f59f3f589930c948fb018789ed40d78a4094884a0c9bd2065b5932b5"
+    },
+    {
+      "source": "hrms",
+      "path": "frontend/src/components/InstallPrompt.vue",
+      "reason": "HR login, layout, install prompt and PWA product name",
+      "upstream_sha256": "2a7f719e1e5760b83b9420d45a540a2aa740f55df55ed44a84be32e881530461",
+      "evolve_sha256": "599c12ce6152c507430d182ce8b42c9b38c4765e76987b1a72111b737c9f616b"
+    },
+    {
+      "source": "hrms",
+      "path": "frontend/vite.config.js",
+      "reason": "HR login, layout, install prompt and PWA product name",
+      "upstream_sha256": "ef809dee38825cd444b2abdc39b47873a871d43017610500dbb7ef9f16a11e44",
+      "evolve_sha256": "fb83c69335892e2660c9b5621669940ff505d517372b88d3403ea9be5d0dd70c"
+    },
+    {
+      "source": "hrms",
+      "path": "frontend/src/components/icons/FrappeHRLogo.vue",
+      "reason": "Evolve HR identity icon; internal component import name unchanged",
+      "upstream_sha256": "ec775c603f99f90c652cd8b116881779c00eeaf132bae26aca18980fa076979c",
+      "evolve_sha256": "1bb1b535fe4ef05507e9af32ce37a6cc4260c9202e9e8992ce5af7c9ae9bb5ff"
+    },
+    {
+      "source": "hrms",
+      "path": "roster/src/icons/FrappeHRLogo.vue",
+      "reason": "Evolve HR identity icon; internal component import name unchanged",
+      "upstream_sha256": "ec775c603f99f90c652cd8b116881779c00eeaf132bae26aca18980fa076979c",
+      "evolve_sha256": "1bb1b535fe4ef05507e9af32ce37a6cc4260c9202e9e8992ce5af7c9ae9bb5ff"
+    }
+  ],
+  "branding_layer": "../../../products/_frappe/evolve_branding",
+  "compatibility": "Pinned v16 series; manifest dependency ranges checked. Runtime compatibility not yet executed.",
+  "upstream_tracked_file_count": 1715,
+  "upstream_tracked_paths_sha256": "a82932810d953fb42c3ed9dd8c44d1ea6838ac811ea5afea32b2453f5ed44cbc",
+  "vendored_submodules": [
+    {
+      "path": "frappe-ui",
+      "commit_sha": "863eaae9ada2edb287fc09fb21d05212bb5eebe9",
+      "source_repository": "https://github.com/frappe/frappe-ui",
+      "upstream_tracked_file_count": 316
+    }
+  ]
+}

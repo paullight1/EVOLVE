@@ -1,0 +1,26 @@
+{
+  "name": "openMAINT",
+  "version": "2.4.2-4.3.0",
+  "url": "https://downloads.sourceforge.net/project/openmaint/2.4/Core%20updates/openmaint-2.4-4.3.0/openmaint-2.4.2-4.3.0-resources.zip",
+  "sha256": "482dea56bb62175cd34585b4354554ee3e0471290fd88c5f485379f2d20e996a",
+  "upstream_sha256_file": "https://downloads.sourceforge.net/project/openmaint/2.4/Core%20updates/openmaint-2.4-4.3.0/SHA256SUMS",
+  "files": [
+    {
+      "path": "resources/database/empty.dump.xz",
+      "upstream_archive_entry": "database/empty.dump",
+      "uncompressed_size": 55095786,
+      "uncompressed_sha256": "f80e847551edce4cb2436a19bfc64a5420b914cf4f26dc986e1667f2b6c4dd07",
+      "size": 4874572,
+      "sha256": "9838aefc96a31f58217a67b8b148f61aefcc6fd062591f0c9d5b85c853bc0c9b"
+    },
+    {
+      "path": "resources/database/demo.dump.xz",
+      "upstream_archive_entry": "database/demo.dump",
+      "uncompressed_size": 105820382,
+      "uncompressed_sha256": "17a68fe9a614ee0468b9faab07d4e5db5742727dc09d4e8859dd0b5fca6af31a",
+      "size": 24753868,
+      "sha256": "bb267e731a8bd270692d92904f09b8ab4f3f5baa01ccc87f20c21be8195c823e"
+    }
+  ],
+  "compression": "Lossless XZ recompression of exact upstream database dumps; decompress and check uncompressed hashes before restoring."
+}

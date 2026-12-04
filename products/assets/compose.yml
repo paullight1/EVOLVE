@@ -1,0 +1,36 @@
+services:
+  assets:
+    build:
+      context: ./core
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8087:80"
+    env_file: .env
+    environment:
+      SITE_NAME: Evolve Assets
+      APP_URL: ${APP_URL:-http://localhost:8087}
+      DB_HOST: database
+      DB_CONNECTION: mysql
+    depends_on:
+      database:
+        condition: service_healthy
+    volumes:
+      - assets-storage:/var/lib/snipeit
+  database:
+    image: mariadb:11.4
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: ${DB_DATABASE:-evolve_assets}
+      MARIADB_USER: ${DB_USERNAME:-evolve_assets}
+      MARIADB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
+      MARIADB_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Set MYSQL_ROOT_PASSWORD in .env}
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    volumes:
+      - assets-database:/var/lib/mysql
+volumes:
+  assets-storage:
+  assets-database:

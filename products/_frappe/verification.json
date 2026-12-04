@@ -1,0 +1,73 @@
+{
+  "verified_at": "2026-12-04",
+  "checks": [
+    {
+      "source": "frappe",
+      "tracked_paths_checked": 5853,
+      "recorded_modifications": 0,
+      "unrecorded_changes_or_missing": 0,
+      "original_license_unchanged": true
+    },
+    {
+      "source": "erpnext",
+      "tracked_paths_checked": 5824,
+      "recorded_modifications": 1,
+      "unrecorded_changes_or_missing": 0,
+      "original_license_unchanged": true
+    },
+    {
+      "source": "hrms",
+      "tracked_paths_checked": 1715,
+      "recorded_modifications": 9,
+      "unrecorded_changes_or_missing": 0,
+      "original_license_unchanged": true
+    },
+    {
+      "source": "crm",
+      "tracked_paths_checked": 1281,
+      "recorded_modifications": 3,
+      "unrecorded_changes_or_missing": 0,
+      "original_license_unchanged": true
+    },
+    {
+      "source": "education",
+      "tracked_paths_checked": 620,
+      "recorded_modifications": 4,
+      "unrecorded_changes_or_missing": 0,
+      "original_license_unchanged": true
+    },
+    {
+      "source": "marley",
+      "tracked_paths_checked": 1048,
+      "recorded_modifications": 2,
+      "unrecorded_changes_or_missing": 0,
+      "original_license_unchanged": true
+    },
+    {
+      "source": "hrms/frappe-ui",
+      "tracked_paths_checked": 316,
+      "recorded_modifications": 0,
+      "unrecorded_changes_or_missing": 0,
+      "original_license_unchanged": true
+    },
+    {
+      "source": "crm/frappe-ui",
+      "tracked_paths_checked": 1797,
+      "recorded_modifications": 0,
+      "unrecorded_changes_or_missing": 0,
+      "original_license_unchanged": true
+    }
+  ],
+  "declared_dependency_ranges": "pass",
+  "first_party_python_syntax": "pass",
+  "branding_javascript_syntax": "pass",
+  "offline_branding_contract_tests": {
+    "status": "pass",
+    "count": 7
+  },
+  "runtime_status": "not executed: Python 3.14, MariaDB, Redis and a configured Bench are unavailable in this runtime",
+  "frontend_builds": "not executed",
+  "clinical_financial_business_workflows": "not executed",
+  "integration_review": "Website identity exposed through serialized boot; wrapped apps_data shape handled; regression checks passed.",
+  "portable_asset_links": "Education public/node_modules resolves to the application-root node_modules directory; all tracked symlinks are relative and remain inside the repository."
+}

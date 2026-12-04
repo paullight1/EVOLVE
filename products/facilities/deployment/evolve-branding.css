@@ -1,0 +1,5 @@
+/* Co-branded UI; never hide or alter CMDBuild/openMAINT logo elements. */
+.x-toolbar-main-header { background-color: #153C2C !important; }
+.x-btn-default-small { border-color: #087443; }
+.x-btn-over.x-btn-default-small { border-color: #065C35; }
+[data-testid="header-evolve-facilities"] { color: #ffffff; font-weight: 700; }

@@ -1,0 +1,391 @@
+{
+  "schema_version": 1,
+  "import_date": "2026-12-04",
+  "sources": [
+    {
+      "id": "frappe",
+      "directory": "foundations/frappe/frappe",
+      "repository": "https://github.com/frappe/frappe",
+      "ref": "v16.63.1",
+      "commit": "042b58972f7c9292cbf629e4fbac336d29391195",
+      "license": "MIT",
+      "provenance": "foundations/frappe/frappe/UPSTREAM.json",
+      "import_scope": "new_snapshot",
+      "license_files": {
+        "LICENSE": "bc6001a54ffcc4ab520424d7dbb85b293578efcdcb7d8f8055e00dddf942e5d7"
+      },
+      "upstream_tracked_files": 5853,
+      "tracked_file_list": "catalog/upstream-files/frappe.json.gz",
+      "tracked_file_list_sha256": "1af691af105a3185529d735080b0ad7a470d21d73d20a2f610bab1cdbef944bd"
+    },
+    {
+      "id": "erpnext",
+      "directory": "foundations/frappe/erpnext",
+      "repository": "https://github.com/frappe/erpnext",
+      "ref": "v16.62.0",
+      "commit": "76df2a3f07707d8741862b28f2dfa18078763580",
+      "license": "GPL-3.0",
+      "provenance": "foundations/frappe/erpnext/UPSTREAM.json",
+      "import_scope": "new_snapshot",
+      "license_files": {
+        "license.txt": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+      },
+      "upstream_tracked_files": 5824,
+      "tracked_file_list": "catalog/upstream-files/erpnext.json.gz",
+      "tracked_file_list_sha256": "d6cfbc42ba065d23d078c525d4917929378b2e08f2c55b5ceaf946d6d880ccb6"
+    },
+    {
+      "id": "hrms",
+      "directory": "foundations/frappe/hrms",
+      "repository": "https://github.com/frappe/hrms",
+      "ref": "v16.60.2",
+      "commit": "81ab63c79fcbc8e0129dd24b9d25c75d9302bafd",
+      "license": "GPL-3.0",
+      "provenance": "foundations/frappe/hrms/UPSTREAM.json",
+      "import_scope": "new_snapshot",
+      "license_files": {
+        "license.txt": "f333043685c88280b1a0a41b4f8e2eacb02079f0bfca4d467e52c8834c658cea"
+      },
+      "upstream_tracked_files": 1715,
+      "tracked_file_list": "catalog/upstream-files/hrms.json.gz",
+      "tracked_file_list_sha256": "575b46557da542d84e969fdae9d619d9843d625270da7f2d8bc12a4e3d99eaa0",
+      "expanded_submodules": {
+        "frappe-ui": "hrms-frappe-ui"
+      }
+    },
+    {
+      "id": "crm",
+      "directory": "foundations/frappe/crm",
+      "repository": "https://github.com/frappe/crm",
+      "ref": "v16.7.0",
+      "commit": "8daa5cab2363f87a3de3be240b367eb75b3c61b0",
+      "license": "AGPL-3.0",
+      "provenance": "foundations/frappe/crm/UPSTREAM.json",
+      "import_scope": "new_snapshot",
+      "license_files": {
+        "LICENSE": "20b067f86de375aae6db0f283ab2e65de24d537733b89bd58432c101259d84cf"
+      },
+      "upstream_tracked_files": 1281,
+      "tracked_file_list": "catalog/upstream-files/crm.json.gz",
+      "tracked_file_list_sha256": "e17024f71ab3e942097d89fe3bae7ffe1204dd949ad31baeba822e63fda87fd3",
+      "expanded_submodules": {
+        "frappe-ui": "crm-frappe-ui"
+      }
+    },
+    {
+      "id": "education",
+      "directory": "foundations/frappe/education",
+      "repository": "https://github.com/frappe/education",
+      "ref": "v16.1.0",
+      "commit": "93bc7075753369457919720690f80c6d2207b5f2",
+      "license": "GPL-3.0",
+      "provenance": "foundations/frappe/education/UPSTREAM.json",
+      "import_scope": "new_snapshot",
+      "license_files": {
+        "license.txt": "1fcecf395312d876b3699c77bb6aa43f81f9581facfe9c9dfaf8dce25fa79a6b"
+      },
+      "upstream_tracked_files": 620,
+      "tracked_file_list": "catalog/upstream-files/education.json.gz",
+      "tracked_file_list_sha256": "599b8c7218d8972ef8e6e64a95407019a09670044cbaedf42d8a568a24d414f1"
+    },
+    {
+      "id": "marley",
+      "directory": "foundations/frappe/marley",
+      "repository": "https://github.com/earthians/marley",
+      "ref": "v16.10.0",
+      "commit": "50a21a48ac607e7113a2b93825717dcee63cc96d",
+      "license": "GPL-3.0",
+      "provenance": "foundations/frappe/marley/UPSTREAM.json",
+      "import_scope": "new_snapshot",
+      "license_files": {
+        "license.txt": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+      },
+      "upstream_tracked_files": 1048,
+      "tracked_file_list": "catalog/upstream-files/marley.json.gz",
+      "tracked_file_list_sha256": "3ca97875f536f43c5e7c0f4455422b8be3d7793c879e196f630619d7e1226d10"
+    },
+    {
+      "id": "qloapps",
+      "directory": "products/hotel/core",
+      "repository": "https://github.com/Qloapps/QloApps",
+      "ref": "v1.8.0",
+      "commit": "e502b63f83a3b1d9d40caea4993a5fe817b96396",
+      "license": "OSL-3.0 core; per-module licences retained",
+      "provenance": "products/hotel/UPSTREAM.json",
+      "import_scope": "new_snapshot",
+      "license_files": {
+        "LICENSE.md": "6cec3dc6871d2bb4259cd61e61c2a9e87dc9010bdd6b1c0abfaacd466ccf8e5d"
+      },
+      "upstream_tracked_files": 8460,
+      "tracked_file_list": "catalog/upstream-files/qloapps.json.gz",
+      "tracked_file_list_sha256": "220cddca5d4de51c96973ff017f81e86770c658fe7ea755243b23c8fb9ede059"
+    },
+    {
+      "id": "odoo",
+      "directory": "products/restaurant/core",
+      "repository": "https://github.com/odoo/odoo",
+      "ref": "20.0",
+      "commit": "0fc5ddb5f1fa39a067408d7db01376098d45c3a0",
+      "license": "LGPL-3.0 Community core; per-addon licences retained",
+      "provenance": "products/restaurant/UPSTREAM.json",
+      "import_scope": "new_snapshot",
+      "license_files": {
+        "LICENSE": "abc09dad5f84a76e1b0279237053cae16c03228ab27d8d467677054c2bd17eeb"
+      },
+      "upstream_tracked_files": 51609,
+      "tracked_file_list": "catalog/upstream-files/odoo.json.gz",
+      "tracked_file_list_sha256": "e5e3887071ae6a02ef8119ee1ec360f2643aff16676d33b26516d086184b1389"
+    },
+    {
+      "id": "traccar",
+      "directory": "products/fleet/server",
+      "repository": "https://github.com/traccar/traccar",
+      "ref": "v6.18.1",
+      "commit": "2129b16ddc61affe39c923c2918a968ff0c11726",
+      "license": "Apache-2.0",
+      "provenance": "products/fleet/UPSTREAM.json",
+      "import_scope": "new_snapshot",
+      "license_files": {
+        "LICENSE.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+      },
+      "upstream_tracked_files": 1869,
+      "tracked_file_list": "catalog/upstream-files/traccar.json.gz",
+      "tracked_file_list_sha256": "3fb48c98ff99ed61e7025207ec86ae03b09562b02a1ddd5a57e3ef79ed96006f"
+    },
+    {
+      "id": "traccar-web",
+      "directory": "products/fleet/web",
+      "repository": "https://github.com/traccar/traccar-web",
+      "ref": "v6.18.1",
+      "commit": "df09832aafc57b70828acb9973c9b09cd486c850",
+      "license": "Apache-2.0",
+      "provenance": "products/fleet/UPSTREAM.json",
+      "import_scope": "new_snapshot",
+      "license_files": {
+        "LICENSE.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+      },
+      "upstream_tracked_files": 304,
+      "tracked_file_list": "catalog/upstream-files/traccar-web.json.gz",
+      "tracked_file_list_sha256": "0f4efec367123dc38ecd63f556aadffb672a3d861ee84067569d32824cce6416"
+    },
+    {
+      "id": "snipe-it",
+      "directory": "products/assets/core",
+      "repository": "https://github.com/grokability/snipe-it",
+      "ref": "v8.8.6",
+      "commit": "e808f09364e097d74f851f85cfbb0a925ee3bea6",
+      "license": "AGPL-3.0-or-later",
+      "provenance": "products/assets/UPSTREAM.json",
+      "import_scope": "new_snapshot",
+      "license_files": {
+        "LICENSE": "91b65277959ec273763d28ef002e83a6b3fba57c7a35436c9e5b66536333d720"
+      },
+      "upstream_tracked_files": 10208,
+      "tracked_file_list": "catalog/upstream-files/snipe-it.json.gz",
+      "tracked_file_list_sha256": "cb227438babfc881d6e8bbe89e7da291faedfa2bf63dcb034eb9404763657624"
+    },
+    {
+      "id": "cmdbuild",
+      "directory": "products/facilities/core",
+      "repository": "https://github.com/Pat-srl/cmdbuild",
+      "ref": "4.3.0",
+      "commit": "1f224a1179339af57c572630799ddbc63d45ae81",
+      "license": "AGPL-3.0-only",
+      "provenance": "products/facilities/UPSTREAM.json",
+      "import_scope": "new_snapshot",
+      "license_files": {
+        "COPYING": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+      },
+      "upstream_tracked_files": 7237,
+      "tracked_file_list": "catalog/upstream-files/cmdbuild.json.gz",
+      "tracked_file_list_sha256": "9ac097050bf5963236f7053b85415bce2f9a55e8d4c3320d204cc405e255be2b"
+    },
+    {
+      "id": "fineract",
+      "directory": "products/cooperative/server",
+      "repository": "https://github.com/apache/fineract",
+      "ref": "1.14.0",
+      "commit": "7923d9e6cb67611c506b6c527b64497996acdc58",
+      "license": "Apache-2.0",
+      "provenance": "products/cooperative/server/UPSTREAM.json",
+      "import_scope": "new_snapshot",
+      "license_files": {
+        "LICENSE_SOURCE": "ad2056de4c533af13b64d449bb7b60ff8350eac7d2464266f4341dc61bf420c1",
+        "NOTICE_SOURCE": "3e9b097df85708ed2f323ec56c2692e2dcce686a5e30969c5c096caae6fd05ca",
+        "LICENSE_RELEASE": "d5ca8eb4acee007fbb5ff50fc970ad666b804783efe1f6fa7e6bad62e50e1d76",
+        "NOTICE_RELEASE": "6b19c91d04f6a87a42e11a4040f534df6f0832f36c697579231c7c60e6ddd580"
+      },
+      "upstream_tracked_files": 6518,
+      "tracked_file_list": "catalog/upstream-files/fineract.json.gz",
+      "tracked_file_list_sha256": "057bc49cd9638cba6fc00b96a74514202cd5e14288f0897ec50afe3f97d99866"
+    },
+    {
+      "id": "mifos-web",
+      "directory": "products/cooperative/web",
+      "repository": "https://github.com/openMF/web-app",
+      "ref": "v1.0.0-fineract1.14",
+      "commit": "eba51e08eac1bd415dd62ac5e556b87c38cd0bef",
+      "license": "MPL-2.0",
+      "provenance": "products/cooperative/web/UPSTREAM.json",
+      "import_scope": "new_snapshot",
+      "license_files": {
+        "LICENSE": "1f256ecad192880510e84ad60474eab7589218784b9a50bc7ceee34c2b91f1d5"
+      },
+      "upstream_tracked_files": 2686,
+      "tracked_file_list": "catalog/upstream-files/mifos-web.json.gz",
+      "tracked_file_list_sha256": "c59971c141f37a9a98c49b1c1afb530f1dce0fd7b92377f55788df0aace6f6c9"
+    },
+    {
+      "id": "fleetbase",
+      "directory": "products/delivery/core",
+      "repository": "https://github.com/fleetbase/fleetbase",
+      "ref": "v0.9.0",
+      "commit": "ba81ed10cc443ecd3d2c60a9474ee1d6be18ac86",
+      "license": "AGPL-3.0",
+      "provenance": "products/delivery/README.md",
+      "import_scope": "pre_existing_in_evolve",
+      "license_files": {
+        "LICENSE.md": "cf968c541adcfbd924d29c5a39d380908eb64b962160c885e800ec32d6663998"
+      }
+    },
+    {
+      "id": "fleetbase-api",
+      "directory": "products/delivery/core/packages/core-api",
+      "repository": "https://github.com/fleetbase/core-api",
+      "ref": "v2.0.6",
+      "commit": "6d6f7e8fda45fd5564642c0c5fb583a1ed0ca352",
+      "license": "AGPL-3.0",
+      "provenance": "products/delivery/README.md",
+      "import_scope": "pre_existing_in_evolve",
+      "license_files": {
+        "LICENSE.md": "cf968c541adcfbd924d29c5a39d380908eb64b962160c885e800ec32d6663998"
+      }
+    },
+    {
+      "id": "fleetops",
+      "directory": "products/delivery/core/packages/fleetops",
+      "repository": "https://github.com/fleetbase/fleetops",
+      "ref": "v0.7.4",
+      "commit": "c689a09402da0011cdb06bf2170034357d09bfdb",
+      "license": "AGPL-3.0",
+      "provenance": "products/delivery/README.md",
+      "import_scope": "pre_existing_in_evolve",
+      "license_files": {
+        "LICENSE.md": "cf968c541adcfbd924d29c5a39d380908eb64b962160c885e800ec32d6663998"
+      }
+    },
+    {
+      "id": "customer-portal",
+      "directory": "products/delivery/core/packages/customer-portal",
+      "repository": "https://github.com/fleetbase/customer-portal",
+      "ref": "v0.1.0",
+      "commit": "13d0e941197d003d4e894e93f41fdb41a0cd67c7",
+      "license": "AGPL-3.0",
+      "provenance": "products/delivery/README.md",
+      "import_scope": "pre_existing_in_evolve",
+      "license_files": {
+        "LICENSE.md": "cf968c541adcfbd924d29c5a39d380908eb64b962160c885e800ec32d6663998"
+      }
+    },
+    {
+      "id": "navigator",
+      "directory": "products/delivery/driver",
+      "repository": "https://github.com/fleetbase/navigator-app",
+      "ref": "v3.0.1",
+      "commit": "ba3f1ea1a29c9ce374e43def1bd679872b51ed24",
+      "license": "AGPL-3.0",
+      "provenance": "products/delivery/README.md",
+      "import_scope": "pre_existing_in_evolve",
+      "license_files": {
+        "LICENSE.md": "5ffb8eaf206c79f334260d6373dc8deda5235901d14e0c34e9b77e4c82cecb87"
+      }
+    },
+    {
+      "id": "inventree",
+      "directory": "products/inventory/server",
+      "repository": "https://github.com/inventree/InvenTree",
+      "ref": "1.7.5",
+      "commit": "af1677776f54cf1dc60cf16d7d32951c1e26ecc2",
+      "license": "MIT",
+      "provenance": "products/inventory/README.md",
+      "import_scope": "pre_existing_in_evolve",
+      "license_files": {
+        "LICENSE": "70f21a7a9bb007581b06860ad76d623c95d5c92663a2326b5fa79a198aed55e0"
+      }
+    },
+    {
+      "id": "inventree-mobile",
+      "directory": "products/inventory/mobile",
+      "repository": "https://github.com/inventree/inventree-app",
+      "ref": "1.1.0+129",
+      "commit": "7c0d68462eec322246f9b1ec16311438c394a669",
+      "license": "MIT",
+      "provenance": "products/inventory/README.md",
+      "import_scope": "pre_existing_in_evolve",
+      "license_files": {
+        "LICENSE": "a5d89739ab1b4a7868d11c9795182b2a961a3dc2578d3418a93f8b2ffe4ab01f"
+      }
+    },
+    {
+      "id": "easyappointments",
+      "directory": "products/booking",
+      "repository": "https://github.com/alextselegidis/easyappointments",
+      "ref": "1.6.1",
+      "commit": "d30cba6d90772e3a76dcba358322e55746704339",
+      "license": "GPL-3.0 code; CC-BY-3.0 content",
+      "provenance": "products/booking/README.md",
+      "import_scope": "pre_existing_in_evolve",
+      "license_files": {
+        "LICENSE": "589ed823e9a84c56feb95ac58e7cf384626b9cbf4fda2a907bc36e103de1bad2"
+      }
+    },
+    {
+      "id": "mercur",
+      "directory": "products/marketplace",
+      "repository": "https://github.com/mercurjs/mercur",
+      "ref": "v2.4.1",
+      "commit": "fd4e5a3e311fe1d39596f6b53c5e729a65ff2d4d",
+      "license": "MIT",
+      "provenance": "products/marketplace/EVOLVELABX.md",
+      "import_scope": "pre_existing_in_evolve",
+      "license_files": {
+        "LICENSE": "28e6cee89a908a9f718c7796f4472fd6322b9ae20e159a020dbec0ec75a52ccf"
+      }
+    },
+    {
+      "id": "hrms-frappe-ui",
+      "directory": "foundations/frappe/hrms/frappe-ui",
+      "repository": "https://github.com/frappe/frappe-ui",
+      "ref": "863eaae9ada2edb287fc09fb21d05212bb5eebe9",
+      "commit": "863eaae9ada2edb287fc09fb21d05212bb5eebe9",
+      "license": "MIT",
+      "provenance": "foundations/frappe/hrms/frappe-ui/UPSTREAM.json",
+      "import_scope": "new_pinned_submodule",
+      "license_files": {
+        "license.md": "9a588e5ac898c236fe8b76507401f0c98736d31a6e8b2a7125975406c4c8e16d"
+      },
+      "upstream_tracked_files": 316,
+      "tracked_file_list": "catalog/upstream-files/hrms-frappe-ui.json.gz",
+      "tracked_file_list_sha256": "22b7b0f2e5e7266346e802a5116bf9e775ae942c6c94f2551c92e8ad0087aa9c"
+    },
+    {
+      "id": "crm-frappe-ui",
+      "directory": "foundations/frappe/crm/frappe-ui",
+      "repository": "https://github.com/frappe/frappe-ui",
+      "ref": "e0c7d6f3a1d9a115f1f28fca0f128e006af88817",
+      "commit": "e0c7d6f3a1d9a115f1f28fca0f128e006af88817",
+      "license": "MIT",
+      "provenance": "foundations/frappe/crm/frappe-ui/UPSTREAM.json",
+      "import_scope": "new_pinned_submodule",
+      "license_files": {
+        "license.md": "9a588e5ac898c236fe8b76507401f0c98736d31a6e8b2a7125975406c4c8e16d"
+      },
+      "upstream_tracked_files": 1797,
+      "tracked_file_list": "catalog/upstream-files/crm-frappe-ui.json.gz",
+      "tracked_file_list_sha256": "b04082ded0969ae22fd737dfb08b0ff71e91418659575ca24c249c2892bdef88"
+    }
+  ],
+  "additional_distribution_metadata": [
+    "products/facilities/resources/UPSTREAM.json"
+  ]
+}

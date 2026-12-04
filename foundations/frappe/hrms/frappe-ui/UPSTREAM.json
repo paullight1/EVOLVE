@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "source_repository": "https://github.com/frappe/frappe-ui",
+  "ref": "863eaae9ada2edb287fc09fb21d05212bb5eebe9",
+  "commit_sha": "863eaae9ada2edb287fc09fb21d05212bb5eebe9",
+  "license_spdx": "MIT",
+  "license_file": "license.md",
+  "upstream_tracked_file_count": 316,
+  "upstream_tracked_paths_sha256": "63297eaf60db945f7957c887604e1607e7cafcaa28c0b8cd877eb27e68ef8a20",
+  "import_method": "Full checkout at parent upstream pinned submodule commit; .git removed",
+  "upstream_modifications": []
+}

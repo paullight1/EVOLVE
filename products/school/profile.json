@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "id": "school",
+  "display_name": "Evolve School",
+  "profile": "school",
+  "foundation": "frappe-v16",
+  "applications": [
+    "erpnext",
+    "education",
+    "evolve_branding"
+  ],
+  "source_paths": [
+    "foundations/frappe/frappe",
+    "foundations/frappe/erpnext",
+    "foundations/frappe/education",
+    "products/_frappe/evolve_branding"
+  ],
+  "branding_app": "evolve_branding",
+  "entry_path": "/app/education",
+  "readiness": "source-imported; runtime setup and acceptance pending",
+  "acceptance_gate": "Admission, fee invoice/payment, attendance and report-card acceptance.",
+  "catalog_id": "evolveschool"
+}

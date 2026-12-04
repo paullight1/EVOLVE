@@ -1,0 +1,14 @@
+{
+  "product": "restaurant",
+  "repository": "https://github.com/odoo/odoo",
+  "ref": "20.0",
+  "commit": "0fc5ddb5f1fa39a067408d7db01376098d45c3a0",
+  "license": "LGPL-3.0 Community core; per-addon licences retained",
+  "source_directory": "core",
+  "upstream_tracked_files": 51609,
+  "source_bytes": 1134080244,
+  "submodules": [],
+  "large_files": [],
+  "imported_at": "2026-12-04",
+  "modifications": "Evolve branding is isolated in local modules/addons and deployment configuration; see README.md and CHANGELOG.evolve.md."
+}

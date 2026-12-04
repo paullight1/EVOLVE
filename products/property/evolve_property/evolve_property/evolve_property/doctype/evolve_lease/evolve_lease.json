@@ -1,0 +1,116 @@
+{
+  "name": "Evolve Lease",
+  "autoname": "format:LEASE-{YYYY}-{#####}",
+  "fields": [
+    {
+      "fieldname": "property",
+      "fieldtype": "Link",
+      "options": "Evolve Property",
+      "label": "Property",
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "tenant",
+      "fieldtype": "Link",
+      "options": "Customer",
+      "label": "Tenant",
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "company",
+      "fieldtype": "Link",
+      "options": "Company",
+      "label": "Company",
+      "reqd": 1
+    },
+    {
+      "fieldname": "start_date",
+      "fieldtype": "Date",
+      "label": "Start Date",
+      "reqd": 1
+    },
+    {
+      "fieldname": "end_date",
+      "fieldtype": "Date",
+      "label": "End Date",
+      "reqd": 1
+    },
+    {
+      "fieldname": "currency",
+      "fieldtype": "Link",
+      "options": "Currency",
+      "label": "Currency",
+      "reqd": 1
+    },
+    {
+      "fieldname": "periodic_rent",
+      "fieldtype": "Currency",
+      "options": "currency",
+      "label": "Periodic Rent",
+      "reqd": 1
+    },
+    {
+      "fieldname": "billing_period",
+      "fieldtype": "Select",
+      "options": "Monthly\nQuarterly\nAnnually",
+      "label": "Billing Period",
+      "default": "Monthly",
+      "reqd": 1
+    },
+    {
+      "fieldname": "status",
+      "fieldtype": "Select",
+      "options": "Draft\nActive\nEnded\nCancelled",
+      "default": "Draft",
+      "label": "Status",
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "notes",
+      "fieldtype": "Text",
+      "label": "Notes"
+    }
+  ],
+  "doctype": "DocType",
+  "module": "Evolve Property",
+  "engine": "InnoDB",
+  "track_changes": 1,
+  "permissions": [
+    {
+      "role": "System Manager",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "delete": 1,
+      "report": 1,
+      "export": 1,
+      "share": 1,
+      "print": 1
+    },
+    {
+      "role": "Accounts Manager",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "report": 1,
+      "export": 1,
+      "print": 1
+    }
+  ],
+  "field_order": [
+    "property",
+    "tenant",
+    "company",
+    "start_date",
+    "end_date",
+    "currency",
+    "periodic_rent",
+    "billing_period",
+    "status",
+    "notes"
+  ],
+  "sort_field": "modified",
+  "sort_order": "DESC"
+}

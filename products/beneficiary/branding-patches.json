@@ -1,0 +1,50 @@
+{
+  "source": "openg2p-program",
+  "patches": [
+    {
+      "path": "g2p_theme/static/src/js/g2p_window_title.js",
+      "before_sha256": "d2c154a50071e9697b0fd1fee02c8478fa130dc933ed40b988fe731dda250e5d",
+      "after_sha256": "50ebed6999dfcc01ca1f408b5dc5a7ab0a3901da8b17ca56997fd640a7d97a7e"
+    },
+    {
+      "path": "g2p_theme/templates/g2p_login_page.xml",
+      "before_sha256": "2c872f17026721cccf61b59dd47ebf035f9e2f958624e58f2d54c18db5a377cb",
+      "after_sha256": "b719272e12db3b35600dd00f4c9658454ddccc4f854793fb45bc8040ee7e4b6c"
+    },
+    {
+      "path": "g2p_theme/templates/g2p_reset_password.xml",
+      "before_sha256": "9567b6dcac6320e817cda3312a0487cae65dd3cc223fa9780a3928c458ebdeac",
+      "after_sha256": "2ad95734df0e5dc5c4f821d838ca3cf6d42cef37d5ffa84d647725539c291589"
+    },
+    {
+      "path": "g2p_theme/views/webclient_templates.xml",
+      "before_sha256": "39d62895e820c682dd73cfcab626ffcf4198489a9137b3a762250a5da5ebd5e9",
+      "after_sha256": "1eb247e65b6005257266103dee02408b1ececb6b0357cab78af11df33b575f3e"
+    },
+    {
+      "path": "g2p_theme/views/webclient_templates.xml",
+      "before_sha256": "1eb247e65b6005257266103dee02408b1ececb6b0357cab78af11df33b575f3e",
+      "after_sha256": "7e0b73fad96023d90021b454e153571037bd43da27a40d9403f3cf796a7acd4e"
+    },
+    {
+      "path": "g2p_theme/static/src/css/style.css",
+      "before_sha256": "539eadde1b853a933c37f49c199d56ceb01a847ef19f72c2e7925f0b46b43b0e",
+      "after_sha256": "e5b1d76bed8d04116baeda96638129da331708bfb67f6cb7cd7fe0f31be1cccf"
+    },
+    {
+      "path": "g2p_theme/static/src/css/style.css",
+      "before_sha256": "e5b1d76bed8d04116baeda96638129da331708bfb67f6cb7cd7fe0f31be1cccf",
+      "after_sha256": "c970262fca9d5b08f977952662470d8a142a6c846c9c55fbb9798dd34a62b362"
+    },
+    {
+      "path": "g2p_theme/static/src/scss/g2p_login_page.scss",
+      "before_sha256": "afa21a1b04bbb7a2657e1947335c1990d473b82bbea9fb7fe52c37565af83a0e",
+      "after_sha256": "c0b3c4c92299d59f0750197e80fb4e1858239bf15e03c0f7576c3ba7fa9e615c"
+    }
+  ],
+  "added_assets": [
+    "g2p_theme/static/src/img/evolve-beneficiary.svg",
+    "g2p_theme/static/src/img/evolve-beneficiary-white.svg",
+    "g2p_theme/static/src/img/evolve-mark.svg"
+  ]
+}

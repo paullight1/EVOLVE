@@ -1,0 +1,69 @@
+#!/bin/sh
+# Pre-commit: fast unit tests for the stacks the commit touches.
+#
+# Enable once per clone:   git config core.hooksPath .githooks
+# Skip once:               git commit --no-verify   (or SKIP_HOOKS=1)
+# Skip the tests for good: git config cluckwork.hookTests false
+#   (the main-branch guard below still runs; only --no-verify skips it)
+#
+# Deliberately excluded: Cluckwork.Api.IntegrationTests (needs Docker, ~30s+)
+# — CI runs the full suite on every PR. This is a ~2s tripwire.
+# POSIX sh on purpose: git invokes the shebang directly, and sh exists
+# everywhere git does (including git-for-windows).
+set -eu
+
+# Guard first (#1171). symbolic-ref reads the HEAD of the GIT_DIR git exports
+# to hooks, so a linked worktree sees its own branch. Status 1 is a detached
+# HEAD; any other failure refuses rather than letting the commit through.
+if head=$(git symbolic-ref --quiet HEAD); then :; elif [ $? -ne 1 ]; then
+  echo "pre-commit: refusing: cannot read the current branch (git symbolic-ref failed)." >&2
+  exit 1
+fi
+if [ "$head" = refs/heads/main ]; then
+  echo "pre-commit: refusing to commit on main: main changes only through a merged PR. Run \`git switch -c <type>/<topic>\`, then commit there (skip once: --no-verify)." >&2
+  exit 1
+fi
+# Nor in the shared checkout, a main worktree with linked worktrees beside it (#1205).
+# The maintainer can set GIT_GUARD_ALLOW_SHARED=1 for a deliberate commit there.
+if [ "${GIT_GUARD_ALLOW_SHARED:-}" != 1 ]; then
+  git_dir=$(git rev-parse --path-format=absolute --git-dir) &&
+    common_dir=$(git rev-parse --path-format=absolute --git-common-dir) &&
+    worktrees=$(git worktree list --porcelain) ||
+    { echo "pre-commit: refusing: cannot read the worktree layout." >&2; exit 1; }
+  if [ "$git_dir" = "$common_dir" ] && [ "$(printf '%s\n' "$worktrees" | grep -c '^worktree ')" -gt 1 ]; then
+    echo "pre-commit: refusing to commit in the shared checkout, the main worktree other worktrees hang off. Commit in your own worktree." >&2
+    exit 1
+  fi
+fi
+
+[ "${SKIP_HOOKS:-0}" = "1" ] && exit 0
+[ "$(git config --bool cluckwork.hookTests || echo true)" = false ] && exit 0
+
+# Note: checks run against the WORKING TREE, not the staged snapshot — with
+# partial staging (git add -p) the hook can pass while the staged content
+# alone would not build. Acceptable for a tripwire; CI checks the real tree.
+# D included: deleting a .cs/.csproj can break references just as well.
+# Directory.Packages.props included: a version bump there changes the graph
+# every project restores (#684), the same as editing the csproj used to.
+staged=$(git diff --cached --name-only --diff-filter=ACMRD)
+
+fail() { echo "pre-commit: FAILED ($1) — fix or use --no-verify." >&2; exit 1; }
+
+if echo "$staged" | grep -qE '\.slnx?$|\.cs(proj)?$|Directory\.(Packages|Build)\.props$'; then
+  echo "pre-commit: .NET unit tests (domain + application)..."
+  dotnet test tests/Cluckwork.Domain.Tests --nologo -v q || fail ".NET unit tests"
+  dotnet test tests/Cluckwork.Application.Tests --nologo -v q || fail ".NET unit tests"
+fi
+
+if echo "$staged" | grep -q '^web/'; then
+  echo "pre-commit: web typecheck..."
+  (cd web && npm run --silent typecheck) || fail "web typecheck"
+  lint_files=$(git diff --cached --name-only --diff-filter=ACMR -- 'web/src/*.ts' 'web/src/*.tsx' | sed 's|^web/||')
+  if [ -n "$lint_files" ]; then
+    echo "pre-commit: web lint (staged files)..."
+    # shellcheck disable=SC2086 # word-splitting the file list is intended
+    (cd web && npm run --silent lint -- $lint_files) || fail "web lint (first run? npm ci --prefix web/lint)"
+  fi
+fi
+
+exit 0

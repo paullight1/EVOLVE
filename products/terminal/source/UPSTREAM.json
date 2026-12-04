@@ -1,0 +1,20 @@
+{
+  "id": "lulan",
+  "directory": "products/terminal/source",
+  "repository": "https://github.com/lulan-sh/lulan",
+  "ref": "main (snapshot)",
+  "commit": "ede6c7ffe36531a4f4d7029b74a168311b11cf86",
+  "license": "Apache-2.0",
+  "provenance": "products/terminal/source/UPSTREAM.json",
+  "import_scope": "new_snapshot",
+  "license_files": {
+    "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+  },
+  "upstream_tracked_files": 145,
+  "tracked_file_list": "catalog/upstream-files/lulan.json.gz",
+  "tracked_file_list_sha256": "4aa38be580a02c47d1fe24ac04c08803811b10e82d4b4d512ff9e79ae7e46b2b",
+  "local_modifications": [
+    "crates/lulan-api/openapi.json",
+    "crates/lulan-api/src/lib.rs"
+  ]
+}

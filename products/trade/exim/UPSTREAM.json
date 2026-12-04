@@ -1,0 +1,16 @@
+{
+  "id": "exim",
+  "directory": "products/trade/exim",
+  "repository": "https://github.com/finbyz/exim",
+  "ref": "version-16",
+  "commit": "5f227f8a2e3b1e502f971eb0c9dabb4cf8ba9992",
+  "license": "GPL-3.0",
+  "provenance": "products/trade/exim/UPSTREAM.json",
+  "import_scope": "new_snapshot",
+  "license_files": {
+    "license.txt": "6690e5c745082611bec658f7dbe72310f65172027ea29c91419b2e264011471a"
+  },
+  "upstream_tracked_files": 370,
+  "tracked_file_list": "catalog/upstream-files/exim.json.gz",
+  "tracked_file_list_sha256": "4a1bf661012998bf2bb0af0ebfc4ba09819676cb67c7aaf0ed458aa9c1550249"
+}

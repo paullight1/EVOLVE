@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "funeral",
+  "catalog_id": "evolvefuneral",
+  "display_name": "Evolve Funeral",
+  "profile": "funeral",
+  "foundation": "frappe-v16",
+  "applications": [
+    "erpnext",
+    "evolve_branding"
+  ],
+  "source_paths": [
+    "foundations/frappe/frappe",
+    "foundations/frappe/erpnext",
+    "products/_frappe/evolve_branding"
+  ],
+  "branding_app": "evolve_branding",
+  "entry_path": "/app/customer",
+  "readiness": "foundation only; no complete funeral-management upstream identified",
+  "acceptance_gate": "A dedicated deceased-person case record, next-of-kin authorization, service scheduling and chain of custody must be implemented."
+}

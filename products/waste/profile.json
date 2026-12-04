@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "waste",
+  "catalog_id": "evolvewaste",
+  "display_name": "Evolve Waste",
+  "profile": "waste",
+  "foundation": "frappe-v16",
+  "applications": [
+    "erpnext",
+    "evolve_branding"
+  ],
+  "source_paths": [
+    "foundations/frappe/frappe",
+    "foundations/frappe/erpnext",
+    "products/_frappe/evolve_branding"
+  ],
+  "branding_app": "evolve_branding",
+  "entry_path": "/app/customer",
+  "readiness": "foundation only; dedicated waste collection workflows not implemented",
+  "acceptance_gate": "Recurring waste routes, bin inventory, missed-pickup handling, weighing, disposal-site reconciliation and a connected billing/dispatch adapter remain development work."
+}

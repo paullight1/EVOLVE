@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "id": "guard",
+  "catalog_id": "evolveguard",
+  "display_name": "Evolve Guard",
+  "profile": "guard",
+  "foundation": "frappe-v16",
+  "applications": [
+    "erpnext",
+    "hrms",
+    "evolve_branding"
+  ],
+  "source_paths": [
+    "foundations/frappe/frappe",
+    "foundations/frappe/erpnext",
+    "foundations/frappe/hrms",
+    "products/_frappe/evolve_branding"
+  ],
+  "branding_app": "evolve_branding",
+  "entry_path": "/app/shift-assignment",
+  "readiness": "foundation only; dedicated guard dispatch and patrol workflows not implemented",
+  "acceptance_gate": "Guard posts, client-site rosters, patrol checkpoints, incident escalation and proof-of-patrol remain development work."
+}

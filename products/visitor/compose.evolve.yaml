@@ -1,0 +1,10 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: docker/apache/Dockerfile
+    image: evolve/visitor:0.9.1
+  queue:
+    image: evolve/visitor:0.9.1
+  scheduler:
+    image: evolve/visitor:0.9.1

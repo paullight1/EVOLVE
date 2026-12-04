@@ -1,0 +1,43 @@
+library/
+/vendor
+settings.php
+.project/
+.vagrant/
+.idea/
+cache/
+web/swagger-ui/
+custom
+.DS_Store
+web/theme/custom
+node_modules
+results.xml
+containers/
+web/dist
+web/app
+# The ChromeOS player, extracted into web/pwa when the image is built
+web/pwa/*
+!web/pwa/index.php
+modules/bundle*.js*
+modules/assets/pdfjs
+
+# The OpenOOH specification
+openooh/
+openooh/specification.json
+
+# PHPStorm config
+tests/http-client.private.env.json
+/.phpunit.result.cache
+
+# Hide module/template translate file
+locale/moduletranslate.php
+
+# Hide react translate files
+locale/reacttranslate.php
+frontend/public/locale/translations/
+frontend/coverage
+
+# Local environment variables, for example XIBO_LICENSE_KEY
+.env
+
+# Production install data (docker-compose.yml bind mounts)
+shared/

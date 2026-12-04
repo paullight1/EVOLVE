@@ -1,0 +1,36 @@
+[package]
+name = "lulan-engine"
+description = "Lulan core engine: domain model, segment inventory, events, orders, ticketing"
+license.workspace = true
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+authors.workspace = true
+
+[dependencies]
+base64 = { workspace = true }
+chacha20poly1305 = { workspace = true }
+chrono = { workspace = true }
+ciborium = { workspace = true }
+ed25519-dalek = { workspace = true }
+hmac = { workspace = true }
+rand = { workspace = true }
+redis = { workspace = true }
+reqwest = { workspace = true }
+sha2 = { workspace = true }
+serde = { workspace = true }
+serde_bytes = { workspace = true }
+serde_json = { workspace = true }
+sqlx = { workspace = true }
+thiserror = { workspace = true }
+tokio = { workspace = true }
+tracing = { workspace = true }
+uuid = { workspace = true }
+
+[dev-dependencies]
+# Stub PSP for the payment-adapter tests: no network, no PSP account.
+axum = { workspace = true }
+base64 = { workspace = true }
+lulan-validate = { workspace = true }
+proptest = { workspace = true }

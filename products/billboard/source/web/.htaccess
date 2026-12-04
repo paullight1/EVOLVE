@@ -1,0 +1,70 @@
+# htaccess file for CMS instances running in /
+# if you are running using an alias or from a sub-folder, please refer to the file in docker/tmp
+# if you previously set a RewriteBase in here, the file in docker/tmp replaces that approach
+RewriteEngine On
+
+# discourage search engines from indexing the CMS
+<IfModule mod_headers.c>
+    Header always set X-Robots-Tag "noindex, nofollow"
+</IfModule>
+
+# fix authorization header
+RewriteCond %{HTTP:Authorization} .+
+RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+# JSON api
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_URI} ^/json/.*$
+RewriteRule ^ json/index.php [QSA,L]
+
+# requests for api authorize
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_URI} ^/api/authorize/.*$
+RewriteRule ^ api/authorize/index.php [QSA,L]
+
+# requests that start with api go down to api/index.php
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_URI} ^/api/.*$
+RewriteRule ^ api/index.php [QSA,L]
+
+# preview
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_URI} ^/preview/.*$
+RewriteRule ^ preview/index.php [QSA,L]
+
+# pwa: the ChromeOS player, extracted into web/pwa when the image is built,
+# beside the PHP entry point that serves its getResource and getData calls and
+# builds its manifest per request, with this CMS's branding and address
+RewriteRule ^pwa/(getResource|getData|manifest\.json)$ pwa/index.php [QSA,L]
+
+# /pwa/ is the player: DirectoryIndex would otherwise pick index.php
+RewriteRule ^pwa/$ pwa/index.html [L]
+
+# a missing file under /pwa is a 404, never the CMS shell below
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^pwa/ - [R=404,L]
+
+# pwa/sw.js: the browser checks it for a newer player once a minute and after
+# every widget it loads, with a conditional request that should be answered 304
+# while the player is unchanged. mod_deflate adds -gzip to the ETag, so
+# If-None-Match never matches and every check got the whole file (~98 KB); with
+# no ETag, Last-Modified is matched instead. no-cache keeps proxies from serving
+# a stored copy, so a new player is still found on the next check.
+<If "%{REQUEST_URI} =~ m#/pwa/sw\.js$#">
+    FileETag None
+    <IfModule mod_headers.c>
+        Header set Cache-Control "no-cache"
+    </IfModule>
+</If>
+
+# all others - i.e. web
+# The React SPA has no dedicated rewrite: unmatched routes fall through to index.php,
+# and the Slim NotFound handler serves the SPA shell (see lib/Middleware/Handlers.php).
+# Real asset files under web/app/ are served directly by the !-f condition below.
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME} !\.(css|js|png|jpg)$
+RewriteCond %{REQUEST_URI} !^/dist/.*$
+RewriteCond %{REQUEST_URI} !^/theme/.*$
+RewriteCond %{REQUEST_URI} !^/brand/.*$
+RewriteRule ^ index.php [QSA,L]

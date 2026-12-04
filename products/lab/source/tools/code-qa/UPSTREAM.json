@@ -1,0 +1,17 @@
+{
+  "id": "openelis-code-qa",
+  "directory": "products/lab/source/tools/code-qa",
+  "repository": "https://github.com/DIGI-UW/code-qa",
+  "ref": "pinned OpenELIS submodule",
+  "commit": "30528d176bd128b4765242d130f38ca9fb85d7b8",
+  "license": "MIT",
+  "provenance": "products/lab/source/tools/code-qa/UPSTREAM.json",
+  "import_scope": "new_snapshot",
+  "license_files": {
+    "LICENSE": "1f8e092b423de6d232650235bb9b9c7a97d05e4b2442334482b54d8b23b66c34"
+  },
+  "upstream_tracked_files": 14,
+  "tracked_file_list": "catalog/upstream-files/openelis-code-qa.json.gz",
+  "tracked_file_list_sha256": "f49e689d408b7a02fa9ec67ab1a321184f0165030b9d436dedc9845579cdc242",
+  "local_modifications": []
+}

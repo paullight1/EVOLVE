@@ -1,0 +1,12 @@
+{% load i18n %}
+{% if pafapprover_exists %}
+    <c-modal.header>{% trans "Assign Approver" %}</c-modal.header>
+{% else %}
+    <c-modal.header>{% trans "Change Approver" %}</c-modal.header>
+{% endif %}
+
+<div class="p-4">
+    <p class="text-sm text-fg-muted">{% trans "Selected approver will be notified. If no one is selected, every listed member here will be notified." %} </p>
+
+    {% include 'includes/dialog_form_base.html' with form=form value=value %}
+</div>

@@ -413,6 +413,655 @@
       },
       "deployment_status": "not_deployed_by_this_change",
       "scope_note": "Pinned to the published Mifos/Fineract 1.14-compatible pair. Qualify newer backend updates and financial workflows before deployment."
+    },
+    {
+      "priority": 151,
+      "id": "evolvemaintenance",
+      "name": "Evolve Maintenance",
+      "directory": "products/maintenance",
+      "readme": "products/maintenance/README.md",
+      "foundation": "ERPNext",
+      "family": "frappe",
+      "sources": [
+        "frappe",
+        "erpnext"
+      ],
+      "description": "Asset registers, maintenance plans, assignments, logs and purchasing.",
+      "branding": {
+        "display_name": "Evolve Maintenance",
+        "tokens": "branding/tokens.json",
+        "extension": "products/_frappe/evolve_branding"
+      },
+      "deployment_status": "not_deployed_by_this_change",
+      "profile": "products/maintenance/profile.json",
+      "scope_note": "configured foundation; CMMS-specific work-order and mobile workflows require acceptance. Configure failure categories, spare-parts workflows, technician access and preventive plans for each facility."
+    },
+    {
+      "priority": 152,
+      "catalog_id": 152,
+      "id": "evolvevisitor",
+      "name": "Evolve Visitor",
+      "directory": "products/visitor",
+      "readme": "products/visitor/README.md",
+      "foundation": "VisitorPortal",
+      "family": "standalone",
+      "sources": [
+        "visitorportal"
+      ],
+      "description": "Visitor preregistration, reception check-in/check-out, badge generation, host notifications and role-based administration.",
+      "branding": {
+        "display_name": "Evolve Visitor",
+        "tokens": "branding/tokens.json",
+        "logo": "products/visitor/branding/logo.svg"
+      },
+      "deployment_status": "not_deployed_by_this_change",
+      "nigeria_work_required": "Nigerian phone validation, WhatsApp/SMS delivery, estate resident approvals, QR/one-time gate passes and outage recovery require integration. Self-check-in is not included. Use separate instances for separate legal organisations until audited tenancy is implemented."
+    },
+    {
+      "priority": 153,
+      "catalog_id": 153,
+      "id": "evolveestate",
+      "name": "Evolve Estate",
+      "directory": "products/estate",
+      "readme": "products/estate/README.md",
+      "foundation": "Condo core",
+      "family": "standalone",
+      "sources": [
+        "condo"
+      ],
+      "description": "Property/unit records, service requests, resident contacts, organisation workflows and the upstream core billing/invoice interfaces.",
+      "branding": {
+        "display_name": "Evolve Estate",
+        "tokens": "branding/tokens.json",
+        "logo": "products/estate/branding/logo.svg"
+      },
+      "deployment_status": "not_deployed_by_this_change",
+      "nigeria_work_required": "Build NGN service-charge/levy schedules, estate unit numbering, Nigerian bank/payment reconciliation, generator/utilities sharing and security/visitor integrations. Upstream provider-specific banking, mobile, legal and cookie wording must be replaced/configured for the actual operator. No Nigerian payment gateway or separate resident mobile app is delivered by this core import."
+    },
+    {
+      "priority": 154,
+      "catalog_id": 154,
+      "id": "evolverent",
+      "name": "Evolve Rent",
+      "directory": "products/rent",
+      "readme": "products/rent/README.md",
+      "foundation": "Online Rental Property Manager (ORPM)",
+      "family": "standalone",
+      "sources": [
+        "orpm"
+      ],
+      "description": "Landlord, property, unit, applicant/tenant, lease, rental history and basic reporting records.",
+      "branding": {
+        "display_name": "Evolve Rent",
+        "tokens": "branding/tokens.json",
+        "logo": "products/rent/branding/logo.svg"
+      },
+      "deployment_status": "not_deployed_by_this_change",
+      "nigeria_work_required": "Annual/quarterly/flexible rent terms, separation of deposits and service charges, tenant allocations, automated receipts, reminders and bank-transfer/Paystack/Monnify reconciliation remain product development. This base is property/lease record management; it is not a finished Nigerian rent collection/payment processor."
+    },
+    {
+      "priority": 155,
+      "id": "evolvewaste",
+      "name": "Evolve Waste",
+      "directory": "products/waste",
+      "readme": "products/waste/README.md",
+      "foundation": "ERPNext",
+      "family": "frappe",
+      "sources": [
+        "frappe",
+        "erpnext",
+        "fleetbase",
+        "fleetbase-api",
+        "fleetops",
+        "customer-portal",
+        "navigator"
+      ],
+      "description": "Customer billing and collection receivables with the existing Fleetbase dispatch foundation.",
+      "branding": {
+        "display_name": "Evolve Waste",
+        "tokens": "branding/tokens.json",
+        "extension": "products/_frappe/evolve_branding"
+      },
+      "deployment_status": "not_deployed_by_this_change",
+      "profile": "products/waste/profile.json",
+      "scope_note": "foundation only; dedicated waste collection workflows not implemented. Recurring waste routes, bin inventory, missed-pickup handling, weighing, disposal-site reconciliation and a connected billing/dispatch adapter remain development work."
+    },
+    {
+      "priority": 156,
+      "id": "evolvefuneral",
+      "name": "Evolve Funeral",
+      "directory": "products/funeral",
+      "readme": "products/funeral/README.md",
+      "foundation": "ERPNext",
+      "family": "frappe",
+      "sources": [
+        "frappe",
+        "erpnext"
+      ],
+      "description": "Customer, supplier, service item, quotation and invoice foundation for funeral businesses.",
+      "branding": {
+        "display_name": "Evolve Funeral",
+        "tokens": "branding/tokens.json",
+        "extension": "products/_frappe/evolve_branding"
+      },
+      "deployment_status": "not_deployed_by_this_change",
+      "profile": "products/funeral/profile.json",
+      "scope_note": "foundation only; no complete funeral-management upstream identified. A dedicated deceased-person case record, next-of-kin authorization, service scheduling and chain of custody must be implemented."
+    },
+    {
+      "priority": 157,
+      "id": "evolvemortuary",
+      "name": "Evolve Mortuary",
+      "directory": "products/mortuary",
+      "readme": "products/mortuary/README.md",
+      "foundation": "ERPNext",
+      "family": "frappe",
+      "sources": [
+        "frappe",
+        "erpnext"
+      ],
+      "description": "Inventory, location, service billing and role-permission foundation.",
+      "branding": {
+        "display_name": "Evolve Mortuary",
+        "tokens": "branding/tokens.json",
+        "extension": "products/_frappe/evolve_branding"
+      },
+      "deployment_status": "not_deployed_by_this_change",
+      "profile": "products/mortuary/profile.json",
+      "scope_note": "foundation only; mortuary operational and clinical workflows not implemented. Body identity, admissions/releases, refrigeration occupancy, medico-legal holds and auditable chain of custody must be implemented and validated."
+    },
+    {
+      "priority": 158,
+      "id": "evolvewater",
+      "name": "Evolve Water",
+      "directory": "products/water",
+      "readme": "products/water/README.md",
+      "foundation": "ERPNext",
+      "family": "frappe",
+      "sources": [
+        "frappe",
+        "erpnext"
+      ],
+      "description": "BOMs, work orders, raw materials, finished batches, stock and quality inspection.",
+      "branding": {
+        "display_name": "Evolve Water",
+        "tokens": "branding/tokens.json",
+        "extension": "products/_frappe/evolve_branding"
+      },
+      "deployment_status": "not_deployed_by_this_change",
+      "profile": "products/water/profile.json",
+      "scope_note": "configured manufacturing foundation; water-production workflow acceptance pending. Configure sachet/bottle pack sizes, treatment and microbiology checks, batch traceability, yields, wastage and required factory records."
+    },
+    {
+      "priority": 159,
+      "category_id": 159,
+      "id": "evolvepoultry",
+      "name": "Evolve Poultry",
+      "directory": "products/poultry",
+      "readme": "products/poultry/README.md",
+      "foundation": "Cluckwork",
+      "family": "standalone",
+      "sources": [
+        "cluckwork"
+      ],
+      "description": "Layer/egg-farm records, egg grading, stock and sales.",
+      "branding": {
+        "display_name": "Evolve Poultry",
+        "tokens": "branding/tokens.json",
+        "profile": "products/poultry/branding/profile.json"
+      },
+      "deployment_status": "not_deployed_by_this_change"
+    },
+    {
+      "priority": 160,
+      "category_id": 160,
+      "id": "evolvelivestock",
+      "name": "Evolve Livestock",
+      "directory": "products/livestock",
+      "readme": "products/livestock/README.md",
+      "foundation": "farmOS",
+      "family": "standalone",
+      "sources": [
+        "farmos"
+      ],
+      "description": "Animal, herd, movement and farm records.",
+      "branding": {
+        "display_name": "Evolve Livestock",
+        "tokens": "branding/tokens.json",
+        "profile": "products/livestock/branding/profile.json"
+      },
+      "deployment_status": "not_deployed_by_this_change"
+    },
+    {
+      "priority": 161,
+      "category_id": 161,
+      "id": "evolveaquaculture",
+      "name": "Evolve Aquaculture",
+      "directory": "products/aquaculture",
+      "readme": "products/aquaculture/README.md",
+      "foundation": "farmOS",
+      "family": "shared-platform",
+      "sources": [
+        "farmos"
+      ],
+      "description": "Pond and stock records; dedicated fish-farm workflow extension required.",
+      "branding": {
+        "display_name": "Evolve Aquaculture",
+        "tokens": "branding/tokens.json",
+        "profile": "products/aquaculture/branding/profile.json"
+      },
+      "deployment_status": "not_deployed_by_this_change"
+    },
+    {
+      "priority": 162,
+      "catalog_id": 162,
+      "id": "evolveconstruction",
+      "name": "Evolve Construction",
+      "directory": "products/construction",
+      "readme": "products/construction/README.md",
+      "foundation": "OpenProject Community",
+      "family": "standalone",
+      "sources": [
+        "openproject"
+      ],
+      "description": "Project plans, work packages, tasks, time/cost tracking, documents and collaboration for construction teams.",
+      "branding": {
+        "display_name": "Evolve Construction",
+        "tokens": "branding/tokens.json",
+        "logo": "products/construction/branding/logo.svg"
+      },
+      "deployment_status": "not_deployed_by_this_change",
+      "nigeria_work_required": "Site diaries, photo evidence, BOQ variations, subcontractor certificates and retention, Nigerian materials/labour rates, NGN estimates and petty cash need qualification or additional modules. A full construction ERP is not claimed."
+    },
+    {
+      "priority": 163,
+      "id": "evolveequipment",
+      "name": "Evolve Equipment",
+      "directory": "products/equipment",
+      "readme": "products/equipment/README.md",
+      "foundation": "ERPNext",
+      "family": "frappe",
+      "sources": [
+        "frappe",
+        "erpnext"
+      ],
+      "description": "Preventive maintenance schedules, assigned technicians, assets and maintenance logs.",
+      "branding": {
+        "display_name": "Evolve Equipment",
+        "tokens": "branding/tokens.json",
+        "extension": "products/_frappe/evolve_branding"
+      },
+      "deployment_status": "not_deployed_by_this_change",
+      "profile": "products/equipment/profile.json",
+      "scope_note": "source-imported; equipment-specific setup and acceptance pending. Validate calendar/cycle-based scheduling, downtime, spare-parts reservation and escalation for the target equipment."
+    },
+    {
+      "priority": 164,
+      "category_id": 164,
+      "id": "evolvelab",
+      "name": "Evolve Lab",
+      "directory": "products/lab",
+      "readme": "products/lab/README.md",
+      "foundation": "OpenELIS Global",
+      "family": "standalone",
+      "sources": [
+        "openelis",
+        "openelis-code-qa",
+        "openelis-analyzer-bridge",
+        "openelis-liquibase-legacy"
+      ],
+      "description": "Clinical laboratory information management.",
+      "branding": {
+        "display_name": "Evolve Lab",
+        "tokens": "branding/tokens.json",
+        "profile": "products/lab/branding/profile.json"
+      },
+      "deployment_status": "not_deployed_by_this_change"
+    },
+    {
+      "priority": 165,
+      "category_id": 165,
+      "id": "evolvequeue",
+      "name": "Evolve Queue",
+      "directory": "products/queue",
+      "readme": "products/queue/README.md",
+      "foundation": "OpenMRS O3 service queues",
+      "family": "shared-platform",
+      "sources": [
+        "openmrs-patient-management",
+        "openmrs-queue"
+      ],
+      "description": "Clinic service-queue modules for a compatible OpenMRS O3 deployment.",
+      "branding": {
+        "display_name": "Evolve Queue",
+        "tokens": "branding/tokens.json",
+        "profile": "products/queue/branding/profile.json"
+      },
+      "deployment_status": "not_deployed_by_this_change"
+    },
+    {
+      "priority": 166,
+      "category_id": 166,
+      "id": "evolveterminal",
+      "name": "Evolve Terminal",
+      "directory": "products/terminal",
+      "readme": "products/terminal/README.md",
+      "foundation": "Lulan",
+      "family": "standalone",
+      "sources": [
+        "lulan"
+      ],
+      "description": "Headless transport reservation and ticket API; operator UI requires development.",
+      "branding": {
+        "display_name": "Evolve Terminal",
+        "tokens": "branding/tokens.json",
+        "profile": "products/terminal/branding/profile.json"
+      },
+      "deployment_status": "not_deployed_by_this_change"
+    },
+    {
+      "priority": 167,
+      "catalog_id": 167,
+      "id": "evolveparking",
+      "name": "Evolve Parking",
+      "directory": "products/parking",
+      "readme": "products/parking/README.md",
+      "foundation": "ParkHub PHP + active Astro frontend",
+      "family": "standalone",
+      "sources": [
+        "parkhub"
+      ],
+      "description": "Parking lot/space records, bookings, administration and the upstream active web frontend. Hardware/payment paths must be tested separately.",
+      "branding": {
+        "display_name": "Evolve Parking",
+        "tokens": "branding/tokens.json",
+        "logo": "products/parking/branding/logo.svg"
+      },
+      "deployment_status": "not_deployed_by_this_change",
+      "nigeria_work_required": "NGN payments, cash/transfer shift reconciliation, Nigerian plate formats, barrier/ANPR hardware, offline exit approval and device integration require engineering and acceptance. Replace German/EU operator legal templates. No compliance certification or hardware installation is implied."
+    },
+    {
+      "priority": 168,
+      "category_id": 168,
+      "id": "evolvebillboard",
+      "name": "Evolve Billboard",
+      "directory": "products/billboard",
+      "readme": "products/billboard/README.md",
+      "foundation": "Xibo Community CMS",
+      "family": "standalone",
+      "sources": [
+        "xibo"
+      ],
+      "description": "Digital-signage CMS; static billboard commercial workflows require development.",
+      "branding": {
+        "display_name": "Evolve Billboard",
+        "tokens": "branding/tokens.json",
+        "profile": "products/billboard/branding/profile.json"
+      },
+      "deployment_status": "not_deployed_by_this_change"
+    },
+    {
+      "priority": 169,
+      "id": "evolveattendance",
+      "name": "Evolve Attendance",
+      "directory": "products/attendance",
+      "readme": "products/attendance/README.md",
+      "foundation": "ERPNext + Frappe HRMS",
+      "family": "frappe",
+      "sources": [
+        "frappe",
+        "erpnext",
+        "hrms"
+      ],
+      "description": "Employee check-ins, attendance, shifts, leave and attendance-linked payroll inputs.",
+      "branding": {
+        "display_name": "Evolve Attendance",
+        "tokens": "branding/tokens.json",
+        "extension": "products/_frappe/evolve_branding"
+      },
+      "deployment_status": "not_deployed_by_this_change",
+      "profile": "products/attendance/profile.json",
+      "scope_note": "source-imported; device integration and attendance acceptance pending. Test overnight shifts, missed check-ins, device imports, biometric consent/access and payroll reconciliation."
+    },
+    {
+      "priority": 170,
+      "id": "evolveguard",
+      "name": "Evolve Guard",
+      "directory": "products/guard",
+      "readme": "products/guard/README.md",
+      "foundation": "ERPNext + Frappe HRMS",
+      "family": "frappe",
+      "sources": [
+        "frappe",
+        "erpnext",
+        "hrms"
+      ],
+      "description": "Employees, shifts, attendance, leave and payroll foundation for security firms.",
+      "branding": {
+        "display_name": "Evolve Guard",
+        "tokens": "branding/tokens.json",
+        "extension": "products/_frappe/evolve_branding"
+      },
+      "deployment_status": "not_deployed_by_this_change",
+      "profile": "products/guard/profile.json",
+      "scope_note": "foundation only; dedicated guard dispatch and patrol workflows not implemented. Guard posts, client-site rosters, patrol checkpoints, incident escalation and proof-of-patrol remain development work."
+    },
+    {
+      "priority": 171,
+      "id": "evolvecollections",
+      "name": "Evolve Collections",
+      "directory": "products/collections",
+      "readme": "products/collections/README.md",
+      "foundation": "ERPNext + Lending",
+      "family": "frappe",
+      "sources": [
+        "frappe",
+        "erpnext",
+        "lending"
+      ],
+      "description": "Loan accounts, repayments, collections-related records and account servicing.",
+      "branding": {
+        "display_name": "Evolve Collections",
+        "tokens": "branding/tokens.json",
+        "extension": "products/_frappe/evolve_branding"
+      },
+      "deployment_status": "not_deployed_by_this_change",
+      "profile": "products/collections/profile.json",
+      "scope_note": "source-imported; lending/collection workflow acceptance pending. Validate arrears assignment, notices, payment allocation, settlement controls, borrower permissions and the applicable collection procedures."
+    },
+    {
+      "priority": 172,
+      "catalog_id": 172,
+      "id": "evolvelegal",
+      "name": "Evolve Legal",
+      "directory": "products/legal",
+      "readme": "products/legal/README.md",
+      "foundation": "LexNebulis",
+      "family": "standalone",
+      "sources": [
+        "lexnebulis"
+      ],
+      "description": "Web-based client/matter, document, calendar, billing, portal and practice-management foundation.",
+      "branding": {
+        "display_name": "Evolve Legal",
+        "tokens": "branding/tokens.json",
+        "logo": "products/legal/branding/logo.svg"
+      },
+      "deployment_status": "not_deployed_by_this_change",
+      "nigeria_work_required": "Nigerian court names, pleadings/templates, case numbering, NGN billing, trust-account handling and court deadline calendars require local adaptation and validation. Upstream US-centric legal/financial integrations must not be assumed valid for Nigeria."
+    },
+    {
+      "priority": 173,
+      "catalog_id": 173,
+      "id": "evolvegrants",
+      "name": "Evolve Grants",
+      "directory": "products/grants",
+      "readme": "products/grants/README.md",
+      "foundation": "Hypha",
+      "family": "standalone",
+      "sources": [
+        "hypha"
+      ],
+      "description": "Configurable grant rounds, application forms, reviewer workflows, decisions and optional post-award project tracking.",
+      "branding": {
+        "display_name": "Evolve Grants",
+        "tokens": "branding/tokens.json",
+        "logo": "products/grants/branding/logo.svg"
+      },
+      "deployment_status": "not_deployed_by_this_change",
+      "nigeria_work_required": "Configure NGN budgets, award letters, donor reports and milestones. Nigerian bank disbursement/reconciliation integrations are separate work; Hypha is not a payment processor."
+    },
+    {
+      "priority": 174,
+      "id": "evolvebeneficiary",
+      "name": "Evolve Beneficiary",
+      "directory": "products/beneficiary",
+      "readme": "products/beneficiary/README.md",
+      "foundation": "OpenG2P Registry + Programs",
+      "family": "standalone",
+      "sources": [
+        "openg2p-registry",
+        "openg2p-program"
+      ],
+      "description": "Beneficiary registry, groups, program enrollment, eligibility and entitlements.",
+      "branding": {
+        "display_name": "Evolve Beneficiary",
+        "tokens": "branding/tokens.json",
+        "extension": "products/beneficiary/program/g2p_theme"
+      },
+      "deployment_status": "not_deployed_by_this_change",
+      "scope_note": "Complete selected upstream source and Evolve branding; distribution dependencies, local integrations and runtime acceptance pending."
+    },
+    {
+      "priority": 175,
+      "id": "evolvemembership",
+      "name": "Evolve Membership",
+      "directory": "products/membership",
+      "readme": "products/membership/README.md",
+      "foundation": "CiviCRM",
+      "family": "standalone",
+      "sources": [
+        "civicrm"
+      ],
+      "description": "Contacts, memberships, dues, renewals, contributions and events.",
+      "branding": {
+        "display_name": "Evolve Membership",
+        "tokens": "branding/tokens.json",
+        "extension": "products/membership/extensions/org.evolve.membership"
+      },
+      "deployment_status": "not_deployed_by_this_change",
+      "scope_note": "Complete selected upstream source and Evolve branding; distribution dependencies, local integrations and runtime acceptance pending."
+    },
+    {
+      "priority": 176,
+      "catalog_id": 176,
+      "id": "evolvescholarship",
+      "name": "Evolve Scholarship",
+      "directory": "products/scholarship",
+      "readme": "products/scholarship/README.md",
+      "foundation": "Hypha shared with Evolve Grants",
+      "family": "hypha-profile",
+      "sources": [
+        "hypha"
+      ],
+      "description": "Scholarship applications, custom eligibility questions, review panels and award decisions configured on the shared grant-management engine.",
+      "branding": {
+        "display_name": "Evolve Scholarship",
+        "tokens": "branding/tokens.json",
+        "logo": "products/scholarship/branding/logo.svg"
+      },
+      "deployment_status": "not_deployed_by_this_change",
+      "nigeria_work_required": "Academic institution verification, CGPA rules, renewals, academic progress, sponsor allocation and school-fee disbursement/receipts remain custom workflow development. Application review alone is not the full scholarship lifecycle."
+    },
+    {
+      "priority": 177,
+      "id": "evolvefranchise",
+      "name": "Evolve Franchise",
+      "directory": "products/franchise",
+      "readme": "products/franchise/README.md",
+      "foundation": "ERPNext",
+      "family": "frappe",
+      "sources": [
+        "frappe",
+        "erpnext"
+      ],
+      "description": "Companies, branches, warehouses, consolidated business operations and accounting.",
+      "branding": {
+        "display_name": "Evolve Franchise",
+        "tokens": "branding/tokens.json",
+        "extension": "products/_frappe/evolve_branding"
+      },
+      "deployment_status": "not_deployed_by_this_change",
+      "profile": "products/franchise/profile.json",
+      "scope_note": "shared ERP foundation; dedicated franchise contract and royalty workflows pending. Franchise contracts, royalties, territorial rules, franchisee isolation and group reporting require configuration or development."
+    },
+    {
+      "priority": 178,
+      "id": "evolvequality",
+      "name": "Evolve Quality",
+      "directory": "products/quality",
+      "readme": "products/quality/README.md",
+      "foundation": "ERPNext",
+      "family": "frappe",
+      "sources": [
+        "frappe",
+        "erpnext"
+      ],
+      "description": "Quality inspection templates, inspections, goals, reviews, procedures and actions.",
+      "branding": {
+        "display_name": "Evolve Quality",
+        "tokens": "branding/tokens.json",
+        "extension": "products/_frappe/evolve_branding"
+      },
+      "deployment_status": "not_deployed_by_this_change",
+      "profile": "products/quality/profile.json",
+      "scope_note": "source-imported; manufacturing quality workflow acceptance pending. Validate calibration, document approval, CAPA, non-conformance escalation, lot release and evidence needed for each manufacturer."
+    },
+    {
+      "priority": 179,
+      "id": "evolveinvoice",
+      "name": "Evolve Invoice",
+      "directory": "products/invoice",
+      "readme": "products/invoice/README.md",
+      "foundation": "ERPNext + DigiTax Nigeria",
+      "family": "frappe",
+      "sources": [
+        "frappe",
+        "erpnext",
+        "digitax"
+      ],
+      "description": "ERPNext invoicing with Navari\u2019s Nigeria DigiTax integration and NRS settings.",
+      "branding": {
+        "display_name": "Evolve Invoice",
+        "tokens": "branding/tokens.json",
+        "extension": "products/_frappe/evolve_branding"
+      },
+      "deployment_status": "not_deployed_by_this_change",
+      "profile": "products/invoice/profile.json",
+      "scope_note": "source-imported; provider onboarding and compliance acceptance pending. Requires the business\u2019s provider agreement, credentials, tax identity, sandbox validation and reconciliation. Source import does not confer tax certification."
+    },
+    {
+      "priority": 180,
+      "id": "evolvetrade",
+      "name": "Evolve Trade",
+      "directory": "products/trade",
+      "readme": "products/trade/README.md",
+      "foundation": "ERPNext + EXIM",
+      "family": "frappe",
+      "sources": [
+        "frappe",
+        "erpnext",
+        "exim"
+      ],
+      "description": "Import/export documents, packing and shipment records over ERPNext.",
+      "branding": {
+        "display_name": "Evolve Trade",
+        "tokens": "branding/tokens.json",
+        "extension": "products/_frappe/evolve_branding"
+      },
+      "deployment_status": "not_deployed_by_this_change",
+      "profile": "products/trade/profile.json",
+      "scope_note": "source-imported; Nigerian trade localization and workflow acceptance pending. Replace India-specific assumptions with verified Nigerian customs, FX, port and clearing-agent workflows. No live customs-system connector is supplied."
     }
   ],
   "additional_existing_products": [
@@ -433,6 +1082,68 @@
       "readme": "products/marketplace/EVOLVELABX.md",
       "sources": [
         "mercur"
+      ]
+    }
+  ],
+  "import_batches": [
+    {
+      "id": "1-20",
+      "priorities": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ]
+    },
+    {
+      "id": "151-180",
+      "priorities": [
+        151,
+        152,
+        153,
+        154,
+        155,
+        156,
+        157,
+        158,
+        159,
+        160,
+        161,
+        162,
+        163,
+        164,
+        165,
+        166,
+        167,
+        168,
+        169,
+        170,
+        171,
+        172,
+        173,
+        174,
+        175,
+        176,
+        177,
+        178,
+        179,
+        180
       ]
     }
   ]

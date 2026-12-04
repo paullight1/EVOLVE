@@ -44,7 +44,10 @@ def extend_bootinfo(bootinfo):
     names = {
         "frappe": "Evolve Workspace",
         "erpnext": brand["name"],
-        "hrms": "Evolve HR",
+        "hrms": brand["name"] if brand["id"] in ("attendance", "guard") else "Evolve HR",
+        "lending": "Evolve Collections",
+        "nigeria_compliance_via_digitax": "Evolve Invoice",
+        "exim": "Evolve Trade",
         "crm": "Evolve CRM",
         "education": "Evolve School",
         "healthcare": "Evolve Hospital",

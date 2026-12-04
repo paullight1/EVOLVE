@@ -1,0 +1,17 @@
+{
+  "id": "openelis-liquibase-legacy",
+  "directory": "products/lab/source/tools/Liquibase-Outdated",
+  "repository": "https://github.com/DIGI-UW/Liquibase-Outdated",
+  "ref": "pinned OpenELIS submodule",
+  "commit": "31ea11d6e9927371c88144571086f37cbb3ae771",
+  "license": "MPL-1.1 (source headers)",
+  "provenance": "products/lab/source/tools/Liquibase-Outdated/UPSTREAM.json",
+  "import_scope": "new_snapshot",
+  "license_files": {
+    "OE5.3/Base.xml": "b10860160f8b66ee382f03392f17362eda9bdbb921a4af6a3eacfcd86f3b1f19"
+  },
+  "upstream_tracked_files": 1014,
+  "tracked_file_list": "catalog/upstream-files/openelis-liquibase-legacy.json.gz",
+  "tracked_file_list_sha256": "4376a38719b3b95ff8985ca350462c8347782ccf772cb10963e456946abad52e",
+  "local_modifications": []
+}

@@ -1,0 +1,14 @@
+{% load i18n static wagtailimages_tags %}
+
+{% if settings.core.SystemSettings.site_logo_default %}
+  {% image settings.core.SystemSettings.site_logo_default width-215 as logo_default %}
+  <img class="hidden lg:block print:block header__logo header__logo--desktop" width="215" src="{{ logo_default.url }}" alt="{{ settings.core.SystemSettings.site_logo_default.alt }}" />
+  {% if settings.core.SystemSettings.site_logo_mobile %}
+    {% image settings.core.SystemSettings.site_logo_mobile width-60 as logo_mobile %}
+    <img class="block lg:hidden print:hidden header__logo header__logo--mobile" width="60" src="{{ logo_mobile.url }}" alt="{{ settings.core.SystemSettings.site_logo_mobile.alt }}" />
+  {% else %}
+    <img class="block lg:hidden print:hidden header__logo header__logo--mobile" width="60" src="{{ logo_default.url }}" alt="{{ settings.core.SystemSettings.site_logo_default.alt }}" />
+  {% endif %}
+{% else %}
+  <span role="img" aria-label="{{ ORG_SHORT_NAME }}" style="display:inline-block;font-size:1.5rem;font-weight:700;color:#087443;border-bottom:3px solid #087443;padding-bottom:5px">{{ ORG_SHORT_NAME }}</span>
+{% endif %}

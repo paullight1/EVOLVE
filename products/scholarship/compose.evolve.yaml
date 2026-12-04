@@ -1,0 +1,6 @@
+services:
+  py:
+    environment:
+      ORG_LONG_NAME: "Evolve Scholarship"
+      ORG_SHORT_NAME: "Evolve Scholarship"
+      WAGTAIL_SITE_NAME: "Evolve Scholarship"

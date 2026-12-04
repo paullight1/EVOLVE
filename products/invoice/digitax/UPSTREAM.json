@@ -1,0 +1,16 @@
+{
+  "id": "digitax",
+  "directory": "products/invoice/digitax",
+  "repository": "https://github.com/navariltd/Nigeria-Compliance-Via-DigiTax",
+  "ref": "version-16",
+  "commit": "56aa9340e292edf98d0f5eee1ab14a9c2a2c6cce",
+  "license": "MIT",
+  "provenance": "products/invoice/digitax/UPSTREAM.json",
+  "import_scope": "new_snapshot",
+  "license_files": {
+    "license.txt": "002c2696d92b5c8cf956c11072baa58eaf9f6ade995c031ea635c6a1ee342ad1"
+  },
+  "upstream_tracked_files": 94,
+  "tracked_file_list": "catalog/upstream-files/digitax.json.gz",
+  "tracked_file_list_sha256": "2eb5cd47b720f4669ab02cf6b9d2f7e8d4eb6ad973169e0fccb72e064db3f2fc"
+}

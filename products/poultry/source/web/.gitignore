@@ -1,0 +1,10 @@
+node_modules
+dist
+dist-ssr
+*.local
+.env
+.vite
+*.tsbuildinfo
+coverage
+# CI vulnerability-gate capture files (#146)
+npm-audit-*.json

@@ -1,0 +1,7 @@
+{% extends "messages/email/applicant_base.html" %}
+
+{% load i18n %}
+
+{% block content %}{# fmt:off #}
+{% blocktrans with title=source.title_text_display %}The contract for your project "{{ title }}" has approved. Now, your project is ready for invoicing.{% endblocktrans %}
+{% endblock %}

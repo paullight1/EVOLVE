@@ -1,0 +1,10 @@
+{% load i18n %}
+<c-modal.header>{% trans "Submit contracting documents" %}</c-modal.header>
+
+<div class="p-4">
+    <p class="mb-4 text-gray-500">
+        {% trans "Are you sure you want to submit contracting documents?" %}
+        {% trans "Make sure you have uploaded correct contract and all required contracting documents." %}
+    </p>
+    {% include 'includes/dialog_form_base.html' with form=form value=value %}
+</div>

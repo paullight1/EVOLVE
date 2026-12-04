@@ -1,7 +1,7 @@
 # Evolve Frappe business suite
 
-Twelve independent Evolve product profiles share six complete upstream source
-imports in `foundations/frappe`. Each customer can use a separate Frappe site
+Twenty-five Evolve product profiles share the pinned Frappe source family and
+the Lending, DigiTax Nigeria and EXIM extensions. Each customer can use a separate Frappe site
 and database. One profile does not require exposing every product to that user.
 
 ## Pinned sources

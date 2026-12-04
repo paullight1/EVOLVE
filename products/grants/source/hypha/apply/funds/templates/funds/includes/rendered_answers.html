@@ -1,0 +1,98 @@
+{% load i18n wagtailusers_tags workflow_tags translate_tags heroicons %}
+
+{% if request.user|can_translate_submission %}
+    {% if from_lang_name and to_lang_name %}
+        {# For active translations #}
+        <div role="alert" class="mb-2 alert alert-info">
+            {% heroicon_mini "language" aria_hidden="true" stroke_width=2 class="opacity-80 size-5" %}
+            {% blocktrans trimmed %}
+                This application is translated from {{from_lang_name}} to {{to_lang_name}}.
+            {% endblocktrans %}
+            <a href="{% url 'funds:submissions:detail' object.id %}" class="btn btn-sm btn-outline">
+                {% trans "See original" %}
+            </a>
+        </div>
+    {% else %}
+        {# For a translation loading indicator #}
+        <div
+            role="alert"
+            id="translate-card-loading"
+            class="overflow-hidden content-center p-0 m-0 w-full h-0 text-center rounded-lg shadow-md"
+        >
+            <span class="loading loading-dots"></span>
+        </div>
+    {% endif %}
+{% endif %}
+
+<section class="@container">
+    <h3 class="pb-2 mb-2 font-medium border-b text-h3">
+        {% trans "Proposal Information" %}
+    </h3>
+
+    <dl class="grid grid-cols-1 @md:grid-cols-2 @xl:grid-cols-3 gap-2 mb-4">
+        {% if object.get_value_display != "-" %}
+            <div class="fieldset">
+                <dt class="font-semibold">{% trans "Requested Funding" %}</dt>
+                <dd>{{ object.get_value_display }}</dd>
+            </div>
+        {% endif %}
+
+        {% if object.get_duration_display != "-" %}
+            <div class="fieldset">
+                <dt class="font-semibold">{% trans "Project Duration" %}</dt>
+                <dd>{{ object.get_duration_display }}</dd>
+            </div>
+        {% endif %}
+
+        {# Hide potential applicant PII if warranted #}
+        {% if object|show_applicant_identity:request.user %}
+            <div class="fieldset">
+                <dt class="font-semibold">{% trans "Legal Name" %}</dt>
+                <dd class="flex gap-1 items-center">
+                    {{ object.get_full_name_display }}
+                    {% if request.user.is_apply_staff %}
+                        <a class="link" title="{% trans 'Edit user account' %}" href="{% url 'wagtailusers_users:edit' object.user_id %}" target="_blank">
+                            {% heroicon_mini "arrow-top-right-on-square" class="inline align-text-bottom size-4" aria_hidden=true %}
+                        </a>
+                    {% endif %}
+                </dd>
+            </div>
+            <div class="fieldset">
+                <dt class="font-semibold">{% trans "E-mail" %}</dt>
+                <dd><a href="mailto:{{ object.user.email }}">{{ object.user.email }}</a></dd>
+            </div>
+            {% if object.get_address_display != "-" %}
+                <div class="fieldset">
+                    <dt class="font-semibold">{% trans "Address" %}</dt>
+                    <dd>{{ object.get_address_display }}</dd>
+                </div>
+            {% endif %}
+        {% endif %}
+        {% if object.get_organization_name_display != "-" %}
+            <div class="fieldset">
+                <dt class="font-semibold">{% trans "Organization name" %}</dt>
+                <dd>{{ object.get_organization_name_display }}</dd>
+            </div>
+        {% endif %}
+    </dl>
+
+    <div class="flex flex-col gap-8 rich-text h-rendered-answers">
+        {% render_submission_answers object request.user preview=preview %}
+    </div>
+
+</section>
+
+<style type="text/css">
+    #translate-card-loading.htmx-request.htmx-indicator{
+        height: 3rem;
+        transition: height 0.25s ease-in;
+        margin-top: 0.5rem;
+        margin-bottom: 0.5rem;
+        border-width: 1px;
+    }
+
+    #translate-card-loading.htmx-request.htmx-indicator span {
+        display: inline-block;
+        height: 1rem;
+    }
+</style>

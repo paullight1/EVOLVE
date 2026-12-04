@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "equipment",
+  "catalog_id": "evolveequipment",
+  "display_name": "Evolve Equipment",
+  "profile": "equipment",
+  "foundation": "frappe-v16",
+  "applications": [
+    "erpnext",
+    "evolve_branding"
+  ],
+  "source_paths": [
+    "foundations/frappe/frappe",
+    "foundations/frappe/erpnext",
+    "products/_frappe/evolve_branding"
+  ],
+  "branding_app": "evolve_branding",
+  "entry_path": "/app/asset-maintenance",
+  "readiness": "source-imported; equipment-specific setup and acceptance pending",
+  "acceptance_gate": "Validate calendar/cycle-based scheduling, downtime, spare-parts reservation and escalation for the target equipment."
+}

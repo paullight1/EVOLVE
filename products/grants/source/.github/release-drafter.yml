@@ -1,0 +1,59 @@
+name-template: "$RESOLVED_VERSION"
+tag-template: "v$RESOLVED_VERSION"
+version-resolver:
+  default: patch
+categories:
+  - title: "Major"
+    type: version-resolver
+    semver-increment: major
+    labels:
+      - "Type: Major"
+      - "major"
+  - title: "Minor"
+    type: version-resolver
+    semver-increment: minor
+    labels:
+      - "Type: Minor"
+      - "minor"
+  - title: "Patch"
+    type: version-resolver
+    semver-increment: patch
+    labels:
+      - "Type: Patch"
+      - "patch"
+  - title: "🔒 Security"
+    labels:
+      - "Type: Security"
+      - "security"
+  - title: "🚀 Features"
+    labels:
+      - "Type: Feature"
+      - "feature"
+  - title: "⚙️ Enhancements"
+    labels:
+      - "Type: Enhancement"
+      - "enhancement"
+  - title: "🐛 Bug Fixes"
+    labels:
+      - "Type: Bug"
+      - "fix"
+      - "bugfix"
+      - "bug"
+  - title: "🔧 Maintenance"
+    labels:
+      - "Type: Maintenance"
+      - "Type: Dependencies"
+      - "dependencies"
+      - "maintenance"
+  - title: "📜 Documentation"
+    labels:
+      - "Type: Documentation"
+      - "documentation"
+template: |
+  ## Changes
+
+  $CHANGES
+
+  Contributors to this release: $CONTRIBUTORS
+
+  **Full changelog**: https://github.com/$OWNER/$REPOSITORY/compare/$PREVIOUS_TAG...v$RESOLVED_VERSION

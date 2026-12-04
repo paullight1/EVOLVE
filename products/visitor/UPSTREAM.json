@@ -1,0 +1,48 @@
+{
+  "id": "visitorportal",
+  "directory": "products/visitor/source",
+  "repository": "https://github.com/P0etInc0de/VisitorPortal",
+  "ref": "v0.9.1",
+  "commit": "21a67d1549aaedf73c3f7694f92b4bc6eaf61acc",
+  "license": "GPL-3.0-or-later",
+  "provenance": "products/visitor/UPSTREAM.json",
+  "import_scope": "new_snapshot",
+  "license_files": {
+    "LICENSE": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+  },
+  "upstream_tracked_files": 589,
+  "tracked_file_list": "catalog/upstream-files/visitorportal.json.gz",
+  "tracked_file_list_sha256": "726d9b66c5d29e0156d12be9c809a1be06c374562b2db59a478f08796aa5c275",
+  "branding_changes": [
+    {
+      "path": "backend/.env.example",
+      "before_sha256": "9db2bb263379c062708dff052a3fc9bfb3f969f99e3c7223dc44afe1e6816653",
+      "after_sha256": "4aafda2e5976fa93f0b36fe83323223e7634bbf43696106751ed6a6d7fccf358"
+    },
+    {
+      "path": "backend/.env.production.example",
+      "before_sha256": "d09d41de01bdf00a2a350ed51803eaa47cb3774d8cc16c0e97ed7dcdbb213ce4",
+      "after_sha256": "843ff4313734d49fc33ad0d51b88f4d4136c78e7fdedce9fda8d7de2b58a8fc7"
+    },
+    {
+      "path": "backend/config/branding.php",
+      "before_sha256": "44e641ed227e0508819d1b293ed9f0c39f6c641163b6f536d904591b46f854ba",
+      "after_sha256": "8f1ebb4698e7a76ff655ce17955073b07ecc87fc0c32e515c0f76060ca572ead"
+    },
+    {
+      "path": "backend/public/images/branding/logo-with-text-dark.svg",
+      "before_sha256": "a184689a20a004996a54d067d7af5da84565ac58657c736a7438181dcebcee2d",
+      "after_sha256": "021e09a0d3b1605b7a21ba9fb4c3094c210021a8fa91fbd9d318f049ebc3d6cf"
+    },
+    {
+      "path": "backend/public/images/branding/logo-with-text-light.svg",
+      "before_sha256": "75275649e99f4801ce6411a216dbe293d0045bcc48608bb9ec0222ce42811a7d",
+      "after_sha256": "84a5eba3359ed179fb89d972d0d0cb5a2143b19f892e513b4c9c255920086639"
+    }
+  ],
+  "validation": {
+    "source_inventory": "all tracked non-gitlink paths retained",
+    "license_hashes": "unchanged",
+    "runtime": "not executed"
+  }
+}

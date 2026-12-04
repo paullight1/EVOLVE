@@ -1,0 +1,14 @@
+{% extends "messages/email/applicant_base.html" %}
+
+{% load i18n activity_tags %}
+
+{% block content %}{# fmt:off #}
+{% blocktrans with title=source.title_text_display %}A project, "{{ title }}" has been created for your submission to the {{ ORG_LONG_NAME }}.{% endblocktrans %}
+{% get_project_creation_message source as message %}
+{% if message %}
+
+{{ message }}
+
+{% endif %}
+
+{% endblock %}{# fmt:on #}

@@ -1,0 +1,16 @@
+{
+  "id": "civicrm",
+  "directory": "products/membership/core",
+  "repository": "https://github.com/civicrm/civicrm-core",
+  "ref": "6.21.0",
+  "commit": "93606533f7b2d499f90f0199948111af76cec7c2",
+  "license": "AGPL-3.0 with permitted exceptions",
+  "provenance": "products/membership/core/UPSTREAM.json",
+  "import_scope": "new_snapshot",
+  "license_files": {
+    "LICENSE": "f581f4525818588b8cced39a5028d311d5403fc9bdaf50f5dbd681eca45ecd84"
+  },
+  "upstream_tracked_files": 8089,
+  "tracked_file_list": "catalog/upstream-files/civicrm.json.gz",
+  "tracked_file_list_sha256": "4f2e91f7ede5468bce295892f3841d3e3bb131441c4cfcf3529bd59b50892d47"
+}

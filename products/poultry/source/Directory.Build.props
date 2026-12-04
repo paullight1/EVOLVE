@@ -1,0 +1,50 @@
+<Project>
+
+  <!-- Build settings every project in Cluckwork.slnx shares. A project file
+       still overrides any of these for itself, since MSBuild imports this file
+       before the project. Package VERSIONS never go here: they live in
+       Directory.Packages.props (#684). -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <!-- Runs the two .editorconfig warning-severity C# style rules
+         (file-scoped namespaces, using-directive placement) at build time.
+         Combined with TreatWarningsAsErrors above, a violation is a build
+         error, not just an IDE squiggle. -->
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+    <!-- IDE0005 (unused using, gated in .editorconfig) reports at build time
+         only when the compiler produces documentation; without this a planted
+         unused using passed the build (#858, #1187). CS1591 (missing XML
+         comment on a public member) would otherwise fail every project. -->
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <!-- #146: emit a committed packages.lock.json per project, so restores are
+         DETERMINISTIC — CI restores in locked mode, and a dependency cannot
+         silently float to a different resolved version between a green local
+         run and CI.
+
+         It does NOT feed GitHub's dependency graph. An earlier revision of this
+         comment claimed it did; that was wrong. The graph parses
+         .csproj/.vbproj/.nuspec/.fsproj/packages.config for NuGet — never
+         packages.lock.json — and does not derive NuGet transitives statically,
+         so on manifests alone it sees only the direct PackageReferences
+         (versioned in Directory.Packages.props), a fraction of the resolved
+         closure — and not even those held in a Directory.Build.props such as
+         tests/Directory.Build.props, which is no manifest to the graph; the
+         tree-scoped vulnerable-package gate in ci.yml covers those at PR
+         time. The transitive closure reaches the graph via the
+         Dependency Submission API instead, in
+         .github/workflows/dependency-submission.yml.
+
+         Bumping or adding a package regenerates the lock file: commit it with
+         the change. If CI fails with NU1004, run `dotnet restore` locally and
+         commit the updated lock files. -->
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+  </PropertyGroup>
+
+</Project>

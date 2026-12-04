@@ -1,0 +1,59 @@
+{
+  "date": "2026-12-04",
+  "product_id": "evolveestate",
+  "checks": [
+    {
+      "check": "Original tracked non-gitlink source paths retained",
+      "result": "passed",
+      "file_count": 6260
+    },
+    {
+      "check": "Upstream licence/notice SHA-256s unchanged",
+      "result": "passed"
+    },
+    {
+      "check": "Product SVG XML syntax",
+      "result": "passed"
+    },
+    {
+      "path": "apps/condo/domains/common/components/Logo.tsx",
+      "check": "Babel TS/JS syntax",
+      "result": "passed"
+    },
+    {
+      "path": "apps/condo/lang/en/en.custom.json",
+      "check": "JSON syntax",
+      "result": "passed"
+    },
+    {
+      "path": "apps/condo/lang/en/en.json",
+      "check": "JSON syntax",
+      "result": "passed"
+    },
+    {
+      "path": "apps/condo/lang/es/es.custom.json",
+      "check": "JSON syntax",
+      "result": "passed"
+    },
+    {
+      "path": "apps/condo/lang/es/es.json",
+      "check": "JSON syntax",
+      "result": "passed"
+    },
+    {
+      "path": "apps/condo/lang/ru/ru.custom.json",
+      "check": "JSON syntax",
+      "result": "passed"
+    },
+    {
+      "path": "apps/condo/lang/ru/ru.json",
+      "check": "JSON syntax",
+      "result": "passed"
+    }
+  ],
+  "limitations": [
+    "Application dependency installation, database startup/migrations, browser rendering and end-to-end business workflows were not executed.",
+    "Successful source and syntax checks do not establish production readiness.",
+    "29 separate upstream extension/infrastructure gitlinks are not expanded; their exact URL/commit/reason is in UPSTREAM.json."
+  ]
+}

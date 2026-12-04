@@ -1,0 +1,135 @@
+/*
+ * Xibo Digital Signage
+ * Copyright (C) 2006-2026 Xibo Signage Ltd
+ *
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU Affero General Public License as published
+ * by the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+ * GNU Affero General Public License for more details.
+ *
+ * You should have received a copy of the GNU Affero General Public License
+ * along with this program. If not, see <https://www.gnu.org/licenses/>.
+ *
+ * This program is also available under a commercial licence from
+ * Xibo Signage Ltd. See https://xibosignage.com/terms
+ */
+
+// Global SASS variables 
+
+// COLOURS
+// Primary aligned to the React app palette (--brand-primary #0e70f6 ⇒ xibo-blue-600).
+// Variant hexes are the oklch-derived xibo-blue scale used in frontend/src/styles/global.css.
+$xibo-color-primary: #0e70f6;       // xibo-blue-600
+$xibo-color-secondary: #121A5E;
+$xibo-color-tertiary: #15D5CB;
+$xibo-color-accent: #EB7857;        // matches React --brand-accent
+
+//  Variants (light → dark, mapped to the xibo-blue scale)
+$xibo-color-primary-d60: #00378e;   // xibo-blue-800
+$xibo-color-primary-d40: #0059d3;   // xibo-blue-700
+$xibo-color-primary-l60: #77acfe;   // xibo-blue-300
+$xibo-color-primary-l30: #99c1fe;   // xibo-blue-200
+$xibo-color-primary-l20: #d5e6ff;   // light tint (≈ original brightness, new hue)
+$xibo-color-primary-l10: #e4efff;   // xibo-blue-50
+$xibo-color-primary-l5: #f0f6ff;    // slightly lighter than xibo-blue-50
+
+//  Neutral (retuned toward the React/Tailwind grey scale)
+$xibo-color-neutral-0: #fff;
+$xibo-color-neutral-100: #f9fafb;   // gray-50
+$xibo-color-neutral-300: #e5e7eb;   // gray-200
+$xibo-color-neutral-500: #d1d5db;   // gray-300
+$xibo-color-neutral-600: #d1d5db;   // gray-300
+$xibo-color-neutral-700: #828998;   // cool grey, lightness-matched to original #898989
+$xibo-color-neutral-900: #1f2937;   // gray-800
+$xibo-color-neutral-1000: #000000;
+
+// Semantic (React/Tailwind equivalents)
+$xibo-color-semantic-error: #dc2626;    // red-600
+$xibo-color-semantic-success: #0d9488;  // teal-600
+$xibo-color-semantic-warning: #fdc533;  // amber, lightness-matched to original #D4D74E
+$xibo-color-semantic-info: #4087fc;     // blue, lightness-matched to original #5593BF
+
+// Overlay
+$xibo-color-overlay: rgba(0, 0, 0, 0.6);
+$xibo-color-overlay-light: rgba(255, 255, 255, 0.6);
+
+// Specific
+$xibo-color-selected: $xibo-color-accent;
+$xibo-color-shadow: rgba(0, 0, 0, 0.1);
+$xibo-color-shadow-2: rgba(0, 0, 0, 0.25);
+
+$xibo-color-layout-hover: $xibo-color-primary-l60;
+$xibo-color-layout-selected: $xibo-color-primary-l30;
+
+$xibo-color-region-hover: $xibo-color-accent;
+$xibo-color-region-selected: lighten($xibo-color-accent, 15%);
+
+$xibo-color-widget-hover: lighten($xibo-color-semantic-success, 15%);
+$xibo-color-widget-selected: lighten($xibo-color-semantic-success, 15%);
+
+// ZINDEX
+$viewer-object-group-overlay-z-index: 1001;
+$viewer-object-group-bts-z-index: 1002;
+$viewer-button-z-index: 1002;
+$viewer-overlay-index: 1003;
+$viewer-moveable-z-index: 1004;
+$viewer-bottom-bar-z-index: 1005;
+
+$properties-panel-z-index: 1005;
+$header-z-index: 1006;
+$custom-overlay-z-index: 1010;
+$designer-select-z-index: 1011;
+$viewer-layer-editor-z-index: 1020;
+$inline-editing-z-index: 1040;
+
+$toolbar-z-index: 1040;
+$designer-overlay-z-index: 1050;
+$toolbar-card-z-index: 1060;
+
+$properties-panel-rich-text-container-z-index: 1050;
+
+$layout-dock-results-z-index: 1090;
+$preview-playing-z-index: 2000;
+
+$code-editor-fullscreen-overlay-z-index: 2030;
+$code-editor-fullscreen-z-index: 2040;
+
+$bootbox-second-dialog-z-index: 3100;
+$context-menu-overlay-z-index: 3000;
+$loading-overlay-z-index: 3000;
+
+$min-res-message-overlay-z-index: 4000;
+$min-res-message-z-index: 4010;
+
+// DIMENSIONS
+$toolbar-width: 60px;
+$toolbar-tab-menu-height: 50px;
+$toolbar-header-height: 50px;
+$toolbar-content-header-height: 40px;
+$toolbar-content-level-1-width: 160px;
+$toolbar-content-level-2-width: 290px;
+$toolbar-content-level-3-width: 420px;
+$toolbar-content-level-4-width: 600px;
+
+$toolbar-widgets-card-height: 60px;
+$toolbar-widgets-card-margin-bottom: 0.5rem;
+
+$properties-panel-width: 320px;
+
+$viewer-bottom-bar-height: 64px;
+$viewer-bottom-bar-border-width: 2px;
+$viewer-bottom-bar-plus-border-height: calc($viewer-bottom-bar-height + $viewer-bottom-bar-border-width);
+
+// Bootstrap
+$bootstrap-theme-main-color: #337ab7;
+$bootstrap-theme-error-color: #DC3545;
+$bootstrap-theme-input-border-color: #66afe9;
+$bootstrap-theme-input-box-shadow-color-1: rgba(0,0,0,0.075);
+$bootstrap-theme-input-box-shadow-color-2: rgba(102,175,233,0.6);

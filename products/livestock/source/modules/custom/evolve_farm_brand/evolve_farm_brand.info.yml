@@ -1,0 +1,7 @@
+name: Evolve Farm Branding
+type: module
+description: Evolve Livestock and Aquaculture identity over farmOS.
+package: Evolve
+core_version_requirement: ^10
+dependencies:
+  - farm:farm_ui_theme

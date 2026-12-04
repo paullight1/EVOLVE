@@ -1,0 +1,20 @@
+{
+  "makefile.extensionOutputFolder": "./.vscode",
+  "cSpell.words": [
+    "Anymail",
+    "cookieconsent",
+    "coreutils",
+    "modelcluster",
+    "pagedown",
+    "pytestmark",
+    "ratelimit",
+    "SIGNUP",
+    "svgwrite",
+    "WAGTAILADMIN",
+    "wagtailcore"
+  ],
+  "html.format.templating": true,
+  "files.associations": {
+    "*.html": "django-html"
+  }
+}

@@ -1,0 +1,94 @@
+{% extends "two_factor/_base.html" %}
+{% load i18n users_tags heroicons %}
+
+{% block content_inner %}
+    <h2 class="mb-2 font-semibold text-h2">
+        {% block title %}{% trans "Backup Codes" %}{% endblock %}
+    </h2>
+
+    <p class="mb-2 print:!hidden">
+        {% blocktrans trimmed %}
+            You should now print these codes or copy them to your
+            clipboard and store them in your password manager.
+        {% endblocktrans %}
+    </p>
+
+    {% if device.token_set.count %}
+        <textarea
+            readonly
+            cols="8"
+            rows="{{ device.token_set.count }}"
+            id="list-backup-tokens"
+            class="w-auto font-mono text-lg font-medium leading-tight resize-none bg-base-200 pe-0"
+            onclick="this.select()"
+        >{% for token in device.token_set.all %}{{ token.token }}{% if not forloop.last %}&#013;&#010;{% endif %}{% endfor %}</textarea>
+
+        <form method="post" class="actions actions-footer print:!hidden">{% csrf_token %}{{ form }}
+            <div class="my-4 card-actions" x-data="{ copied: false, failed: false }">
+                <button class="btn btn-primary" onclick="window.print()">
+                    {% heroicon_mini "printer" class="size-4" aria_hidden="true" %}
+                    {% trans "Print" %}
+                </button>
+                <button
+                    type="button"
+                    class="btn btn-primary"
+                    @click="navigator.clipboard.writeText(document.getElementById('list-backup-tokens').value).then(() => { copied = true; setTimeout(() => copied = false, 2000) }).catch(() => { failed = true; document.getElementById('list-backup-tokens').select() })"
+                >
+                    <span x-show="!copied">{% heroicon_mini "clipboard" class="size-4" aria_hidden="true" %}</span>
+                    <span x-show="copied" x-cloak>{% heroicon_mini "check" class="size-4" aria_hidden="true" %}</span>
+                    <span x-show="!copied">{% trans "Copy to Clipboard" %}</span>
+                    <span x-show="copied" x-cloak>{% trans "Copied!" %}</span>
+                </button>
+                <button class="btn" type="submit">{% trans "Regenerate Codes" %}</button>
+                <p class="w-full text-sm text-error" x-show="failed" x-cloak>
+                    {% trans "Use ctrl/cmd + C to copy the backup codes." %}
+                </p>
+            </div>
+
+            <p class="mb-2 text-sm text-fg-muted">
+                <strong>{% trans "Note:" %}</strong>
+                {% blocktrans trimmed %}
+                    Each of the code can be used only once.
+                    When they are used up, you can generate a new set of backup codes.
+                {% endblocktrans %}
+            </p>
+            <p class="print:!hidden">
+                {% blocktrans trimmed %}
+                    Once done, acknowledge you have stored the codes securely
+                    and then click "Finish".
+                {% endblocktrans %}
+            </p>
+            <div class="form" x-data="{ agreed: false }" x-cloak>
+                <ul class="hidden errorlist error-action-agree">
+                    <li>{% trans 'Please confirm you have stored the codes securely below.' %}</li>
+                </ul>
+                <div class="flex gap-2 items-center my-2 mb-4">
+                    <input type="checkbox" id="action_agree" name="action_agree" value="action_agree" class="checkbox" x-model="agreed">
+                    <label for="action_agree"> {% trans 'I have stored the backup codes securely.' %}</label>
+                </div>
+                <div>
+                    <a
+                        class="btn btn-primary"
+                        href="{% url 'users:account' %}"
+                        x-bind:disabled="!agreed"
+                    >{% trans "Finish" %}</a>
+                </div>
+            </div>
+        </form>
+    {% else %}
+        <p class="mb-4">
+            {% trans "You don't have any backup codes yet." %}
+        </p>
+        <form method="post">{% csrf_token %}{{ form }}
+            <button class="btn btn-primary" type="submit">{% trans "Generate Codes" %}</button>
+        </form>
+    {% endif %}
+
+{% endblock %}
+{% block extra_css %}
+    <style>
+        @media print {
+            .header, [data-cotton='c-hero'] { display: none; }
+        }
+    </style>
+{% endblock %}

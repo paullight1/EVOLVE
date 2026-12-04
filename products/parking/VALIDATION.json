@@ -1,0 +1,154 @@
+{
+  "date": "2026-12-04",
+  "product_id": "evolveparking",
+  "checks": [
+    {
+      "check": "Original tracked non-gitlink source paths retained",
+      "result": "passed",
+      "file_count": 1750
+    },
+    {
+      "check": "Upstream licence/notice SHA-256s unchanged",
+      "result": "passed"
+    },
+    {
+      "check": "Product SVG XML syntax",
+      "result": "passed"
+    },
+    {
+      "path": "parkhub-web/public/manifest.json",
+      "check": "JSON syntax",
+      "result": "passed"
+    },
+    {
+      "path": "parkhub-web/src/components/Layout.test.tsx",
+      "check": "Babel TS/JS syntax",
+      "result": "passed"
+    },
+    {
+      "path": "parkhub-web/src/components/Layout.tsx",
+      "check": "Babel TS/JS syntax",
+      "result": "passed"
+    },
+    {
+      "path": "parkhub-web/src/design-v5/App.tsx",
+      "check": "Babel TS/JS syntax",
+      "result": "passed"
+    },
+    {
+      "path": "parkhub-web/src/design-v5/sidebar/ColumnsSidebar.tsx",
+      "check": "Babel TS/JS syntax",
+      "result": "passed"
+    },
+    {
+      "path": "parkhub-web/src/design-v5/sidebar/MarbleSidebar.tsx",
+      "check": "Babel TS/JS syntax",
+      "result": "passed"
+    },
+    {
+      "path": "parkhub-web/src/design-v5/sidebar/MinimalSidebar.tsx",
+      "check": "Babel TS/JS syntax",
+      "result": "passed"
+    },
+    {
+      "path": "parkhub-web/src/hooks/usePageTitle.test.tsx",
+      "check": "Babel TS/JS syntax",
+      "result": "passed"
+    },
+    {
+      "path": "parkhub-web/src/hooks/usePageTitle.ts",
+      "check": "Babel TS/JS syntax",
+      "result": "passed"
+    },
+    {
+      "path": "parkhub-web/src/i18n/locales/de.ts",
+      "check": "Babel TS/JS syntax",
+      "result": "passed"
+    },
+    {
+      "path": "parkhub-web/src/i18n/locales/en.ts",
+      "check": "Babel TS/JS syntax",
+      "result": "passed"
+    },
+    {
+      "path": "parkhub-web/src/i18n/locales/es.ts",
+      "check": "Babel TS/JS syntax",
+      "result": "passed"
+    },
+    {
+      "path": "parkhub-web/src/i18n/locales/fr.ts",
+      "check": "Babel TS/JS syntax",
+      "result": "passed"
+    },
+    {
+      "path": "parkhub-web/src/i18n/locales/it.ts",
+      "check": "Babel TS/JS syntax",
+      "result": "passed"
+    },
+    {
+      "path": "parkhub-web/src/i18n/locales/ja.ts",
+      "check": "Babel TS/JS syntax",
+      "result": "passed"
+    },
+    {
+      "path": "parkhub-web/src/i18n/locales/pl.ts",
+      "check": "Babel TS/JS syntax",
+      "result": "passed"
+    },
+    {
+      "path": "parkhub-web/src/i18n/locales/pt.ts",
+      "check": "Babel TS/JS syntax",
+      "result": "passed"
+    },
+    {
+      "path": "parkhub-web/src/i18n/locales/tr.ts",
+      "check": "Babel TS/JS syntax",
+      "result": "passed"
+    },
+    {
+      "path": "parkhub-web/src/i18n/locales/zh.ts",
+      "check": "Babel TS/JS syntax",
+      "result": "passed"
+    },
+    {
+      "path": "parkhub-web/src/views/ForgotPassword.test.tsx",
+      "check": "Babel TS/JS syntax",
+      "result": "passed"
+    },
+    {
+      "path": "parkhub-web/src/views/ForgotPassword.tsx",
+      "check": "Babel TS/JS syntax",
+      "result": "passed"
+    },
+    {
+      "path": "parkhub-web/src/views/Login.test.tsx",
+      "check": "Babel TS/JS syntax",
+      "result": "passed"
+    },
+    {
+      "path": "parkhub-web/src/views/Login.tsx",
+      "check": "Babel TS/JS syntax",
+      "result": "passed"
+    },
+    {
+      "path": "parkhub-web/src/views/Register.test.tsx",
+      "check": "Babel TS/JS syntax",
+      "result": "passed"
+    },
+    {
+      "path": "parkhub-web/src/views/Register.tsx",
+      "check": "Babel TS/JS syntax",
+      "result": "passed"
+    },
+    {
+      "path": "parkhub-web/src/views/Welcome.tsx",
+      "check": "Babel TS/JS syntax",
+      "result": "passed"
+    }
+  ],
+  "limitations": [
+    "Application dependency installation, database startup/migrations, browser rendering and end-to-end business workflows were not executed.",
+    "Successful source and syntax checks do not establish production readiness.",
+    "Upstream make ci attempted: failed at scripts/tests/test-ui-polish-contract.sh because its standalone-git-root assumption resolves to the enclosing monorepo. PHP/Composer/runtime/build gates were not completed. Run the upstream CI gate in an isolated application checkout with its required dependencies."
+  ]
+}

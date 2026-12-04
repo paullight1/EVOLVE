@@ -1,0 +1,69 @@
+using Cluckwork.Application.Modules.Access.Contracts;
+using Cluckwork.Infrastructure.Persistence;
+using Microsoft.AspNetCore.Diagnostics;
+
+namespace Cluckwork.Api.Middleware;
+
+// #388 — resolves FlockScope per request from UserRoleAssignment rows.
+// Runs AFTER TenantResolutionMiddleware (which resolves AccountId from the JWT
+// and the acting user) and BEFORE CredentialEpochMiddleware. It touches no
+// credential state; its position is pinned by
+// CredentialEpochMiddlewareOrderTests.
+//
+// #612 — skips the DB read for any non-Worker effective role (Owner, Manager,
+// Sales, ReadOnly, Denied — role check from the resolved user, no I/O).
+// An unresolved user (seeders, one-shot verbs, background jobs) is Unrestricted.
+// This read-scope default is separate from FlockScopeGuard, which fails closed
+// for unresolved actors on writes (#787).
+// 0 assignment rows (grandfathered #73) and any farm-wide row (FlockId=null)
+// are Unrestricted too, matching FlockScopeGuard's resolved-worker rules.
+public sealed class FlockScopeResolutionMiddleware(RequestDelegate next)
+{
+    public async Task InvokeAsync(HttpContext context, FlockScope scope, CurrentUserContext user, IAccessLookup access)
+    {
+        // #388 — UseExceptionHandler re-executes the downstream pipeline at
+        // /error. Never repeat assignment resolution there: if the original
+        // failure was the database, retrying this query makes error rendering
+        // fail too and the client receives no mapped ProblemDetails response.
+        // A prior successful pass keeps its already-resolved scope; a failure
+        // during resolution leaves the default Unrestricted scope, and /error
+        // performs no tenant data read.
+        if (context.Features.Get<IExceptionHandlerFeature>() is not null)
+        {
+            await next(context);
+            return;
+        }
+
+        if (!user.IsResolved)
+        {
+            // Unresolved user (seeders, one-shot verbs, background jobs): Unrestricted.
+            scope.Resolve(true, []);
+            await next(context);
+            return;
+        }
+
+        // #1277 — logout reads no flock data, and a client that gives up
+        // during this read would cancel the logout before its writes.
+        if (LogoutPath.Matches(context.Request.Path))
+        {
+            scope.Resolve(true, []);
+            await next(context);
+            return;
+        }
+
+        // #612 — only a plain Worker is ever flock-scoped. Owner, Manager,
+        // Sales, ReadOnly and Denied all bypass assignment rows entirely —
+        // their route permissions are a separate, untouched surface.
+        if (Cluckwork.Domain.Modules.Farm.Contracts.Roles.ResolveEffective(user.Roles)
+            != Cluckwork.Domain.Modules.Farm.Contracts.EffectiveAccountRole.Worker)
+        {
+            scope.Resolve(true, []);
+            await next(context);
+            return;
+        }
+
+        var assigned = await access.GetAssignedFlocksAsync(user.UserId, context.RequestAborted);
+        scope.Resolve(assigned is null, assigned is null ? [] : assigned);
+        await next(context);
+    }
+}

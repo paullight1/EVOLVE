@@ -1,0 +1,19 @@
+{
+  "id": "openmrs-patient-management",
+  "directory": "products/queue/frontend",
+  "repository": "https://github.com/openmrs/openmrs-esm-patient-management",
+  "ref": "main (snapshot)",
+  "commit": "cd6d31861dbb15481ce4f59e5182292924c26b92",
+  "license": "MPL-2.0 with Healthcare Disclaimer",
+  "provenance": "products/queue/frontend/UPSTREAM.json",
+  "import_scope": "new_snapshot",
+  "license_files": {
+    "LICENSE.md": "cdac49b80fabf2400d1861f39bd3458e484507dd7d1e636097ac3d66ee1b608d"
+  },
+  "upstream_tracked_files": 1349,
+  "tracked_file_list": "catalog/upstream-files/openmrs-patient-management.json.gz",
+  "tracked_file_list_sha256": "7316089af4935aaf34e2a91e2aa2e54b2198295d0f86c632439672fa9cb21b6b",
+  "local_modifications": [
+    "packages/esm-service-queues-app/src/config-schema.ts"
+  ]
+}

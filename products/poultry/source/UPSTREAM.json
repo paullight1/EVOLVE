@@ -1,0 +1,28 @@
+{
+  "id": "cluckwork",
+  "directory": "products/poultry/source",
+  "repository": "https://github.com/mforce/cluckwork",
+  "ref": "v1.2.1",
+  "commit": "653e3934972af2037d9ea13fbf336d84c2fa395b",
+  "license": "MIT",
+  "provenance": "products/poultry/source/UPSTREAM.json",
+  "import_scope": "new_snapshot",
+  "license_files": {
+    "LICENSE": "5bfa8ab530e14611d17a2d10ca9c7de6989ec2804ce7254c270dbec40d1bf605"
+  },
+  "upstream_tracked_files": 2718,
+  "tracked_file_list": "catalog/upstream-files/cluckwork.json.gz",
+  "tracked_file_list_sha256": "e165057c78a9294c1b324fead3fe7ec6068c8d3011ff450304757e16bd9e2140",
+  "local_modifications": [
+    "web/index.html",
+    "web/src/components/FarmBrand.test.tsx",
+    "web/src/components/FarmBrand.tsx",
+    "web/src/i18n/en.ts",
+    "web/src/i18n/es.ts",
+    "web/src/i18n/tl.ts",
+    "web/src/routes/AppLayout.test.tsx",
+    "web/src/styles/tokens.css",
+    "web/src/theme/farmTokens.ts",
+    "web/vite.config.ts"
+  ]
+}

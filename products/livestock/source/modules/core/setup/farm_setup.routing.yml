@@ -1,0 +1,23 @@
+farm.setup:
+  path: /setup
+  defaults:
+    _controller: \Drupal\farm_setup\Controller\SetupController::index
+    _title: Setup
+  requirements:
+    _permission: access farm setup
+
+farm_settings.settings_page:
+  path: /farm/settings
+  defaults:
+    _title: farmOS Settings
+    _form: \Drupal\farm_setup\Form\FarmSettingsForm
+  requirements:
+    _permission: administer farm settings
+
+farm_settings.modules_form:
+  path: /setup/modules
+  defaults:
+    _title: Modules
+    _form: \Drupal\farm_setup\Form\FarmModulesForm
+  requirements:
+    _permission: administer farm settings

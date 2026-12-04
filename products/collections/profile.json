@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "id": "collections",
+  "catalog_id": "evolvecollections",
+  "display_name": "Evolve Collections",
+  "profile": "collections",
+  "foundation": "frappe-v16",
+  "applications": [
+    "erpnext",
+    "lending",
+    "evolve_branding"
+  ],
+  "source_paths": [
+    "foundations/frappe/frappe",
+    "foundations/frappe/erpnext",
+    "foundations/frappe/lending",
+    "products/_frappe/evolve_branding"
+  ],
+  "branding_app": "evolve_branding",
+  "entry_path": "/app/loan",
+  "readiness": "source-imported; lending/collection workflow acceptance pending",
+  "acceptance_gate": "Validate arrears assignment, notices, payment allocation, settlement controls, borrower permissions and the applicable collection procedures."
+}

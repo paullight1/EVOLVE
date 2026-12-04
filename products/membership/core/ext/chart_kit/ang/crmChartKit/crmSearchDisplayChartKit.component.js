@@ -1,0 +1,19 @@
+(function (angular, $) {
+  "use strict";
+
+  angular.module('crmChartKit').component('crmSearchDisplayChartKit', {
+    bindings: {
+      apiEntity: '@',
+      search: '<',
+      display: '<',
+      apiParams: '<',
+      settings: '<',
+      filters: '<'
+    },
+    require: {
+      afFieldset: '?^^afFieldset'
+    },
+    templateUrl: '~/crmChartKit/chartKitCanvas.html',
+    controller: () => {}
+  });
+})(angular, CRM.$);

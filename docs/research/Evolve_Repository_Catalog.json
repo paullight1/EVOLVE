@@ -1,0 +1,623 @@
+{
+  "title": "Evolve open-source repository catalogue",
+  "research_date": "2026-12-04",
+  "timezone": "Africa/Lagos",
+  "evolve_repository": "https://github.com/paullight1/EVOLVE",
+  "method": "GitHub repository metadata, licence files, READMEs and official documentation reviewed. No applications installed, executed, security-audited or certified. Adaptation recommendations are proposed work.",
+  "scope": "30 categories, 151–180; source candidates for future adoption, not an executable clone manifest",
+  "categories": [
+    {
+      "category_id": 151,
+      "category": "Computerized maintenance management (CMMS)",
+      "recommended_foundation": "ERPNext asset maintenance extended into CMMS",
+      "primary_repository_url": "https://github.com/frappe/erpnext",
+      "license": "GPL-3.0",
+      "adoption_status": "customize",
+      "decision": "Customize established platform",
+      "stack": "Python/Frappe, JavaScript, MariaDB, Redis; Bench or Docker deployment",
+      "documented_scope": "Asset register, maintenance tasks, periodicity, responsible staff, calibration flags, maintenance logs; accounting/inventory available in same ERP",
+      "nigeria_work_required": "Generator running-hour/service schedules, water pumps, power/telecom facilities, technician mobile screens, fault tickets, spare parts, diesel and downtime costs; confirm which advanced CMMS workflows need custom code",
+      "alternatives_and_limits": "Grashjs/cmms (Atlas CMMS), AGPL-3.0 core; strongest dedicated work-order/preventive-maintenance UI but README requires commercial licence for white labelling/custom branding/advanced features. openMAINT AGPL with mandatory clickable logo and subscriber mobile/portal; not a cleaner full white-label alternative.",
+      "maintenance_notes": null,
+      "sources": [
+        "https://docs.frappe.io/erpnext/asset-maintenance",
+        "https://github.com/frappe/erpnext/blob/develop/license.txt",
+        "https://github.com/Grashjs/cmms",
+        "https://www.openmaint.org/en/download/license",
+        "https://www.openmaint.org/en/home"
+      ]
+    },
+    {
+      "category_id": 152,
+      "category": "Visitor management",
+      "recommended_foundation": "VisitorPortal",
+      "primary_repository_url": "https://github.com/P0etInc0de/VisitorPortal",
+      "license": "GPL-3.0-or-later",
+      "adoption_status": "pilot",
+      "decision": "Clone for pilot and harden; not certified production-ready",
+      "stack": "PHP 8.4, Laravel12, Livewire, Filament5, MariaDB11.4, Docker Compose; Gotenberg PDF service",
+      "documented_scope": "Pre-registration, receptionist check-in/out, PDF badges, email notifications, welcome displays, roles, MFA/OIDC, environment-driven white-label branding, multiple locations within one organisation",
+      "nigeria_work_required": "Gate officer view, resident/host approvals, QR/one-time pass expiry, Nigerian phones, WhatsApp/SMS connector, outage recovery, visitor data retention. No self-check-in yet. Separate legal organisations need separate instances or new audited tenancy.",
+      "alternatives_and_limits": "neozhu/visitormanagement Apache-2.0: richer photo/e-signature/booking/SMS template feature list, established 2022 origin, but source still targets .NET7 and SQL Server; runtime modernization before pilot. VisitorPortal chosen for current PHP stack and documented limitations, not greater maturity.",
+      "maintenance_notes": null,
+      "sources": [
+        "https://github.com/P0etInc0de/VisitorPortal",
+        "https://github.com/P0etInc0de/VisitorPortal/blob/develop/docs/known-limitations.md",
+        "https://github.com/neozhu/visitormanagement",
+        "https://github.com/neozhu/visitormanagement/blob/main/src/Blazor.Server.UI/Blazor.Server.UI.csproj"
+      ]
+    },
+    {
+      "category_id": 153,
+      "category": "Estate management",
+      "recommended_foundation": "Condo",
+      "primary_repository_url": "https://github.com/open-condo-software/condo",
+      "license": "MIT",
+      "adoption_status": "localize",
+      "decision": "Clone and localize",
+      "stack": "Node24, JavaScript, Postgres16.4, Redis6.2, optional S3, Docker; monorepo plus background worker",
+      "documented_scope": "Properties, residents/contacts, maintenance/support tickets, payment tracking, invoices, service marketplace, extension mini-apps",
+      "nigeria_work_required": "Estate levies/service-charge schedules, house/plot/unit numbering, NGN and local payment reconciliation, visitor/security integration, utilities/generator service charges, residents portal workflows",
+      "alternatives_and_limits": "ORPM for simpler landlord records, but less direct estate-service coverage. Avoid treating Condo payment tracking as Paystack/Monnify integration.",
+      "maintenance_notes": null,
+      "sources": [
+        "https://github.com/open-condo-software/condo",
+        "https://github.com/open-condo-software/condo/blob/main/LICENSE"
+      ]
+    },
+    {
+      "category_id": 154,
+      "category": "Rent collection management",
+      "recommended_foundation": "Condo rental extension for unified estate/rent offering; ORPM for standalone landlord records",
+      "primary_repository_url": "https://github.com/open-condo-software/condo",
+      "license": "MIT",
+      "adoption_status": "customize",
+      "decision": "Customize; local collections are not ready-made",
+      "stack": "Condo Node/PostgreSQL; ORPM PHP/MySQL; OpenProperty React/Hono/SQLite",
+      "documented_scope": "Condo properties/invoices/payment tracking. ORPM: landlords, properties, units, applications, leases, tenants, histories, per-table permissions, reports. OpenProperty: monthly rent ledger, CSV bank matching, partial payment status, draft late-reminder text, maintenance.",
+      "nigeria_work_required": "Annual/quarterly/flexible rent terms, deposits/service charges separate from rent, payer allocation, automated receipts and reminder delivery, bank-transfer/Paystack/Monnify reconciliation; none verified as turnkey Nigerian collection connector.",
+      "alternatives_and_limits": "bigprof-software/online-rental-property-manager MIT is established and maintained (release26.14 Jul2026) but not payment processing. clawnify/OpenProperty MIT is a modern starter (Apr2026 onward), monthly model, no payment processing, no automated sending, no public tenant/owner portal. Latest MicroRealEstate is SUL2.0 source-available, commercially restricted; exclude from free commercial shortlist.",
+      "maintenance_notes": null,
+      "sources": [
+        "https://github.com/open-condo-software/condo",
+        "https://github.com/bigprof-software/online-rental-property-manager",
+        "https://github.com/clawnify/OpenProperty",
+        "https://github.com/microrealestate/microrealestate/blob/main/LICENSE.md"
+      ]
+    },
+    {
+      "category_id": 155,
+      "category": "Waste collection management",
+      "recommended_foundation": "Reuse existing Fleetbase delivery foundation, add waste workflows",
+      "primary_repository_url": "https://github.com/fleetbase/fleetbase",
+      "license": "Root agent verified existing Evolve version; preserve its AGPL obligations",
+      "adoption_status": "reuse_and_extend",
+      "decision": "No mature turnkey Nigeria waste operator system verified; customize logistics platform",
+      "stack": "Existing Evolve Fleetbase stack; no second copy needed",
+      "documented_scope": "Existing delivery/fleet foundation per parent repository review; waste-specific recurring subscriptions/weighbridge billing not assumed",
+      "nigeria_work_required": "Household subscriptions, recurring routes, collector allocation, proof of pickup, missed pickup/retries, weight/volume loads, disposal destination, invoices, local transfer reconciliation and weak-network operation",
+      "alternatives_and_limits": "Ayokanmi-Adejola/Waste-Management is a Nigerian pickup UI prototype, React/TS/Leaflet/Supabase files; last push May6 2025; payment and real-time status explicitly future enhancements. README says MIT but actual LICENSE is GPL3: treat as licensing discrepancy and don't ingest blindly. USEPA/haztrak MIT is US hazardous-waste e-Manifest example, not municipal pickup operations.",
+      "maintenance_notes": null,
+      "sources": [
+        "https://github.com/Ayokanmi-Adejola/Waste-Management",
+        "https://github.com/Ayokanmi-Adejola/Waste-Management/blob/main/LICENSE",
+        "https://github.com/USEPA/haztrak"
+      ]
+    },
+    {
+      "category_id": 156,
+      "category": "Funeral service management",
+      "recommended_foundation": "Custom Frappe application; no credible maintained dedicated ready-to-sell package verified",
+      "primary_repository_url": "https://github.com/frappe/frappe",
+      "license": "MIT framework; ERPNext GPL3 if reused",
+      "adoption_status": "custom_build",
+      "decision": "Build vertical; gap confirmed within research scope",
+      "stack": "Frappe Python/JS/MariaDB, optional ERPNext billing/inventory",
+      "documented_scope": "Framework supplies forms, roles, record permissions, attachments, APIs/reports; funeral case workflow must be built",
+      "nigeria_work_required": "Deceased/family contacts, identity records, service packages and instalments, caskets, transport/hearse calendar, burial/ceremony scheduling, documents, family-authorized release handover",
+      "alternatives_and_limits": "508-dev/librefuneralhome AGPL3+ is research-stage with no implementation/release promised. Petramuthoni/MorgueManagementSystem PHP no detected project licence, last push Aug25 2021. These are not commercial-ready clones.",
+      "maintenance_notes": null,
+      "sources": [
+        "https://github.com/508-dev/librefuneralhome",
+        "https://github.com/Petramuthoni/MorgueManagementSystem",
+        "https://github.com/frappe/frappe/blob/develop/LICENSE",
+        "https://docs.frappe.io/framework/user/en/introduction"
+      ]
+    },
+    {
+      "category_id": 157,
+      "category": "Mortuary management",
+      "recommended_foundation": "Custom Frappe app with hospital integration; no credible production-grade dedicated clone verified",
+      "primary_repository_url": "https://github.com/frappe/frappe",
+      "license": "MIT framework",
+      "adoption_status": "custom_build",
+      "decision": "Build vertical; existing samples unsuitable",
+      "stack": "Frappe Python/JS/MariaDB; integrate hospital EMR by API",
+      "documented_scope": "Framework records/permissions/attachments; admission/storage/discharge chain must be custom",
+      "nigeria_work_required": "Unique body identifiers, deceased/next-of-kin documents, rack/fridge locations, body movements with audit history, storage charges, authorized release verification, temperature/equipment alerts, hospital/police/coroner document workflow where applicable",
+      "alternatives_and_limits": "AY1920S1-CS2103T-T13-2/main (Mortago) MIT JavaFX desktop/CLI tracks bodies/fridges/workers; explicitly derived from student AddressBook project, last push Jul2023. paulkumz/mortuary-management README merely Laravel template and framework licence, not verified application licence.",
+      "maintenance_notes": null,
+      "sources": [
+        "https://github.com/AY1920S1-CS2103T-T13-2/main",
+        "https://github.com/paulkumz/mortuary-management",
+        "https://github.com/frappe/frappe/blob/develop/LICENSE"
+      ]
+    },
+    {
+      "category_id": 158,
+      "category": "Water production management",
+      "recommended_foundation": "ERPNext Manufacturing + Quality + Stock",
+      "primary_repository_url": "https://github.com/frappe/erpnext",
+      "license": "GPL-3.0",
+      "adoption_status": "customize",
+      "decision": "Customize established manufacturing ERP; no mature dedicated sachet-water OSS verified",
+      "stack": "Python/Frappe, MariaDB, Redis, Docker",
+      "documented_scope": "BOMs/work orders, incoming/in-process/outgoing quality inspections, stock, batches, production costing, delivery and invoicing",
+      "nigeria_work_required": "Sachet/bag/carton/bottle unit conversions, rolls/preforms/caps/labels consumption, batch yield/waste, water-test and cleaning records, shelf life/recall traceability, generator energy/diesel costs, distributor credit and dispatch; align local SOP records with NAFDAC requirements without claiming software certification",
+      "alternatives_and_limits": "Kaslir/Water-Production-and-Sales-Management-System AquaTrack: Laravel13/PHP8.4/MySQL plus Python forecasts; university capstone, synthetic records, single-truck Nairobi workflow, no project licence detected, hosted production deployment not complete. Not eligible as freely commercializable turnkey clone.",
+      "maintenance_notes": null,
+      "sources": [
+        "https://github.com/frappe/erpnext",
+        "https://docs.frappe.io/erpnext/quality-inspection",
+        "https://docs.frappe.io/erpnext/process-manufacturing",
+        "https://github.com/Kaslir/Water-Production-and-Sales-Management-System",
+        "https://nafdac.gov.ng/wp-content/uploads/Files/Resources/Guidelines/FSAN_2023_To_2028/Guidelines-for-Inspection-and-Requirements-for-Packaged-Water-Facility-in-Nigeria.pdf"
+      ]
+    },
+    {
+      "category_id": 159,
+      "category": "Poultry management",
+      "recommended_foundation": "Cluckwork for layer/egg farms; farmOS for broad livestock record foundation",
+      "primary_repository_url": "https://github.com/mforce/cluckwork",
+      "license": "MIT",
+      "adoption_status": "pilot",
+      "decision": "Promising dedicated clone for pilot; not complete poultry ERP",
+      "stack": ".NET10 ASP.NET Core, React19/Vite/TS, PostgreSQL; single API+SPA Docker container; local Aspire stack includes Redis",
+      "documented_scope": "Farms/houses/flocks, daily eggs by grade, lot traceability/FIFO allocation, medication-restricted lots, sales/customer orders, stock, operational KPIs, revenue/expense summaries, tenant structure",
+      "nigeria_work_required": "30-egg crate/size grades and broken-egg conventions, feed bag/kg costs, mortality/culls/medication policy validation, NGN distributor balances, staff-friendly low-bandwidth entry. Broiler, hatchery, breeder full operations not shipped just because data-model classifications exist.",
+      "alternatives_and_limits": "farmOS GPL2 established general farm records for broad/broiler operations but poultry dashboards, feed-conversion metrics and accounting need development. Small school repos often lack credible maintenance and licensing.",
+      "maintenance_notes": null,
+      "sources": [
+        "https://github.com/mforce/cluckwork",
+        "https://github.com/mforce/cluckwork/blob/main/LICENSE",
+        "https://github.com/mforce/cluckwork/releases/tag/v1.2.1",
+        "https://farmos.org/guide/assets/"
+      ]
+    },
+    {
+      "category_id": 160,
+      "category": "Livestock management",
+      "recommended_foundation": "farmOS",
+      "primary_repository_url": "https://github.com/farmOS/farmOS",
+      "license": "GPL-2.0 (repository designation)",
+      "adoption_status": "localize",
+      "decision": "Clone stable release and customize livestock UX",
+      "stack": "PHP/Drupal; Docker recommended; SQL database; API OAuth2",
+      "documented_scope": "Individual animals and head-count assets, species/breed hierarchy, herd/group membership history, movement/grazing logs, medical and birth logs, quantities such as weight/count/temperature, mapping",
+      "nigeria_work_required": "Local species/breed catalogues, simple farmer mobile entry, feed/vet costs, mortality/weight/growth summaries, cattle/goat/sheep/pig sales and slaughter traceability as appropriate; dedicated accounting/payment integration; offline capture must be separately validated",
+      "alternatives_and_limits": "ekylibre/ekylibre AGPL3 Rails/PostgreSQL/PostGIS broad FMIS, older established project but larger agricultural ERP/localization burden; TPT agriculture Apache2 offline desktop is new May2026, 1 star and no mature evidence, secondary exploratory only.",
+      "maintenance_notes": null,
+      "sources": [
+        "https://github.com/farmOS/farmOS",
+        "https://github.com/farmOS/farmOS/blob/4.x/LICENSE.txt",
+        "https://farmos.org/guide/assets/",
+        "https://farmos.org/guide/quantities/",
+        "https://farmos.org/hosting/install/",
+        "https://github.com/ekylibre/ekylibre"
+      ]
+    },
+    {
+      "category_id": 161,
+      "category": "Fish farm / aquaculture management",
+      "recommended_foundation": "farmOS",
+      "primary_repository_url": "https://github.com/farmOS/farmOS",
+      "license": "GPL-2.0",
+      "adoption_status": "customize",
+      "decision": "CUSTOMIZE; no mature dedicated turnkey system verified",
+      "stack": "PHP / Drupal; Docker; SQL database",
+      "documented_scope": "Water assets for ponds; animal assets with head-count inventory; groups, movements, input/harvest/medical/lab-test logs and quantitative measurements.",
+      "nigeria_work_required": "Create catfish/tilapia batch screens, stocking/grading, feed-conversion calculations, mortality/biomass, dissolved oxygen/pH/ammonia alerts, harvest sales, feed costs in NGN and offline data-entry queue. These are proposed additions, not claimed native fish workflows.",
+      "alternatives_and_limits": "AquaPulse is a domain-specific reference but not an approved clone: pragalbhdwivedi/aquapulse README calls it active prototype/internal beta, default mock/in-memory; API has no detected license, production hardening and Postgres cutover incomplete. AquaFarm-Management also no detected license.",
+      "maintenance_notes": "Established base, created 2014; stable 3.5.12 released 2026-11-27; default 4.x is development",
+      "sources": [
+        "https://github.com/farmOS/farmOS",
+        "https://farmos.org/guide/assets/",
+        "https://farmos.org/guide/logs/",
+        "https://farmos.org/guide/quantities/",
+        "https://github.com/pragalbhdwivedi/aquapulse"
+      ]
+    },
+    {
+      "category_id": 162,
+      "category": "Construction site management",
+      "recommended_foundation": "OpenProject Community",
+      "primary_repository_url": "https://github.com/opf/openproject",
+      "license": "GPL-3.0",
+      "adoption_status": "localize_with_scope_limits",
+      "decision": "CUSTOMIZE established project core; PILOT specialist ERP add-on",
+      "stack": "Ruby on Rails / TypeScript; PostgreSQL; Docker",
+      "documented_scope": "Work packages, Gantt planning, dependencies, tasks/issues, time and cost tracking, project collaboration. Edition-dependent advanced features must be checked; not an off-the-shelf Nigerian contractor ERP.",
+      "nigeria_work_required": "Site diaries, photo evidence, BOQ variations, subcontractor certificates/retention, local materials and labour rates, petty cash, NGN estimates and document approval flows.",
+      "alternatives_and_limits": "https://github.com/BuildSuite-io/buildsuite_core — MIT, Python/Vue Frappe + ERPNext v16; BOQ revisions, rate library, work packages, scope changes, material procurement/consumption, measurement books, subcontract bills, daily muster, plant usage and project P&L. Explicitly beta; created May2026; active Dec4; no stable GitHub release. Client progress billing/client retention missing; timesheet is a private app. Setup seeds Indian GST and accounts—must replace for Nigeria. ERPNext dependency retains GPL obligations.",
+      "maintenance_notes": "Established since 2012; active 2026-12-04; v18.0.1 released 2026-12-03",
+      "sources": [
+        "https://github.com/opf/openproject",
+        "https://www.openproject.org/",
+        "https://github.com/BuildSuite-io/buildsuite_core",
+        "https://github.com/BuildSuite-io/buildsuite_core/blob/version-16/license.txt",
+        "https://www.buildsuite.io/open-source.html"
+      ]
+    },
+    {
+      "category_id": 163,
+      "category": "Equipment maintenance scheduling",
+      "recommended_foundation": "ERPNext Asset Maintenance",
+      "primary_repository_url": "https://github.com/frappe/erpnext",
+      "license": "GPL-3.0",
+      "adoption_status": "localize",
+      "decision": "NATIVE module + localized configuration",
+      "stack": "Python / JavaScript Frappe; MariaDB; Redis; Bench / Docker",
+      "documented_scope": "Periodic maintenance tasks, maintenance teams and assignees, certificate requirements, generated maintenance logs, calibration/cleaning/certification tasks; separate repair workflow for failure, downtime and repair costs.",
+      "nigeria_work_required": "Generator run-hours and service triggers, diesel-linked records, borehole/pump schedules, meter readings, technician WhatsApp/SMS, spare parts and job-cost reporting. Runtime-based triggers require validation/custom work, not a native claim here.",
+      "alternatives_and_limits": "Atlas CMMS https://github.com/Grashjs/cmms — AGPLv3 core, Spring Boot/React/React Native; stronger dedicated CMMS. Current README says commercial license required for white-label/custom branding and advanced features. Conditional evaluation only.",
+      "maintenance_notes": "Established maintained ERP; pin a supported stable branch/tag compatible with other Frappe apps",
+      "sources": [
+        "https://github.com/frappe/erpnext",
+        "https://docs.frappe.io/erpnext/asset-maintenance",
+        "https://github.com/Grashjs/cmms"
+      ]
+    },
+    {
+      "category_id": 164,
+      "category": "Laboratory information management",
+      "recommended_foundation": "OpenELIS Global",
+      "primary_repository_url": "https://github.com/DIGI-UW/OpenELIS-Global-2",
+      "license": "MPL-2.0",
+      "adoption_status": "specialist_implementation",
+      "decision": "STRONG dedicated clinical base; choose lab type",
+      "stack": "Java/Spring + React; PostgreSQL; Docker",
+      "documented_scope": "Clinical/public-health lab workflows: patient/order handling, specimen accessioning, results and validation, instrument interfaces, reporting and interoperability. Feature docs include some future roadmap items; pin release and verify exact modules.",
+      "nigeria_work_required": "Facility-specific test catalogue/pricing, NGN billing integration, validated reference ranges and laboratory approvals, analyser mapping, SMS/WhatsApp notifications with appropriate access, Nigeria reporting interfaces and resilient on-premise operation.",
+      "alternatives_and_limits": "SENAITE https://github.com/senaite/senaite.lims — GPL-2.0; Python/Plone/Zope, industrial/environmental/food/water testing strong fit. Meta-package last stable GitHub release2.6.0 (2025-04-04), branch2.x updated2026-07-27, setup.py currently2.7.0. Runtime/upgrade support needs assessment. Use whole distribution, not senaite.core alone.",
+      "maintenance_notes": "Established current repository since2019; active Dec4; stable3.3.0 released2026-10-20; defaultdevelop includes unreleased work",
+      "sources": [
+        "https://github.com/DIGI-UW/OpenELIS-Global-2",
+        "https://github.com/DIGI-UW/OpenELIS-Global-2/blob/develop/LICENSE",
+        "https://openelis-global.org/features-and-functionality/",
+        "https://openelis-global.org/getting-started/",
+        "https://github.com/senaite/senaite.lims",
+        "https://www.senaite.com/"
+      ]
+    },
+    {
+      "category_id": 165,
+      "category": "Clinic queue management",
+      "recommended_foundation": "OpenMRS O3 Service Queues",
+      "primary_repository_url": "https://github.com/openmrs/openmrs-esm-patient-management",
+      "license": "MPL-2.0 with OpenMRS Healthcare Disclaimer; preserve notices/trademarks",
+      "adoption_status": "platform_integration",
+      "decision": "NATIVE within OpenMRS; implementation required",
+      "stack": "TypeScript/React frontend + Java OpenMRS backend; openmrs-module-queue; deploy full compatible O3 distribution",
+      "documented_scope": "Patient registration/search, appointments, service queues, active visits; configurable queue statuses, priority and location-aware outpatient workflow.",
+      "nigeria_work_required": "Reception/triage/lab/pharmacy queues, ticket display and privacy-preserving tokens, assisted registration, local SMS/WhatsApp provider, LAN operation and HMO/cash billing integration. Clinical triage policy remains facility-defined.",
+      "alternatives_and_limits": "Jozdlm/clinic-queue-system and qms-opensource/queuemanagementsystem not preferred: first young May2026 with README MIT claim but no detected license file; second Laravel last push2022 and no detected license. Easy!Appointments is strong GPL appointment scheduling but is not a live clinic queue engine.",
+      "maintenance_notes": "Established ecosystem; patient management repo active Dec4; service queue backend active Dec4; not a standalone queue web app",
+      "sources": [
+        "https://github.com/openmrs/openmrs-esm-patient-management",
+        "https://github.com/openmrs/openmrs-esm-patient-management/blob/main/LICENSE.md",
+        "https://github.com/openmrs/openmrs-module-queue",
+        "https://github.com/openmrs/openmrs-module-queue/blob/main/license-header.txt",
+        "https://o3-docs.openmrs.org/en-US/docs/configure-o3/configure-service-queues/"
+      ]
+    },
+    {
+      "category_id": 166,
+      "category": "Transport terminal management for bus operators",
+      "recommended_foundation": "Lulan, with existing Evolve Fleetbase reused for dispatch",
+      "primary_repository_url": "https://github.com/lulan-sh/lulan",
+      "license": "Apache-2.0 (Lulan); existing Fleetbase components AGPL per root's repository inspection",
+      "adoption_status": "pilot",
+      "decision": "INCUBATE specialist engine; no mature turnkey full terminal product verified",
+      "stack": "Rust API; PostgreSQL + Redis; Docker; own terminal/storefront/boarding UI required",
+      "documented_scope": "README documents segment-aware seat inventory, soft holds, orders, fare rules, QR tickets and offline scan validation, manifests/refunds/admin API. Maintainer's concurrency/test claims not independently executed.",
+      "nigeria_work_required": "Counter POS, cash/transfer reconciliation, Paystack/Flutterwave adapter, terminal cashier/driver roles, departure loading, luggage and parcels, route-stage fares, passenger manifests, printer support and offline ticket-sale conflicts. Existing Fleetbase gives dispatch/fleet; it does not supply seat inventory/ticketing automatically.",
+      "alternatives_and_limits": "Popular ujjalacharya/dhan-gaadi (338stars) lacks detected licence and last push2023-03-28; reject as commercial base. OpenTicket official site links opentick40/Openticket which returned404, so not verified/shortlisted.",
+      "maintenance_notes": "Created2026-07-05, last push2026-09-20;1star/0forks at check; README explicitly pre-1.0/API changes; no GitHub stable release",
+      "sources": [
+        "https://github.com/lulan-sh/lulan",
+        "https://github.com/lulan-sh/lulan/blob/main/LICENSE",
+        "https://github.com/lulan-sh/lulan/blob/main/README.md",
+        "https://github.com/ujjalacharya/dhan-gaadi",
+        "https://openticket.uk/"
+      ]
+    },
+    {
+      "category_id": 167,
+      "category": "Parking management",
+      "recommended_foundation": "ParkHub PHP",
+      "primary_repository_url": "https://github.com/nash87/parkhub-php",
+      "license": "MIT",
+      "adoption_status": "pilot",
+      "decision": "PILOT / LIMITED; no airport-grade validated turnkey base",
+      "stack": "Laravel13/PHP8.4 + React; MySQL/SQLite/PostgreSQL; Docker or VPS",
+      "documented_scope": "Booking lifecycle, recurring reservations, guests, waitlists, parking lots/slots, occupancy, hourly/monthly pricing, administration and reports. README warns advanced check-in/pass/integration modules are optional/runtime-sensitive.",
+      "nigeria_work_required": "NGN and local payment providers, replace German VAT/plate/legal assumptions, cashier/shift reconciliation, cash and transfer, barrier and ANPR hardware, power/network interruption recovery, vehicle exit authorization and device integration.",
+      "alternatives_and_limits": "ParVer https://github.com/Splatcrafter/ParVer (MIT) is narrower employee spot sharing; explicit curriculum project, not public parking revenue/gates. Parkrr https://github.com/d0linger/Parkrr (MIT) is seasonal caravan/boat vehicle storage and German operator UI, wrong primary model for malls/airports. chenguoniuba-jpg/smart-parking-management (MIT) has a public corporate parking snapshot but explicitly excludes cameras, barriers and payment integration.",
+      "maintenance_notes": "CreatedFeb2026; current API last push2026-09-11;1star/0forks; stable GitHub tagv5.1.0 exists, but small project maturity and deployment claims require evaluation",
+      "sources": [
+        "https://github.com/nash87/parkhub-php",
+        "https://github.com/nash87/parkhub-php/blob/main/LICENSE",
+        "https://github.com/nash87/parkhub-php/blob/main/README.md",
+        "https://github.com/Splatcrafter/ParVer",
+        "https://github.com/chenguoniuba-jpg/smart-parking-management"
+      ]
+    },
+    {
+      "category_id": 168,
+      "category": "Advertising billboard management",
+      "recommended_foundation": "Xibo Community CMS",
+      "primary_repository_url": "https://github.com/xibosignage/xibo-cms",
+      "license": "AGPL-3.0 core; commercial licensing applies to some players/editions",
+      "adoption_status": "digital_signage_only",
+      "decision": "STRONG digital-signage component; GAP for full static-billboard business suite",
+      "stack": "PHP CMS + database; Docker; separate player applications",
+      "documented_scope": "Digital content/layout management, scheduling/display assignments, advertising campaigns with targets, proof-of-play reporting. Official site says advertising functionality is in open-source core.",
+      "nigeria_work_required": "Static billboard asset/face registry, landowner leases, permit reminders, availability bookings, rate cards, invoicing, installation crews/photos and NGN collections must be custom or connected ERP workflows. Digital screen installation also needs power/connectivity support.",
+      "alternatives_and_limits": "ERPNext/Frappe custom outdoor-advertising module for static billboard commercial operations. upy/billboard is AGPL but READMEWIP and last push2022; BharatiExpoads/BharatiExpoads is public but README explicitly Private/proprietary and prohibits unauthorized use, so exclude.",
+      "maintenance_notes": "Established repo since2015; activeDec4; current CMS tag2026.11.88 releasedNov27",
+      "sources": [
+        "https://github.com/xibosignage/xibo-cms",
+        "https://xibosignage.com/advertising",
+        "https://xibosignage.com/open-source",
+        "https://xibosignage.com/pricing",
+        "https://github.com/upy/billboard",
+        "https://github.com/bharatiExpoads/BharatiExpoads"
+      ]
+    },
+    {
+      "category_id": 169,
+      "category": "Staff attendance management",
+      "recommended_foundation": "Frappe HR",
+      "primary_repository_url": "https://github.com/frappe/hrms",
+      "license": "GPL-3.0",
+      "adoption_status": "localize",
+      "decision": "STRONG native fit",
+      "stack": "Python/JavaScript Frappe; MariaDB/Redis; Vue PWA; Bench/Docker",
+      "documented_scope": "Attendance/check-ins, shift schedules, late/early policies, leave, mobile geolocation, auto attendance from logs, biometric integration, configurable payroll.",
+      "nigeria_work_required": "Test actual biometric device, overnight shifts, local holidays, location controls and consent, overtime policy, NGN salary structure and Nigerian payroll rules if payroll sold. A global payroll engine is not pre-certified Nigerian payroll.",
+      "alternatives_and_limits": "Horilla https://github.com/horilla/horilla-hr — LGPL-2.1, Python/Django/PostgreSQL; attendance+biometrics, HR, leave and payroll; stable branch2.0/tag2.4.0 releasedNov10, activeDec4. Easier standalone Django option and dual amd64/arm64 Docker images; assess device integration.",
+      "maintenance_notes": "Established module spun out2022; activeDec4; current latest-reported stable releasev15.64.11 Dec3 (check compatibility rather than mixing arbitrary versions)",
+      "sources": [
+        "https://github.com/frappe/hrms",
+        "https://docs.frappe.io/hr/auto-attendance",
+        "https://github.com/horilla/horilla-hr",
+        "https://github.com/horilla/horilla-hr/blob/2.0/LICENSE"
+      ]
+    },
+    {
+      "category_id": 170,
+      "category": "Security guard management",
+      "recommended_foundation": "Frappe HR + custom guard operations module",
+      "primary_repository_url": "https://github.com/frappe/hrms",
+      "license": "GPL-3.0 for base; determine custom-module obligations",
+      "adoption_status": "custom_build",
+      "decision": "GAP for mature full suite; build on HR",
+      "stack": "Frappe HR/ERPNext plus mobile patrol/checkpoint client",
+      "documented_scope": "Employees, site/shift assignments, attendance, leave and payroll foundation. QR checkpoints, verified patrol routes, missed-round escalation and incident control room are not claimed native.",
+      "nigeria_work_required": "Client/site contracts, roster relief guards, shift handover, QR/NFC checkpoints, offline patrol evidence, incidents/SOS, supervisor review, client reports, guard credential expiry and payroll/billing link.",
+      "alternatives_and_limits": "https://github.com/felmonon/GuardTrack — MIT, React/Express/TypeScript, geofence/session/checkpoint/offline logging reference; ARCHIVED with lastpush2026-03-24,0stars,22commits. https://github.com/yashsc462/SecManage — MIT, 4commits and lastpush2024-10-07, basic guard staff/attendance CRUD. Both too weak for primary production platform.",
+      "maintenance_notes": "Mature workforce core, but guard-tour product itself would be new Evolve development",
+      "sources": [
+        "https://github.com/frappe/hrms",
+        "https://github.com/felmonon/GuardTrack",
+        "https://github.com/felmonon/GuardTrack/blob/main/LICENSE",
+        "https://github.com/yashsc462/SecManage",
+        "https://github.com/mfgbhatti/walinzi",
+        "https://github.com/vgpastor/patrol-tech-public"
+      ]
+    },
+    {
+      "category_id": 171,
+      "category": "Debt collection management",
+      "recommended_foundation": "Frappe Lending",
+      "primary_repository_url": "https://github.com/frappe/lending",
+      "license": "GPL-3.0",
+      "adoption_status": "localize",
+      "decision": "Clone and localize; direct lender collections functionality exists",
+      "stack": "Python/JavaScript, Frappe + ERPNext, MariaDB/Redis",
+      "documented_scope": "Delinquency buckets, automatically opened collection cases, agent assignment, promises to pay, activity logs, dunning email reminders, hardship/restructure. Confirmed Collection Case/Activity/Dunning doctypes exist in current develop source.",
+      "nigeria_work_required": "NGN repayment reconciliation; Nigerian PSP/bank integration; SMS/WhatsApp transport; suitable lawful collection policy and dispute process. External purchased debt portfolio/agency workflow not proven.",
+      "alternatives_and_limits": "apache/fineract — Apache-2.0, broader core banking platform; heavier integration",
+      "maintenance_notes": "Last push 2026-12-04, nonarchived",
+      "sources": [
+        "https://docs.frappe.io/lending/collection/collections-delinquency-management/collections-management-overview",
+        "https://docs.frappe.io/lending/collection/collections-delinquency-management/collection-case",
+        "https://github.com/frappe/lending/blob/develop/license.txt",
+        "https://fccpc.gov.ng/about-us/faqs/"
+      ]
+    },
+    {
+      "category_id": 172,
+      "category": "Legal case management",
+      "recommended_foundation": "j-lawyer.org",
+      "primary_repository_url": "https://github.com/jlawyerorg/j-lawyer-org",
+      "license": "AGPL-3.0",
+      "adoption_status": "conditional_reference_or_web_pilot",
+      "decision": "Use j-lawyer as a mature functional reference and conditional desktop foundation; evaluate LexNebulis separately as an early English web pilot. No mature Nigeria-ready web clone verified.",
+      "stack": "Java desktop client + Java/WildFly server, MySQL; installers for Windows/macOS/Linux",
+      "documented_scope": "Legal case files, client/address management, documents, calendar/deadlines, time tracking, invoicing and communications.",
+      "nigeria_work_required": "German-centric UI/workflows/integrations; English localization must be assessed, Nigerian court names/templates, NGN billing, trust-account rules and deadline calendars; desktop-first UX modernization for web offering.",
+      "alternatives_and_limits": "mcatsim/LexNebulis — Apache-2.0, React/FastAPI/PostgreSQL Docker web app. Modern English product but small new project (created Feb 2026, 3 stars, last push May 2026); pilot only, security claims not independently tested. ArkCase LGPL-3.0 public app source last push July 2024, old Java8/Node documentation; not preferred.",
+      "maintenance_notes": "j-lawyer last push 2026-12-03; latest API release 3.5.0.16 published 2026-04-27; nonarchived",
+      "sources": [
+        "https://github.com/jlawyerorg/j-lawyer-org",
+        "https://github.com/jlawyerorg/j-lawyer-org/blob/master/LICENSE",
+        "https://github.com/jlawyerorg/j-lawyer-developer-quickstart",
+        "https://github.com/mcatsim/LexNebulis",
+        "https://www.j-lawyer.org/"
+      ]
+    },
+    {
+      "category_id": 173,
+      "category": "Grant management",
+      "recommended_foundation": "Hypha",
+      "primary_repository_url": "https://github.com/HyphaApp/hypha",
+      "license": "BSD-3-Clause",
+      "adoption_status": "localize",
+      "decision": "Strong clone candidate",
+      "stack": "Python Django/Wagtail, PostgreSQL, HTMX; Docker/self-host",
+      "documented_scope": "Open funding calls, custom application forms, funding rounds, review workflow, internal/external reviewers, applicant/grantee communication, project management.",
+      "nigeria_work_required": "NGN budgets/award templates, local bank disbursement and financial reconciliation integration, donor-specific reports, grant milestones configured to institution. Not a bank/payment processor.",
+      "alternatives_and_limits": "CiviCRM/CiviGrant for organizations already running CiviCRM; lighter grant records.",
+      "maintenance_notes": "Last push 2026-12-04; stable v6.10.0 released 2026-11-27; named real adopters and maintainer in official README",
+      "sources": [
+        "https://github.com/HyphaApp/hypha",
+        "https://docs.hypha.app/",
+        "https://github.com/HyphaApp/hypha/blob/main/LICENSE"
+      ]
+    },
+    {
+      "category_id": 174,
+      "category": "Beneficiary management",
+      "recommended_foundation": "OpenG2P Registry + Program",
+      "primary_repository_url": "https://github.com/OpenG2P/openg2p-registry",
+      "license": "LGPL-3.0 for these two repos; other OpenG2P components may be MPL-2.0",
+      "adoption_status": "specialist_implementation",
+      "decision": "Strong domain foundation; substantial deployment/configuration, especially for small NGOs",
+      "stack": "Python/Odoo17/PostgreSQL, modular multi-service deployment",
+      "documented_scope": "Individual/household registries, deduplication, eligibility, program enrollment, entitlements/vouchers/cash/in-kind models, payment files, ODK imports, documentation and approvals; student model present.",
+      "nigeria_work_required": "State/LGA/address model, minimal and lawful identity collection, Nigerian payment rail adapter, offline enrollment process, NGO consent and safeguarding access rules. Do not assume NIN/BVN verification or local transfers are included.",
+      "alternatives_and_limits": "CiviCRM with CiviCase/custom fields for smaller organizations; OpenSPP for similar social protection programs",
+      "maintenance_notes": "Registry last push 2026-11-21; Program 2026-11-17; nonarchived",
+      "sources": [
+        "https://github.com/OpenG2P/openg2p-registry",
+        "https://github.com/OpenG2P/openg2p-program",
+        "https://docs.openg2p.org/1.2/platform/modules/program-and-beneficiary-management-system",
+        "https://github.com/OpenG2P/openg2p-documentation/blob/latest/license.md"
+      ]
+    },
+    {
+      "category_id": 175,
+      "category": "Membership management",
+      "recommended_foundation": "CiviCRM / CiviMember",
+      "primary_repository_url": "https://github.com/civicrm/civicrm-core",
+      "license": "AGPL-3.0 with CiviCRM licensing exception",
+      "adoption_status": "localize",
+      "decision": "Strong clone candidate",
+      "stack": "PHP/MySQL or MariaDB; CMS integration or supported standalone deployment",
+      "documented_scope": "Membership types/fees, online signup/renewal, statuses, reminders, member access, donations, events, contacts, reports.",
+      "nigeria_work_required": "Paystack/Flutterwave or bank-transfer reconciliation; local chapter dues, professional renewal/CPD and member card workflow as required. Do not assume local processor included.",
+      "alternatives_and_limits": "admidio/admidio — GPL-2.0; simpler association/member administration, active",
+      "maintenance_notes": "CiviCRM and Admidio last pushed 2026-12-04; nonarchived",
+      "sources": [
+        "https://github.com/civicrm/civicrm-core",
+        "https://docs.civicrm.org/user/en/latest/membership/what-is-civimember/",
+        "https://civicrm.org/licensing",
+        "https://github.com/admidio/admidio"
+      ]
+    },
+    {
+      "category_id": 176,
+      "category": "Scholarship management",
+      "recommended_foundation": "Hypha adapted for scholarships",
+      "primary_repository_url": "https://github.com/HyphaApp/hypha",
+      "license": "BSD-3-Clause",
+      "adoption_status": "customize",
+      "decision": "Customize a credible existing foundation; no comparably mature dedicated end-to-end scholarship clone verified",
+      "stack": "Django/Wagtail/PostgreSQL",
+      "documented_scope": "Applications, uploaded evidence, funding rounds, reviewer workflows, status and applicant communications.",
+      "nigeria_work_required": "Academic institution verification, CGPA/eligibility criteria, annual renewals/progress checks, sponsor allocation, school-fee disbursements and receipts. Submission management is not the full scholarship lifecycle.",
+      "alternatives_and_limits": "OpenG2P Program with student model for large recurring education benefit programs; small scholarship repositories found are less proven",
+      "maintenance_notes": "Same active Hypha source; one shared upstream for grants and scholarships, not duplicate forks",
+      "sources": [
+        "https://github.com/HyphaApp/hypha",
+        "https://docs.hypha.app/",
+        "https://github.com/OpenG2P/openg2p-program",
+        "https://github.com/jotpalch/scholarship-system"
+      ]
+    },
+    {
+      "category_id": 177,
+      "category": "Franchise / multibranch management",
+      "recommended_foundation": "ERPNext",
+      "primary_repository_url": "https://github.com/frappe/erpnext",
+      "license": "GPL-3.0",
+      "adoption_status": "customize",
+      "decision": "Strong multibranch foundation; custom franchise-specific layer required",
+      "stack": "Python/JavaScript Frappe/MariaDB/Redis",
+      "documented_scope": "Multiple legal entities, cost centers/accounting dimensions, warehouses, stock/POS, buying/selling, role permissions, financial reports.",
+      "nigeria_work_required": "Royalty calculations, franchise agreements and territories, brand audits, franchisee onboarding/portal. Branches within one company should use cost centers/dimensions/warehouses instead of artificial separate companies.",
+      "alternatives_and_limits": "savantly-net/franchise-manager is deprecated. Successor nexus-command is restricted company-size-dependent MIT/Elastic License 2.0; not an unrestricted OSS foundation for Evolve managed SaaS.",
+      "maintenance_notes": "ERPNext last push 2026-12-04; nonarchived",
+      "sources": [
+        "https://github.com/frappe/erpnext",
+        "https://docs.frappe.io/erpnext/company-setup",
+        "https://github.com/savantly-net/franchise-manager",
+        "https://github.com/savantly-net/nexus-command/blob/main/LICENSE"
+      ]
+    },
+    {
+      "category_id": 178,
+      "category": "Quality management system",
+      "recommended_foundation": "ERPNext Quality Management",
+      "primary_repository_url": "https://github.com/frappe/erpnext",
+      "license": "GPL-3.0",
+      "adoption_status": "localize",
+      "decision": "Default Evolve manufacturing/QMS foundation; configure and extend the same ERPNext upstream",
+      "stack": "Python/JavaScript, Frappe + ERPNext, MariaDB/Redis",
+      "documented_scope": "Incoming/outgoing/in-process inspections, inspection templates, non-conformance/corrective-action workflows, batch tracking, supplier quality and reports, integrated with stock and manufacturing.",
+      "nigeria_work_required": "Map industry-specific QA procedures and approval/evidence requirements; add specialized CAPA, controlled documents and training where the deployed ERPNext version is insufficient. Software does not itself confer ISO/SON/NAFDAC certification.",
+      "alternatives_and_limits": "C-realize/OpenQMS — AGPL-3.0-or-later, optional commercial license; dedicated .NET8/SQL Server QMS pilot for controlled SOPs, training and quality events. Adds another operating stack; not default for all factories.",
+      "maintenance_notes": "ERPNext API last push 2026-12-04; nonarchived. Alternate OpenQMS API last push 2026-11-28; nonarchived.",
+      "sources": [
+        "https://github.com/C-realize/OpenQMS",
+        "https://www.c-realize.com/docs",
+        "https://github.com/C-realize/OpenQMS/blob/main/LICENSE",
+        "https://docs.frappe.io/erpnext/quality-management",
+        "https://docs.frappe.io/erpnext/quality-inspection"
+      ]
+    },
+    {
+      "category_id": 179,
+      "category": "Electronic invoicing compliance",
+      "recommended_foundation": "ERPNext + Nigeria Compliance Via DigiTax",
+      "primary_repository_url": "https://github.com/navariltd/Nigeria-Compliance-Via-DigiTax",
+      "license": "MIT connector; ERPNext GPL-3.0; external DigiTax service separate",
+      "adoption_status": "provider_integration",
+      "decision": "Strong Nigeria-specific integration candidate; provider-dependent, must complete sandbox/onboarding validation",
+      "stack": "Python/Frappe extension; README installation references version-16",
+      "documented_scope": "NRS settings, reference tax codes, customer/item sync, sales invoice/credit note submission, payment status reconciliation, scheduled retries, integration logs and signing metadata.",
+      "nigeria_work_required": "DigiTax account/API credentials and applicable terms; supported ERPNext version; current NRS Tax ID/schema; sandbox testing and required onboarding; validated retries and reconciliation. No regulatory compliance or certification has been established by this research.",
+      "alternatives_and_limits": "Direct NRS API self-integration is allowed by current portal but requires building/validating your connector; no full unrestricted standalone Nigerian clearance backend verified.",
+      "maintenance_notes": "Last push 2026-10-12; 4 stars; nonarchived; actual MIT license file read (template copyright placeholders)",
+      "sources": [
+        "https://github.com/navariltd/Nigeria-Compliance-Via-DigiTax",
+        "https://github.com/navariltd/Nigeria-Compliance-Via-DigiTax/blob/develop/license.txt",
+        "https://docs.navari.co.ke/nigeria-compliance/introduction/nigeria-compliance",
+        "https://einvoice.nrs.gov.ng/",
+        "https://einvoice.nrs.gov.ng/changelog"
+      ]
+    },
+    {
+      "category_id": 180,
+      "category": "Import/export management",
+      "recommended_foundation": "FinByz EXIM for ERPNext",
+      "primary_repository_url": "https://github.com/finbyz/exim",
+      "license": "GPL-3.0 according to actual license.txt and README; GitHub metadata NOASSERTION",
+      "adoption_status": "customize",
+      "decision": "Good trade documentation foundation; heavy Nigerian customs localization required",
+      "stack": "Python/JavaScript Frappe/ERPNext, version-15 branch",
+      "documented_scope": "Proforma/commercial invoices, packing lists, ports/Incoterms, LC contract terms, export documentation, forward FX contracts, license/benefit tracking.",
+      "nigeria_work_required": "Many tax/export features target India (RoDTEP, duty drawback, advance authorization). Replace with Nigerian Form M/PAAR/NXP and clearing workflows; B'Odogwu/eBL exchange needs authorization/integration. README install command points to exim_app although actual repo/app is exim; verify installation against selected tag.",
+      "alternatives_and_limits": "AgileShift/cargo_management — AGPL-3.0; active QuickBox/parcel freight forwarding, warehouse receipts/shipment invoicing, but several selling/purchasing integrations marked work in progress. logiic-ltd/customs MIT has actual declaration framework but last push March2025 and unverified Nigeria support.",
+      "maintenance_notes": "FinByz last push 2026-12-03; nonarchived; actual code directories inspected",
+      "sources": [
+        "https://github.com/finbyz/exim",
+        "https://github.com/finbyz/exim/blob/version-15/license.txt",
+        "https://github.com/AgileShift/cargo_management",
+        "https://bodogwu.customs.gov.ng/",
+        "https://customs.gov.ng/rules-guidelines/customs-valuation"
+      ]
+    }
+  ]
+}

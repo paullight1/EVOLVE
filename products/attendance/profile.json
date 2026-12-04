@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "id": "attendance",
+  "catalog_id": "evolveattendance",
+  "display_name": "Evolve Attendance",
+  "profile": "attendance",
+  "foundation": "frappe-v16",
+  "applications": [
+    "erpnext",
+    "hrms",
+    "evolve_branding"
+  ],
+  "source_paths": [
+    "foundations/frappe/frappe",
+    "foundations/frappe/erpnext",
+    "foundations/frappe/hrms",
+    "products/_frappe/evolve_branding"
+  ],
+  "branding_app": "evolve_branding",
+  "entry_path": "/app/attendance",
+  "readiness": "source-imported; device integration and attendance acceptance pending",
+  "acceptance_gate": "Test overnight shifts, missed check-ins, device imports, biometric consent/access and payroll reconciliation."
+}

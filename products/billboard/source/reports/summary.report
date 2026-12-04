@@ -1,0 +1,14 @@
+{
+  "name": "summaryReport",
+  "description": "Summary by Layout, Media or Event",
+  "class": "\\Xibo\\Report\\SummaryReport",
+  "type": "Chart",
+  "output_type": "both",
+  "lucide_icon": "FileBarChart",
+  "sort_order": 2,
+  "hidden": 0,
+  "category": "Proof of Play",
+  "feature": "proof-of-play",
+  "adminOnly": 0,
+  "url": "/reporting/summary"
+}

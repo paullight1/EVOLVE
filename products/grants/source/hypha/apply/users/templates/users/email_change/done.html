@@ -1,0 +1,24 @@
+{% extends "base-apply.html" %}
+{% load i18n heroicons %}
+
+{% block title %}{% trans "Verify email" %}{% endblock %}
+{% block body_class %}bg-base-200{% endblock %}
+
+{% block content %}
+    <div class="flex flex-col justify-center items-center min-h-[60vh]">
+        <section class="w-full max-w-2xl card shadow-xs bg-base-100 md:card-lg">
+            <div class="items-center card-body">
+                <span class="flex justify-center items-center mb-4 rounded-full bg-primary/10">
+                    {% heroicon_outline "envelope" aria_hidden="true" size=64 %}
+                </span>
+                <h1 class="mb-4 font-semibold text-h0">{% trans "Confirm &amp; verify your new email" %}</h1>
+
+                <div class="mb-6 prose">
+                    <p>
+                        {% trans "Click the link in the email we sent to your new address to finish the change." %}
+                    </p>
+                </div>
+            </div>
+        </section>
+    </div>
+{% endblock %}

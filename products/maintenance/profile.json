@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "maintenance",
+  "catalog_id": "evolvemaintenance",
+  "display_name": "Evolve Maintenance",
+  "profile": "maintenance",
+  "foundation": "frappe-v16",
+  "applications": [
+    "erpnext",
+    "evolve_branding"
+  ],
+  "source_paths": [
+    "foundations/frappe/frappe",
+    "foundations/frappe/erpnext",
+    "products/_frappe/evolve_branding"
+  ],
+  "branding_app": "evolve_branding",
+  "entry_path": "/app/asset-maintenance",
+  "readiness": "configured foundation; CMMS-specific work-order and mobile workflows require acceptance",
+  "acceptance_gate": "Configure failure categories, spare-parts workflows, technician access and preventive plans for each facility."
+}

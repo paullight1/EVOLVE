@@ -1,0 +1,14 @@
+{
+  "name": "proofofplayReport",
+  "description": "Proof of Play",
+  "class": "\\Xibo\\Report\\ProofOfPlay",
+  "type": "Report",
+  "output_type": "table",
+  "url": "/reporting/proof-of-play",
+  "lucide_icon": "PlayCircle",
+  "sort_order": 1,
+  "hidden": 0,
+  "category": "Proof of Play",
+  "feature": "proof-of-play",
+  "adminOnly": 0
+}

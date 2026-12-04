@@ -1,0 +1,33 @@
+{
+  "id": "openproject",
+  "directory": "products/construction/source",
+  "repository": "https://github.com/opf/openproject",
+  "ref": "v18.0.1",
+  "commit": "2add9473da1dd55f867a39ae3e92d1ea0db1ab6c",
+  "license": "GPL-3.0",
+  "provenance": "products/construction/UPSTREAM.json",
+  "import_scope": "new_snapshot",
+  "license_files": {
+    "LICENSE": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+  },
+  "upstream_tracked_files": 27149,
+  "tracked_file_list": "catalog/upstream-files/openproject.json.gz",
+  "tracked_file_list_sha256": "8d80d8aa342e6121d99ece5242ed9eacedd2cc52a13777482936bf0c7b6d6ea2",
+  "branding_changes": [
+    {
+      "path": "config/constants/settings/definition.rb",
+      "before_sha256": "318e309b50cb1fbdf31e5815a51f85f0fdb9cde8983c6559c7c473f2a91be17f",
+      "after_sha256": "71f6b45165a384aacfb3aa3049013ba72f296aa5dc7c000b95363d04d7f2a1b0"
+    },
+    {
+      "path": "spec/models/setting_spec.rb",
+      "before_sha256": "cbda69791daa515b528bf3e723970eec6f6cc15a6f0e58a31c13b9bfecfeaa46",
+      "after_sha256": "ec6a62b9d399840e28f34d59cd5c364dfe857485aeff9c5f92d1ed37b89a4bb7"
+    }
+  ],
+  "validation": {
+    "source_inventory": "all tracked non-gitlink paths retained",
+    "license_hashes": "unchanged",
+    "runtime": "not executed"
+  }
+}

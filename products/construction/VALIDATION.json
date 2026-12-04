@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-04",
+  "product_id": "evolveconstruction",
+  "checks": [
+    {
+      "check": "Original tracked non-gitlink source paths retained",
+      "result": "passed",
+      "file_count": 27149
+    },
+    {
+      "check": "Upstream licence/notice SHA-256s unchanged",
+      "result": "passed"
+    },
+    {
+      "check": "Product SVG XML syntax",
+      "result": "passed"
+    }
+  ],
+  "limitations": [
+    "Application dependency installation, database startup/migrations, browser rendering and end-to-end business workflows were not executed.",
+    "Successful source and syntax checks do not establish production readiness.",
+    "Ruby/Rails runtime was unavailable; the application-title default change and matching existing expectations were inspected but RSpec was not run. Upstream Community logo/attribution and Enterprise gates remain."
+  ]
+}

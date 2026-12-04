@@ -1,0 +1,42 @@
+{% load i18n %}
+
+<form
+    action="{{ request.path }}"
+    method="POST"
+    hx-post="{{ request.path }}"
+    hx-target="this"
+    hx-swap="outerHTML transition:true"
+    class="form"
+>
+    {% csrf_token %}
+    <div class="wmd-wrapper">
+        <div class="wmd-panel">
+            <div id="wmd-button-bar-edit-comment-{{ activity.id }}" class="wmd-button-bar not-prose"></div>
+
+            <textarea
+                id="wmd-input-edit-comment-{{ activity.id }}"
+                class="w-full wmd-input not-prose textarea"
+                rows="10" name="message"
+            >{{ activity.message }}</textarea>
+
+            <div id="wmd-preview-edit-comment-{{ activity.id }}" class="wmd-preview"></div>
+        </div>
+    </div>
+
+    <div class="mt-4 card-actions">
+        <button class="btn btn-primary" role="button" type="submit">{% trans "Submit" %}</button>
+        <button class="btn btn-ghost" hx-get="{{ request.path}}?action=cancel">{% trans "Cancel" %}</button>
+    </div>
+
+    <script>
+        (function(){
+            const initEditor = (id) => {
+                const converterOne = window.Markdown.getSanitizingConverter();
+                const commentEditor = new window.Markdown.Editor(converterOne,id);
+                commentEditor.run();
+            };
+            initEditor("-edit-comment-{{ activity.id }}");
+        })();
+    </script>
+
+</form>

@@ -1,0 +1,14 @@
+{
+  "name": "libraryusage",
+  "description": "Library Usage",
+  "class": "\\Xibo\\Report\\LibraryUsage",
+  "type": "Report",
+  "output_type": "both",
+  "lucide_icon": "HardDrive",
+  "sort_order": 3,
+  "hidden": 0,
+  "category": "Library",
+  "feature": "admin",
+  "adminOnly": 1,
+  "url": "/reporting/library-usage"
+}

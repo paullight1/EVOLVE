@@ -1,0 +1,22 @@
+{
+  "actions": "Hành động",
+  "addBed": "Thêm giường",
+  "allocationStatus": "Đã phân bổ",
+  "bedId": "ID",
+  "beds": "Giường",
+  "checkFilters": "Kiểm tra các bộ lọc ở trên",
+  "description": "Mô tả",
+  "editBedTag": "Sửa thẻ giường",
+  "error": "Lỗi",
+  "errorCreatingForm": "Lỗi khi tạo giường",
+  "errorFetchingbedInformation": "Lỗi khi tìm kiếm thông tin giường",
+  "filterByOccupancyStatus": "Lọc theo tình trạng cư trú",
+  "ids": "Id",
+  "name": "Tên",
+  "no": "Số",
+  "No data": "Không có dữ liệu hiển thị",
+  "or": "hoặc",
+  "save": "Lưu",
+  "viewBeds": "Xem giường",
+  "yes": "Có"
+}

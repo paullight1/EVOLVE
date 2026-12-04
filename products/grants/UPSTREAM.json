@@ -1,0 +1,38 @@
+{
+  "id": "hypha",
+  "directory": "products/grants/source",
+  "repository": "https://github.com/HyphaApp/hypha",
+  "ref": "v6.10.0",
+  "commit": "9a01a55534323d08647db08335ceb664f91e09b3",
+  "license": "BSD-3-Clause",
+  "provenance": "products/grants/UPSTREAM.json",
+  "import_scope": "new_snapshot",
+  "license_files": {
+    "LICENSE": "f1d1c92ca2d126da02dadc4be49623684c09ffccfe8c79c8431c4bafd331c2c1"
+  },
+  "upstream_tracked_files": 1515,
+  "tracked_file_list": "catalog/upstream-files/hypha.json.gz",
+  "tracked_file_list_sha256": "93233ed62415b507742a3f0bfd48f4a7849a04a5566789ea28483f11ce3f14b2",
+  "branding_changes": [
+    {
+      "path": "hypha/settings/base.py",
+      "before_sha256": "df8164ab1f9dfc424043b7999893f993a8c1e108dfc845ae8344e3a53b95dc87",
+      "after_sha256": "466506783783b05580035ae51304bee829c5ad3010ccadb936b4c4a4a5db22cc"
+    },
+    {
+      "path": "hypha/templates/base.html",
+      "before_sha256": "7aa612843a9f4052da68c8c0c2f300bdc2018226d54e52fa09020b8c99f73a2e",
+      "after_sha256": "4d481820253116d3c3d3f7645f79194269a458289ff26777e26094d32ddb5756"
+    },
+    {
+      "path": "hypha/templates/includes/header-logo.html",
+      "before_sha256": "f3f8833f8cfd5fb2e1c5e7c27e78685ad300bc908d308749f3ad22794e9571a4",
+      "after_sha256": "ceea2356ae11f69cb0bcf4ff8c46325ccc27611fb39e5c6140cf1a26688e4335"
+    }
+  ],
+  "validation": {
+    "source_inventory": "all tracked non-gitlink paths retained",
+    "license_hashes": "unchanged",
+    "runtime": "not executed"
+  }
+}

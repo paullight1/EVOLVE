@@ -1,0 +1,78 @@
+/*
+ * Xibo Digital Signage
+ * Copyright (C) 2006-2026 Xibo Signage Ltd
+ *
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU Affero General Public License as published
+ * by the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+ * GNU Affero General Public License for more details.
+ *
+ * You should have received a copy of the GNU Affero General Public License
+ * along with this program. If not, see <https://www.gnu.org/licenses/>.
+ *
+ * This program is also available under a commercial licence from
+ * Xibo Signage Ltd. See https://xibosignage.com/terms
+ */
+
+// Reusable LESS mixins
+@mixin border-radius($radius) {
+  -webkit-border-radius: $radius;
+     -moz-border-radius: $radius;
+          border-radius: $radius;
+}
+
+@mixin user-select-none() {
+    -webkit-touch-callout: none; /* iOS Safari */
+    -webkit-user-select: none; /* Safari */
+    -khtml-user-select: none; /* Konqueror HTML */
+    -moz-user-select: none; /* Firefox */
+    -ms-user-select: none; /* Internet Explorer/Edge */
+    user-select: none; /* Non-prefixed version, currently supported by Chrome and Opera */
+}
+
+@mixin box-shadow($params) {
+    -moz-box-shadow: $params !important;
+    -webkit-box-shadow: $params !important;
+    box-shadow: $params !important;
+}
+
+@mixin set-transparent-color($property, $color, $opacity) {
+    #{$property}: $color;
+    #{$property}: rgba($color, $opacity);
+}
+
+@mixin background-stripes($angle, $main-line-color, $secondary-line-color, $main-line-thickness, $secondary-line-thickness) {
+    background: repeating-linear-gradient(
+        $angle,
+        $main-line-color,
+        $main-line-color $main-line-thickness,
+        $secondary-line-color $main-line-thickness,
+        $secondary-line-color ($main-line-thickness + $secondary-line-thickness)
+    ) !important;
+}
+
+@mixin transparent-object($opacity) {
+    /* IE */
+    filter: alpha(opacity= $opacity);
+
+    /* Netscape */
+    -moz-opacity: $opacity/100;
+
+    /* Safari 1x */
+    -khtml-opacity: $opacity/100;
+
+    /* Good browsers */
+    opacity: $opacity/100;
+}
+
+@mixin z-index-set($index) {
+    z-index: $index !important;
+    position: relative;
+}

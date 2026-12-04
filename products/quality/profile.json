@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "quality",
+  "catalog_id": "evolvequality",
+  "display_name": "Evolve Quality",
+  "profile": "quality",
+  "foundation": "frappe-v16",
+  "applications": [
+    "erpnext",
+    "evolve_branding"
+  ],
+  "source_paths": [
+    "foundations/frappe/frappe",
+    "foundations/frappe/erpnext",
+    "products/_frappe/evolve_branding"
+  ],
+  "branding_app": "evolve_branding",
+  "entry_path": "/app/quality-inspection",
+  "readiness": "source-imported; manufacturing quality workflow acceptance pending",
+  "acceptance_gate": "Validate calibration, document approval, CAPA, non-conformance escalation, lot release and evidence needed for each manufacturer."
+}

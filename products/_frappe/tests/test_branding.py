@@ -82,7 +82,27 @@ class BrandingContractTests(unittest.TestCase):
             self.assertEqual(profile["apps"][-1], "evolve_branding")
             self.assertTrue(profile["home"].startswith("/"))
             self.assertTrue((root / "products" / key / "profile.json").is_file(), key)
-        self.assertEqual(len(branding.profiles()), 12)
+        original = {"retail", "school", "pharmacy", "hospital", "accounting", "erp", "hr", "warehouse", "crm", "procurement", "property", "manufacturing"}
+        added = {"maintenance", "waste", "funeral", "mortuary", "water", "equipment", "attendance", "guard", "collections", "franchise", "quality", "invoice", "trade"}
+        self.assertEqual(set(branding.profiles()), original | added)
+
+    def test_new_extension_app_labels_follow_site_identity(self):
+        for profile, app, expected in [
+            ("attendance", "hrms", "Evolve Attendance"),
+            ("guard", "hrms", "Evolve Guard"),
+            ("collections", "lending", "Evolve Collections"),
+            ("invoice", "nigeria_compliance_via_digitax", "Evolve Invoice"),
+            ("trade", "exim", "Evolve Trade"),
+        ]:
+            with self.subTest(profile=profile):
+                boot = {"app_data": [{"app_name": app, "route": "/app"}]}
+                with patch.dict(sys.modules, {"frappe": SimpleNamespace(conf={"evolve_profile": profile})}):
+                    branding.extend_bootinfo(boot)
+                    context = branding.update_website_context({"boot": {"language": "en"}})
+                self.assertEqual(boot["app_data"][0]["app_name"], app)
+                self.assertEqual(boot["app_data"][0]["app_title"], expected)
+                self.assertEqual(context["boot"]["evolve_branding"]["name"], expected)
+                self.assertEqual(context["boot"]["language"], "en")
 
 
 if __name__ == "__main__":

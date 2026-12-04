@@ -1,0 +1,15 @@
+{
+  "short_name": "Evolve Lab",
+  "name": "Evolve Lab",
+  "icons": [
+    {
+      "src": "images/evolve-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ],
+  "start_url": ".",
+  "display": "standalone",
+  "theme_color": "#087443",
+  "background_color": "#ffffff"
+}

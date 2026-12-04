@@ -1,0 +1,236 @@
+import dayjs from 'dayjs';
+import { type APIRequestContext, type Page, expect } from '@playwright/test';
+import { type Visit } from '@openmrs/esm-framework';
+import { type EMRConfiguration, type Encounter } from './types';
+
+export const createEncounter = async (
+  api: APIRequestContext,
+  patientId: string,
+  providerId: string,
+  note?: string,
+): Promise<Encounter> => {
+  const observations = [];
+
+  if (note) {
+    observations.push({
+      concept: {
+        uuid: '162169AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA',
+        display: '',
+      },
+      value: note,
+    });
+  }
+  const encounterRes = await api.post('encounter', {
+    data: {
+      encounterDatetime: dayjs().format(),
+      form: 'c75f120a-04ec-11e3-8780-2b40bef9a44b',
+      patient: patientId,
+      encounterProviders: [
+        {
+          encounterRole: '240b26f9-dd88-4172-823d-4a8bfeb7841f',
+          provider: providerId,
+        },
+      ],
+      location: process.env.E2E_LOGIN_DEFAULT_LOCATION_UUID,
+      encounterType: process.env.E2E_ADMISSION_ENCOUNTER_TYPE_UUID,
+      obs: observations,
+    },
+  });
+  expect(encounterRes.ok()).toBeTruthy();
+  return await encounterRes.json();
+};
+
+/**
+ * Records a visit note against an existing visit, dated inside that visit's window because the backend
+ * rejects an encounter dated outside it. `E2E_ADMISSION_ENCOUNTER_TYPE_UUID` holds the Visit Note
+ * encounter type despite its name, as `createEncounter` above also relies on.
+ */
+export const createVisitNoteEncounter = async (
+  api: APIRequestContext,
+  patientId: string,
+  visit: Visit,
+  note: string,
+  locationUuid?: string,
+): Promise<Encounter> => {
+  const encounterRes = await api.post('encounter', {
+    data: {
+      encounterDatetime: dayjs(visit.startDatetime).add(1, 'hour').format('YYYY-MM-DDTHH:mm:ss.SSSZZ'),
+      patient: patientId,
+      location: locationUuid || process.env.E2E_LOGIN_DEFAULT_LOCATION_UUID,
+      encounterType: process.env.E2E_ADMISSION_ENCOUNTER_TYPE_UUID,
+      visit: visit.uuid,
+      obs: [{ concept: { uuid: '162169AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' }, value: note }],
+    },
+  });
+
+  expect(encounterRes.ok()).toBeTruthy();
+  return await encounterRes.json();
+};
+
+export const generateWardAdmissionRequest = async (
+  api: APIRequestContext,
+  emrConfiguration: EMRConfiguration,
+  patientId: string,
+): Promise<Encounter> => {
+  const formRes = await api.post('encounter', {
+    data: {
+      patient: patientId,
+      encounterDatetime: dayjs().format(),
+      location: process.env.E2E_WARD_LOCATION_UUID,
+      encounterType: process.env.E2E_ADMISSION_ENCOUNTER_TYPE_UUID,
+      obs: [
+        {
+          groupMembers: [
+            {
+              value: emrConfiguration?.dispositions?.find((d) => d.type === 'ADMIT')?.conceptCode,
+              concept: emrConfiguration?.dispositionDescriptor?.dispositionConcept?.uuid,
+            },
+            {
+              value: process.env.E2E_WARD_LOCATION_UUID,
+              concept: emrConfiguration?.dispositionDescriptor?.admissionLocationConcept?.uuid,
+            },
+          ],
+          concept: emrConfiguration?.dispositionDescriptor?.dispositionSetConcept?.uuid,
+        },
+      ],
+      orders: [],
+      diagnoses: [],
+    },
+  });
+  expect(formRes.ok()).toBeTruthy();
+  const encounter = await formRes.json();
+  return encounter;
+};
+
+/**
+ * Waits for an admission encounter to be fully processed into an InpatientAdmission.
+ * This is necessary because after creating an admission encounter, the backend needs
+ * time to process it into an InpatientAdmission. The UI uses SWR for data fetching, which
+ * has its own cache refresh cycle. This function ensures both the API and UI are ready.
+ *
+ * @param api - The Playwright API request context
+ * @param page - The Playwright page object (for waitForTimeout)
+ * @param patientUuid - The UUID of the patient to check for
+ * @param wardLocationUuid - The UUID of the ward location
+ * @param options - Optional configuration
+ * @param options.maxAttempts - Maximum number of polling attempts (default: 30)
+ * @param options.delayMs - Delay between polling attempts in milliseconds (default: 2000)
+ * @param options.uiCacheRefreshDelayMs - Time to wait after API confirmation for UI cache refresh (default: 3000)
+ */
+export const waitForAdmissionToBeProcessed = async (
+  api: APIRequestContext,
+  page: Page,
+  patientUuid: string,
+  wardLocationUuid: string,
+  options: {
+    maxAttempts?: number;
+    delayMs?: number;
+    uiCacheRefreshDelayMs?: number;
+  } = {},
+): Promise<void> => {
+  const { maxAttempts = 10, delayMs = 1000, uiCacheRefreshDelayMs = 0 } = options;
+
+  let admissionFound = false;
+  let lastResponse: any = null;
+
+  for (let attempt = 0; attempt < maxAttempts; attempt++) {
+    const response = await api.get(`emrapi/inpatient/admission?currentInpatientLocation=${wardLocationUuid}`);
+
+    if (response.ok()) {
+      const data = await response.json();
+      const results = data.results || [];
+      lastResponse = { results, totalResults: results.length };
+
+      // Check that the admission exists for this patient with visit data
+      // The admission may have patient at top level or nested in visit
+      admissionFound = results.some((admission: any) => {
+        const admissionPatientUuid = admission.patient?.uuid || admission.visit?.patient?.uuid;
+        return admissionPatientUuid === patientUuid && admission.visit?.uuid;
+      });
+
+      if (admissionFound) {
+        break;
+      }
+    } else {
+      lastResponse = { status: response.status(), statusText: response.statusText() };
+    }
+
+    if (attempt < maxAttempts - 1) {
+      await page.waitForTimeout(delayMs);
+    }
+  }
+
+  if (!admissionFound) {
+    const debugInfo = lastResponse
+      ? ` Last API response: ${JSON.stringify(lastResponse)}`
+      : ' No successful API responses received.';
+    throw new Error(
+      `Admission for patient ${patientUuid} not found in emrapi API after ${maxAttempts} attempts (${maxAttempts * delayMs}ms).${debugInfo} ` +
+        `This may indicate: (1) emrapi configuration issue, (2) encounter type mismatch, or (3) backend processing delay.`,
+    );
+  }
+
+  // Give the UI time to refresh its SWR cache with the updated admission data
+  await page.waitForTimeout(uiCacheRefreshDelayMs);
+};
+
+/**
+ * Waits for an inpatient admission request to be available via EMR API.
+ * This is used after creating an admission request encounter so the UI can render it.
+ */
+export const waitForAdmissionRequestToBeProcessed = async (
+  api: APIRequestContext,
+  page: Page,
+  patientUuid: string,
+  wardLocationUuid: string,
+  options: {
+    maxAttempts?: number;
+    delayMs?: number;
+    uiCacheRefreshDelayMs?: number;
+  } = {},
+): Promise<void> => {
+  const { maxAttempts = 30, delayMs = 2000, uiCacheRefreshDelayMs = 3000 } = options;
+
+  let requestFound = false;
+  let lastResponse: any = null;
+
+  for (let attempt = 0; attempt < maxAttempts; attempt++) {
+    const response = await api.get(
+      `emrapi/inpatient/request?dispositionType=ADMIT,TRANSFER&dispositionLocation=${wardLocationUuid}`,
+    );
+
+    if (response.ok()) {
+      const data = await response.json();
+      const results = data.results || [];
+      lastResponse = { results, totalResults: results.length };
+
+      requestFound = results.some((request: any) => {
+        const requestPatientUuid = request.patient?.uuid || request.visit?.patient?.uuid;
+        return requestPatientUuid === patientUuid;
+      });
+
+      if (requestFound) {
+        break;
+      }
+    } else {
+      lastResponse = { status: response.status(), statusText: response.statusText() };
+    }
+
+    if (attempt < maxAttempts - 1) {
+      await page.waitForTimeout(delayMs);
+    }
+  }
+
+  if (!requestFound) {
+    const debugInfo = lastResponse
+      ? ` Last API response: ${JSON.stringify(lastResponse)}`
+      : ' No successful API responses received.';
+    throw new Error(
+      `Admission request for patient ${patientUuid} not found in emrapi API after ${maxAttempts} attempts (${maxAttempts * delayMs}ms).${debugInfo} ` +
+        `This may indicate: (1) emrapi configuration issue, (2) encounter type mismatch, or (3) backend processing delay.`,
+    );
+  }
+
+  // Give the UI time to refresh its SWR cache with the updated request data
+  await page.waitForTimeout(uiCacheRefreshDelayMs);
+};

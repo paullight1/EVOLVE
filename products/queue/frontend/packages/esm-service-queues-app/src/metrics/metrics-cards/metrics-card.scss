@@ -1,0 +1,65 @@
+@use '@carbon/layout';
+@use '@carbon/type';
+@use '@openmrs/esm-styleguide/src/vars' as *;
+
+.tileContainer {
+  background-color: transparent;
+  padding: 0;
+}
+
+.tileHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: layout.$spacing-02;
+}
+
+.headerLabelContainer {
+  display: flex;
+  align-items: center;
+}
+
+.link {
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  color: $interactive-01;
+
+  svg {
+    margin-left: layout.$spacing-03;
+  }
+}
+
+.headerLabel {
+  @include type.type-style('body-compact-02');
+  color: $text-02;
+}
+
+.metricsContainer {
+  display: flex;
+  gap: layout.$spacing-07;
+  align-items: stretch;
+  flex-wrap: wrap;
+}
+
+.metricItem {
+  display: inline-block;
+  flex: 1;
+}
+
+.metricValue {
+  @include type.type-style('heading-03');
+  color: $ui-05;
+  margin: 0;
+}
+
+// Overriding styles for RTL support
+html[dir='rtl'] {
+  .link {
+    svg {
+      margin-right: layout.$spacing-03;
+      margin-left: unset;
+      transform: scale(-1, 1);
+    }
+  }
+}

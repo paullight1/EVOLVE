@@ -1,0 +1,13 @@
+{% load i18n %}
+<c-modal.header>{% trans "Upload contracting documents" %}</c-modal.header>
+
+<div class="p-4">
+    <div>
+        <dl class="mb-4">
+            <dt class="font-semibold">{% trans "Category" %}</dt>
+            <dd class="truncate">{{ category }}</dd>
+        </dl>
+    </div>
+
+    {% include 'includes/dialog_form_base.html' with form=form value=value %}
+</div>

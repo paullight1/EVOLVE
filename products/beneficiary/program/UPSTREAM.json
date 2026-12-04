@@ -1,0 +1,16 @@
+{
+  "id": "openg2p-program",
+  "directory": "products/beneficiary/program",
+  "repository": "https://github.com/OpenG2P/openg2p-program",
+  "ref": "17.0-develop",
+  "commit": "1771a0f15c1be5650f33bee2be2f7365abcb51dc",
+  "license": "LGPL-3.0",
+  "provenance": "products/beneficiary/program/UPSTREAM.json",
+  "import_scope": "new_snapshot",
+  "license_files": {
+    "LICENSE": "e3a994d82e644b03a792a930f574002658412f62407f5fee083f2555c5f23118"
+  },
+  "upstream_tracked_files": 708,
+  "tracked_file_list": "catalog/upstream-files/openg2p-program.json.gz",
+  "tracked_file_list_sha256": "6411bd5c7462a474c649fea2e5379ce7f66820292e60d185e5550cadf9adf73b"
+}

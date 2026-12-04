@@ -62,6 +62,39 @@ jobs:
           npm ci --ignore-scripts --no-audit --no-fund
           npm test
 
+  hotel-operations:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      mariadb:
+        image: mariadb:10.11
+        env:
+          MARIADB_ROOT_PASSWORD: ci-only-root
+          MARIADB_DATABASE: evolve_hotel_test
+          MARIADB_USER: evolve_test
+          MARIADB_PASSWORD: ci-only-test
+        ports:
+          - 3306/tcp
+        options: >-
+          --health-cmd="healthcheck.sh --connect --innodb_initialized"
+          --health-interval=5s --health-timeout=5s --health-retries=20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up native PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: pdo_mysql
+          coverage: none
+      - name: Lint the Hotel Operations PHP module
+        run: find products/hotel/core/modules/evolveoperations -name '*.php' -print0 | xargs -0 -n1 php -l
+      - name: Test turnover workflow against MariaDB fixtures
+        env:
+          EVOLVE_HOTEL_TEST_DSN: mysql:host=127.0.0.1;port=${{ job.services.mariadb.ports[3306] }};dbname=evolve_hotel_test;charset=utf8mb4
+          EVOLVE_HOTEL_TEST_USER: evolve_test
+          EVOLVE_HOTEL_TEST_PASSWORD: ci-only-test
+        run: php products/hotel/tests/operations.test.php
+
   web-builds:
     runs-on: ubuntu-latest
     timeout-minutes: 25

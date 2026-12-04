@@ -31,6 +31,10 @@ For existing QloApps installations, copy `core/modules/evolvebrand/` into the in
 
 The SVGs are original Evolve assets. All changes are additive; upstream PHP classes, booking logic, namespaces and vendor metadata have not been renamed. This keeps upgrades traceable.
 
+## Reception and housekeeping operations
+
+Install the new **Evolve Hotel Operations** module from the authenticated Modules and Services screen (administrator). Open **Hotel Reservation System → Hotel Operations** to review arrival/departure queues and record cleaning and inspection against actual checkout events. See [operations setup, permissions and acceptance](OPERATIONS.md). This first increment records housekeeping tasks; it does not automatically release rooms or alter billing.
+
 ## Data and deployment
 
 MariaDB data, QloApps configuration, images, uploads and downloads use separate named volumes. Back up the database **and** these files together. Source code and the branding module come from the Docker image; rebuild it to ship code updates. Never commit `.env` or the generated `config/settings.inc.php`. Put a configured HTTPS reverse proxy in front for a real deployment and set the correct domain in the application.
@@ -39,7 +43,7 @@ The image uses PHP 8.3 with the extensions required by this pinned source (inclu
 
 ## What still needs implementation or acceptance testing
 
-Housekeeping and channel-manager functionality advertised by QloApps can depend on separately licensed modules; those paid modules are not included here. Room inventory is different from kitchen/linen stock. Validate the property's deposit, check-in, refunds, restaurant-to-room charges, checkout and housekeeping-release workflow before selling a combined hotel package. Payment provider credentials, live payments, mail delivery, OTA credentials and real hotel data are not configured.
+The new original operations module supplies checkout-linked cleaning and inspection tasks. Native room-release integration and other housekeeping/channel-manager functionality may depend on separately licensed modules; those paid modules are not included here. Room inventory is different from kitchen/linen stock. Validate the property's deposit, check-in, refunds, restaurant-to-room charges, checkout and housekeeping-release workflow before selling a combined hotel package. Payment provider credentials, live payments, mail delivery, OTA credentials and real hotel data are not configured.
 
 ## Licensing and source availability
 

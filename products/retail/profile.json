@@ -6,16 +6,19 @@
   "foundation": "frappe-v16",
   "applications": [
     "erpnext",
+    "evolve_retail",
     "evolve_branding"
   ],
   "source_paths": [
     "foundations/frappe/frappe",
     "foundations/frappe/erpnext",
+    "products/retail/evolve_retail",
     "products/_frappe/evolve_branding"
   ],
   "branding_app": "evolve_branding",
   "entry_path": "/app/point-of-sale",
-  "readiness": "source-imported; runtime setup and acceptance pending",
-  "acceptance_gate": "POS sale, return, cash close and stock/account reconciliation.",
-  "catalog_id": "evolveretail"
+  "readiness": "operations extension added; database-backed acceptance pending",
+  "acceptance_gate": "POS sale, return, cash close, stock/account reconciliation and manager operations review.",
+  "catalog_id": "evolveretail",
+  "operations_path": "/app/evolve-retail-operations"
 }

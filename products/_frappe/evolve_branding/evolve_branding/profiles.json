@@ -3,11 +3,12 @@
     "name": "Evolve Retail",
     "apps": [
       "erpnext",
+      "evolve_retail",
       "evolve_branding"
     ],
     "home": "/app/point-of-sale",
-    "acceptance": "POS sale, return, cash close and stock/account reconciliation.",
-    "readiness": "source-imported; runtime setup and acceptance pending"
+    "acceptance": "POS sale, return, cash close, stock/account reconciliation and manager operations review.",
+    "readiness": "operations extension added; database-backed acceptance pending"
   },
   "school": {
     "name": "Evolve School",

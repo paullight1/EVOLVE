@@ -6,7 +6,7 @@ ERPNext implementation rather than a duplicate fork for every business product.
 
 ## Applications
 
-`erpnext`, `evolve_branding`.
+`erpnext`, `evolve_retail`, `evolve_branding`.
 
 ## Setup
 
@@ -15,6 +15,7 @@ profile. Set identity before installing the branding extension:
 
 ```bash
 bench --site your-site.example set-config evolve_profile retail
+bench --site your-site.example install-app evolve_retail
 bench --site your-site.example install-app evolve_branding
 bench --site your-site.example execute evolve_branding.install.apply_branding
 ```
@@ -23,11 +24,27 @@ The entry path is `/app/point-of-sale`. Internal application identifiers and Doc
 their upstream names; the user-facing product identity is **Evolve Retail**.
 The green palette and logo come from the shared original Evolve branding app.
 
+## Manager operations
+
+Open `/app/evolve-retail-operations` from Desk or search for **Evolve Retail Operations**.
+Choose a company, inclusive posting-date range (up to 31 days), and optionally a leaf
+warehouse and low-stock threshold. The page reviews posted POS sales/returns, closing
+entry status and recorded payment-mode discrepancies, current open shifts, and current
+low-stock bins. It never creates or changes an invoice, closing entry or stock record.
+See [operations and acceptance](OPERATIONS.md) for permissions, accounting definitions,
+limitations and the live acceptance checklist.
+
+For an existing retail Bench, register only the new app: copy `evolve_retail/` into
+`apps/evolve_retail/`, install it with the Bench environment's `pip install -e`, add
+`evolve_retail` to `sites/apps.txt` once, then run `bench --site <site> install-app evolve_retail`
+(or `migrate` when already installed), `bench build`, and restart the deployment.
+Keep the current POS entry route unchanged.
+
 ## Scope and acceptance
 
 POS sale, return, cash close and stock/account reconciliation.
 
-Status: **source-imported; runtime setup and acceptance pending**. Import and branding do not certify the business
+Status: **operations extension added; database-backed acceptance pending**. Import and branding do not certify the business
 workflow, local compliance, integrations, backups, access controls or performance.
 
 ## Licence and provenance

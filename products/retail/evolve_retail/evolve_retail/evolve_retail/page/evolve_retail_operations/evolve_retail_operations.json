@@ -1,0 +1,23 @@
+{
+  "doctype": "Page",
+  "name": "evolve-retail-operations",
+  "page_name": "evolve-retail-operations",
+  "title": "Evolve Retail Operations",
+  "module": "Evolve Retail",
+  "standard": "Yes",
+  "system_page": 0,
+  "roles": [
+    {
+      "role": "Sales Manager"
+    },
+    {
+      "role": "Accounts Manager"
+    },
+    {
+      "role": "Stock Manager"
+    },
+    {
+      "role": "System Manager"
+    }
+  ]
+}

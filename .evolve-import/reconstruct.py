@@ -85,17 +85,51 @@ def checked_hash(raw, pattern, label):
     return raw
 
 
-def safe_extract(archive, destination):
-    """Use Python's data filter plus a ban on all nested Git metadata."""
+def validate_link_replacements(raw):
+    require(isinstance(raw, dict), "link_replacements must be an object")
+    for path, declaration in raw.items():
+        require(str(relative(path)) == path, "Link replacement paths must be canonical source-relative paths")
+        require(isinstance(declaration, dict)
+                and set(declaration) == {"original", "replacement"},
+                f"Link replacement requires exactly original and replacement: {path!r}")
+        original, replacement = declaration["original"], declaration["replacement"]
+        require(isinstance(original, str) and original and "\0" not in original,
+                f"Invalid original link target: {path!r}")
+        require(isinstance(replacement, str) and replacement
+                and "\\" not in replacement and "\0" not in replacement,
+                f"Invalid replacement link target: {path!r}")
+        target = PurePosixPath(replacement)
+        require(not target.is_absolute() and ".git" not in target.parts,
+                f"Replacement must be relative and exclude Git metadata: {path!r}")
+    return raw
+
+
+def safe_extract(archive, destination, link_replacements=None):
+    """Normalize only explicitly reviewed source links, then use the data filter."""
+    replacements = validate_link_replacements({} if link_replacements is None else link_replacements)
     destination.mkdir(parents=True, exist_ok=True)
+    root = destination.resolve()
+    for path, declaration in replacements.items():
+        parent = destination.joinpath(*PurePosixPath(path).parent.parts)
+        require((parent / declaration["replacement"]).resolve().is_relative_to(root),
+                f"Replacement link escapes its source root: {path!r}")
+    used_replacements = set()
     with tarfile.open(archive, mode="r:*") as tar:
         for member in tar:
             # A tar's conventional root directory is harmless.
             if member.isdir() and member.name in (".", "./"):
                 continue
-            relative(member.name)
+            member_path = str(relative(member.name))
             require(member.isfile() or member.isdir() or member.issym() or member.islnk(),
                     f"Unsupported tar entry: {member.name!r}")
+            if member_path in replacements:
+                declaration = replacements[member_path]
+                require(member_path not in used_replacements,
+                        f"Duplicate declared link in archive: {member_path!r}")
+                require(member.issym() and member.linkname == declaration["original"],
+                        f"Original symlink does not match reviewed declaration: {member_path!r}")
+                member = member.replace(linkname=declaration["replacement"])
+                used_replacements.add(member_path)
             if member.issym() or member.islnk():
                 require(".git" not in PurePosixPath(member.linkname).parts,
                         f"Link to Git metadata: {member.name!r}")
@@ -107,6 +141,8 @@ def safe_extract(archive, destination):
             if member.issym() and target.is_dir() and not target.is_symlink():
                 target.rmdir()  # Fail, rather than discard files, if not empty.
             tar.extract(filtered, destination, filter="data")
+    require(used_replacements == set(replacements),
+            f"Unused link replacement declarations: {sorted(set(replacements) - used_replacements)!r}")
 
 
 def validate_sources(raw_sources):
@@ -129,6 +165,9 @@ def validate_sources(raw_sources):
                 and re.fullmatch(r"/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", url.path),
                 f"Only canonical public GitHub HTTPS source URLs are accepted: {sid}")
         require(isinstance(source.get("pre_existing", False), bool), "pre_existing must be boolean")
+        link_replacements = validate_link_replacements(source.get("link_replacements", {}))
+        require(not source.get("pre_existing", False) or not link_replacements,
+                "Pre-existing sources cannot have unused archive link replacements")
         expanded = source.get("expanded_submodules", {})
         require(isinstance(expanded, dict), "expanded_submodules must be an object")
         for path, child in expanded.items():
@@ -184,7 +223,7 @@ def reconstruct_sources(sources, repo, temporary):
         destination = inside(repo, source["directory"])
         require(not destination.exists() or (destination.is_dir() and not any(destination.iterdir())),
                 f"Refusing to overwrite existing source tree: {source['directory']}")
-        safe_extract(archives[source["id"]], destination)
+        safe_extract(archives[source["id"]], destination, source.get("link_replacements", {}))
         archives[source["id"]].unlink()
         print(f"Imported {source['id']} into {source['directory']}", flush=True)
 
@@ -203,6 +242,19 @@ def concatenate_overlay(manifest, payload, temporary):
                 shutil.copyfileobj(handle, destination, 1024 * 1024)
     require(digest(output) == expected, "Overlay SHA256 mismatch")
     return output
+
+
+def correction_overlay(manifest, payload):
+    if "correction_overlay" not in manifest:
+        return None
+    correction = manifest["correction_overlay"]
+    require(isinstance(correction, dict) and set(correction) == {"file", "sha256"},
+            "correction_overlay requires exactly file and sha256")
+    path = inside(payload, correction["file"])
+    require(path.is_file() and not path.is_symlink(), "Correction overlay must be a regular file")
+    expected = checked_hash(correction["sha256"], SHA256, "correction overlay SHA256")
+    require(digest(path) == expected, "Correction overlay SHA256 mismatch")
+    return path
 
 
 def download(url, destination):
@@ -315,8 +367,11 @@ def main():
     with tempfile.TemporaryDirectory(prefix="evolve-import-", dir=temporary_root) as scratch:
         temporary = Path(scratch)
         overlay = concatenate_overlay(manifest, payload, temporary)
+        correction = correction_overlay(manifest, payload)
         reconstruct_sources(sources, repo, temporary)
         safe_extract(overlay, repo)
+        if correction is not None:
+            safe_extract(correction, repo)
         restore_openmaint(repo, temporary)
         stage_tracked_sources(repo)
         command([sys.executable, "scripts/check_catalog.py", "--require-git-index"], cwd=repo)

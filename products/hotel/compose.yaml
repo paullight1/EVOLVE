@@ -1,0 +1,38 @@
+name: evolve-hotel
+services:
+  db:
+    image: mariadb:10.11
+    environment:
+      MARIADB_DATABASE: evolve_hotel
+      MARIADB_USER: evolve_hotel
+      MARIADB_PASSWORD: ${EVOLVE_DB_PASSWORD:?Set EVOLVE_DB_PASSWORD in .env}
+      MARIADB_ROOT_PASSWORD: ${EVOLVE_DB_ROOT_PASSWORD:?Set EVOLVE_DB_ROOT_PASSWORD in .env}
+    volumes:
+      - hotel_database:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+  app:
+    build: .
+    environment:
+      EVOLVE_ADMIN_PATH: ${EVOLVE_ADMIN_PATH:-hotel-admin}
+    ports:
+      - "127.0.0.1:${EVOLVE_HTTP_PORT:-8082}:80"
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - hotel_configuration:/var/www/html/config
+      - hotel_images:/var/www/html/img
+      - hotel_uploads:/var/www/html/upload
+      - hotel_downloads:/var/www/html/download
+    restart: unless-stopped
+volumes:
+  hotel_database:
+  hotel_configuration:
+  hotel_images:
+  hotel_uploads:
+  hotel_downloads:

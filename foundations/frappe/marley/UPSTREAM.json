@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "product_family": "Evolve Business Suite",
+  "source_repository": "https://github.com/earthians/marley",
+  "clone_url": "https://github.com/earthians/marley.git",
+  "ref": "v16.10.0",
+  "commit_sha": "50a21a48ac607e7113a2b93825717dcee63cc96d",
+  "license_spdx": "GPL-3.0",
+  "license_file": "license.txt",
+  "application_name": "healthcare",
+  "upstream_tracked_file_count": 1048,
+  "upstream_tracked_paths_sha256": "00badc39fe65ca9752f2267c32cbd712970cc11b1a2790830bc5682eb1ec645d",
+  "imported_at": "2026-12-04T15:53:11.840393+00:00",
+  "import_method": "Complete tracked checkout at upstream tag, excluding .git metadata",
+  "upstream_modifications": [
+    {
+      "source": "marley",
+      "path": "healthcare/hooks.py",
+      "reason": "Runtime app title and launcher logo; retain module names, upstream authors and licences",
+      "upstream_sha256": "d5cb36209a08d144219e1355e494b7156d10f2fe3198be5687316b8645cdf13f",
+      "evolve_sha256": "cfc111951fa6d001dd7ca55d782ecfff9ac1955de51162d00e6582609e06be2d"
+    },
+    {
+      "source": "marley",
+      "path": "healthcare/www/patient_portal.html",
+      "reason": "Standalone SPA title, favicon/CSS and identity script integration",
+      "upstream_sha256": "3614725c31c2bf37d01e7da58d5ac0b9e2aecb31e6a5a9c6961dbebeacabc580",
+      "evolve_sha256": "cde2055bae26369a823d35b546e014136e6b9a17425295afeb2f01efd32e80b5"
+    }
+  ],
+  "branding_layer": "../../../products/_frappe/evolve_branding",
+  "compatibility": "Pinned v16 series; manifest dependency ranges checked. Runtime compatibility not yet executed."
+}

@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "id": "hr",
+  "display_name": "Evolve HR",
+  "profile": "hr",
+  "foundation": "frappe-v16",
+  "applications": [
+    "erpnext",
+    "hrms",
+    "evolve_branding"
+  ],
+  "source_paths": [
+    "foundations/frappe/frappe",
+    "foundations/frappe/erpnext",
+    "foundations/frappe/hrms",
+    "products/_frappe/evolve_branding"
+  ],
+  "branding_app": "evolve_branding",
+  "entry_path": "/hrms",
+  "readiness": "source-imported; runtime setup and acceptance pending",
+  "acceptance_gate": "Employee, leave, payroll calculation and Nigerian remittance configuration.",
+  "catalog_id": "evolvehr"
+}

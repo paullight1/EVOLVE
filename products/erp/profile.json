@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "erp",
+  "display_name": "Evolve ERP",
+  "profile": "erp",
+  "foundation": "frappe-v16",
+  "applications": [
+    "erpnext",
+    "evolve_branding"
+  ],
+  "source_paths": [
+    "foundations/frappe/frappe",
+    "foundations/frappe/erpnext",
+    "products/_frappe/evolve_branding"
+  ],
+  "branding_app": "evolve_branding",
+  "entry_path": "/app",
+  "readiness": "source-imported; runtime setup and acceptance pending",
+  "acceptance_gate": "Order-to-cash and purchase-to-pay with permissions and company separation.",
+  "catalog_id": "evolveerp"
+}

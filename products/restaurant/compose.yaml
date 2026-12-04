@@ -1,0 +1,45 @@
+name: evolve-restaurant
+x-evolve-app: &evolve-app
+  build: .
+  image: evolve-restaurant:20.0-local
+  environment:
+    EVOLVE_DB_PASSWORD: ${EVOLVE_DB_PASSWORD:?Set EVOLVE_DB_PASSWORD}
+    EVOLVE_MASTER_PASSWORD: ${EVOLVE_MASTER_PASSWORD:?Set EVOLVE_MASTER_PASSWORD}
+    EVOLVE_DB_NAME: evolve_restaurant
+    EVOLVE_DB_HOST: db
+    EVOLVE_DB_USER: evolve
+    EVOLVE_ADMIN_EMAIL: ${EVOLVE_ADMIN_EMAIL:?Set EVOLVE_ADMIN_EMAIL}
+    EVOLVE_ADMIN_PASSWORD: ${EVOLVE_ADMIN_PASSWORD:?Set EVOLVE_ADMIN_PASSWORD}
+    EVOLVE_PROXY_MODE: ${EVOLVE_PROXY_MODE:-False}
+  volumes:
+    - restaurant_files:/var/lib/odoo
+  depends_on:
+    db:
+      condition: service_healthy
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: postgres
+      POSTGRES_USER: evolve
+      POSTGRES_PASSWORD: ${EVOLVE_DB_PASSWORD:?Set EVOLVE_DB_PASSWORD}
+    volumes:
+      - restaurant_database:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U evolve -d postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+  initialize:
+    <<: *evolve-app
+    command: ["initialize"]
+    profiles: ["setup"]
+  app:
+    <<: *evolve-app
+    ports:
+      - "127.0.0.1:${EVOLVE_HTTP_PORT:-8086}:8069"
+    restart: unless-stopped
+volumes:
+  restaurant_database:
+  restaurant_files:

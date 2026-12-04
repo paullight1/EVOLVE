@@ -1,0 +1,128 @@
+{
+  "retail": {
+    "name": "Evolve Retail",
+    "apps": [
+      "erpnext",
+      "evolve_branding"
+    ],
+    "home": "/app/point-of-sale",
+    "acceptance": "POS sale, return, cash close and stock/account reconciliation.",
+    "readiness": "source-imported; runtime setup and acceptance pending"
+  },
+  "school": {
+    "name": "Evolve School",
+    "apps": [
+      "erpnext",
+      "education",
+      "evolve_branding"
+    ],
+    "home": "/app/education",
+    "acceptance": "Admission, fee invoice/payment, attendance and report-card acceptance.",
+    "readiness": "source-imported; runtime setup and acceptance pending"
+  },
+  "pharmacy": {
+    "name": "Evolve Pharmacy",
+    "apps": [
+      "erpnext",
+      "healthcare",
+      "evolve_branding"
+    ],
+    "home": "/app/item",
+    "acceptance": "Batch/expiry receipt, pharmacist-controlled dispensing, returns and reconciliation.",
+    "readiness": "source-imported; runtime setup and acceptance pending"
+  },
+  "hospital": {
+    "name": "Evolve Hospital",
+    "apps": [
+      "erpnext",
+      "healthcare",
+      "evolve_branding"
+    ],
+    "home": "/app/patient",
+    "acceptance": "Patient appointment/encounter, lab workflow, billing and clinical permissions.",
+    "readiness": "source-imported; runtime setup and acceptance pending"
+  },
+  "accounting": {
+    "name": "Evolve Accounting",
+    "apps": [
+      "erpnext",
+      "evolve_branding"
+    ],
+    "home": "/app/accounting",
+    "acceptance": "Opening balances, invoice/payment, bank reconciliation and period-end statements.",
+    "readiness": "source-imported; runtime setup and acceptance pending"
+  },
+  "erp": {
+    "name": "Evolve ERP",
+    "apps": [
+      "erpnext",
+      "evolve_branding"
+    ],
+    "home": "/app",
+    "acceptance": "Order-to-cash and purchase-to-pay with permissions and company separation.",
+    "readiness": "source-imported; runtime setup and acceptance pending"
+  },
+  "hr": {
+    "name": "Evolve HR",
+    "apps": [
+      "erpnext",
+      "hrms",
+      "evolve_branding"
+    ],
+    "home": "/hrms",
+    "acceptance": "Employee, leave, payroll calculation and Nigerian remittance configuration.",
+    "readiness": "source-imported; runtime setup and acceptance pending"
+  },
+  "warehouse": {
+    "name": "Evolve Warehouse",
+    "apps": [
+      "erpnext",
+      "evolve_branding"
+    ],
+    "home": "/app/stock",
+    "acceptance": "Receive, count, transfer, pick, return and reconcile one authoritative stock ledger.",
+    "readiness": "source-imported; runtime setup and acceptance pending"
+  },
+  "crm": {
+    "name": "Evolve CRM",
+    "apps": [
+      "erpnext",
+      "crm",
+      "evolve_branding"
+    ],
+    "home": "/crm",
+    "acceptance": "Lead, deal, assignment and configured ERPNext quote/invoice integration.",
+    "readiness": "source-imported; runtime setup and acceptance pending"
+  },
+  "procurement": {
+    "name": "Evolve Procurement",
+    "apps": [
+      "erpnext",
+      "evolve_branding"
+    ],
+    "home": "/app/buying",
+    "acceptance": "Request, approvals, supplier quotation, purchase, receipt and supplier payment.",
+    "readiness": "source-imported; runtime setup and acceptance pending"
+  },
+  "property": {
+    "name": "Evolve Property",
+    "apps": [
+      "erpnext",
+      "evolve_property",
+      "evolve_branding"
+    ],
+    "home": "/app/evolve-property",
+    "acceptance": "Property and lease records only in this scaffold; rent billing, portals, overlap controls and deposits need implementation.",
+    "readiness": "first-party property/lease scaffold; not a complete property product"
+  },
+  "manufacturing": {
+    "name": "Evolve Manufacturing",
+    "apps": [
+      "erpnext",
+      "evolve_branding"
+    ],
+    "home": "/app/manufacturing",
+    "acceptance": "BOM, work order, material consumption, scrap/yield, production cost and finished goods.",
+    "readiness": "source-imported; runtime setup and acceptance pending"
+  }
+}

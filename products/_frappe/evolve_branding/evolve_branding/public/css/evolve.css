@@ -1,0 +1,20 @@
+/* Original Evolve presentation layer. Upstream copyright notices stay visible. */
+:root {
+  --primary: #087443;
+  --primary-color: #087443;
+  --evolve-primary: #087443;
+  --evolve-hover: #065c35;
+  --evolve-dark: #153c2c;
+  --evolve-soft: #f1f8f3;
+  --evolve-accent: #2a9a64;
+  --btn-primary-bg: #087443;
+  --btn-primary-hover-bg: #065c35;
+  --primary-light: #f1f8f3;
+}
+.btn-primary:not(:disabled) { background-color: var(--evolve-primary); border-color: var(--evolve-primary); color: #fff; }
+.btn-primary:not(:disabled):hover { background-color: var(--evolve-hover); border-color: var(--evolve-hover); }
+.navbar-home img, .navbar-brand img { object-fit: contain; }
+.navbar-brand { color: var(--evolve-dark); font-weight: 650; gap: .5rem; }
+.evolve-brand-label { color: var(--evolve-dark); font-weight: 650; }
+:focus-visible { outline-color: var(--evolve-accent); }
+

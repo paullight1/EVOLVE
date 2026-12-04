@@ -1,0 +1,17 @@
+services:
+  fleet:
+    build:
+      context: .
+      dockerfile: deployment/Dockerfile
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8086:8082"
+      - "127.0.0.1:5055:5055/tcp"
+    volumes:
+      - fleet-data:/opt/traccar/data
+      - fleet-logs:/opt/traccar/logs
+      - fleet-media:/opt/traccar/media
+volumes:
+  fleet-data:
+  fleet-logs:
+  fleet-media:

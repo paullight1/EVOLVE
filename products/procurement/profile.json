@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "procurement",
+  "display_name": "Evolve Procurement",
+  "profile": "procurement",
+  "foundation": "frappe-v16",
+  "applications": [
+    "erpnext",
+    "evolve_branding"
+  ],
+  "source_paths": [
+    "foundations/frappe/frappe",
+    "foundations/frappe/erpnext",
+    "products/_frappe/evolve_branding"
+  ],
+  "branding_app": "evolve_branding",
+  "entry_path": "/app/buying",
+  "readiness": "source-imported; runtime setup and acceptance pending",
+  "acceptance_gate": "Request, approvals, supplier quotation, purchase, receipt and supplier payment.",
+  "catalog_id": "evolveprocurement"
+}

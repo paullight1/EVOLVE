@@ -1,0 +1,7 @@
+{
+  "name": "evolve-hotel-branding-tests",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {"test": "node branding.test.cjs"},
+  "devDependencies": {"linkedom": "0.18.15", "php-parser": "3.7.0"}
+}

@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "id": "crm",
+  "display_name": "Evolve CRM",
+  "profile": "crm",
+  "foundation": "frappe-v16",
+  "applications": [
+    "erpnext",
+    "crm",
+    "evolve_branding"
+  ],
+  "source_paths": [
+    "foundations/frappe/frappe",
+    "foundations/frappe/erpnext",
+    "foundations/frappe/crm",
+    "products/_frappe/evolve_branding"
+  ],
+  "branding_app": "evolve_branding",
+  "entry_path": "/crm",
+  "readiness": "source-imported; runtime setup and acceptance pending",
+  "acceptance_gate": "Lead, deal, assignment and configured ERPNext quote/invoice integration.",
+  "catalog_id": "evolvecrm"
+}

@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "id": "hospital",
+  "display_name": "Evolve Hospital",
+  "profile": "hospital",
+  "foundation": "frappe-v16",
+  "applications": [
+    "erpnext",
+    "healthcare",
+    "evolve_branding"
+  ],
+  "source_paths": [
+    "foundations/frappe/frappe",
+    "foundations/frappe/erpnext",
+    "foundations/frappe/marley",
+    "products/_frappe/evolve_branding"
+  ],
+  "branding_app": "evolve_branding",
+  "entry_path": "/app/patient",
+  "readiness": "source-imported; runtime setup and acceptance pending",
+  "acceptance_gate": "Patient appointment/encounter, lab workflow, billing and clinical permissions.",
+  "catalog_id": "evolvehospital"
+}

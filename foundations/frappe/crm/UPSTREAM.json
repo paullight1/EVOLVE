@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "product_family": "Evolve Business Suite",
+  "source_repository": "https://github.com/frappe/crm",
+  "clone_url": "https://github.com/frappe/crm.git",
+  "ref": "v16.7.0",
+  "commit_sha": "8daa5cab2363f87a3de3be240b367eb75b3c61b0",
+  "license_spdx": "AGPL-3.0",
+  "license_file": "LICENSE",
+  "application_name": "crm",
+  "imported_at": "2026-12-04T15:52:29.216577+00:00",
+  "import_method": "Complete tracked checkout at upstream tag, excluding .git metadata",
+  "upstream_modifications": [
+    {
+      "source": "crm",
+      "path": "crm/hooks.py",
+      "reason": "Runtime app title and launcher logo; retain module names, upstream authors and licences",
+      "upstream_sha256": "8b5773e7e3c5429f9fdaa2ec3d07700b88693bb76f8c408a30b3ef57821f6248",
+      "evolve_sha256": "f6252d24a4422f57a484ea16d03b314217bafd0655970f8f2d054051ffdb832b"
+    },
+    {
+      "source": "crm",
+      "path": "frontend/index.html",
+      "reason": "Standalone SPA title, favicon/CSS and identity script integration",
+      "upstream_sha256": "6bb6dd5f737d7070264ed49e0fff78a049cc61c73b0c171d63419e0b866cd190",
+      "evolve_sha256": "81f9039770363ee87bffd5c7b30a473d1b84526d400338e8667595404ff2e9f6"
+    },
+    {
+      "source": "crm",
+      "path": "frontend/vite.config.js",
+      "reason": "CRM installed PWA product name",
+      "upstream_sha256": "6a50fa365d6c22f835428b114018445549a5140dc57ff51792b8c8fc2643b190",
+      "evolve_sha256": "46f640e9a4f9e4240c2e28b1edad75b85434cc4151dc00d1aa702c4a74283226"
+    }
+  ],
+  "branding_layer": "../../../products/_frappe/evolve_branding",
+  "compatibility": "Pinned v16 series; manifest dependency ranges checked. Runtime compatibility not yet executed.",
+  "upstream_tracked_file_count": 1281,
+  "upstream_tracked_paths_sha256": "58a189043f2004958c47994ced20cb97938ee9808378fb985798658de4faeefc",
+  "vendored_submodules": [
+    {
+      "path": "frappe-ui",
+      "commit_sha": "e0c7d6f3a1d9a115f1f28fca0f128e006af88817",
+      "source_repository": "https://github.com/frappe/frappe-ui",
+      "upstream_tracked_file_count": 1797
+    }
+  ]
+}

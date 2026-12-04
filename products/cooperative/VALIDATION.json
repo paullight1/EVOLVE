@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-04",
+  "checks_passed": [
+    "All upstream tracked paths present; licence and notice hashes preserved",
+    "Node 24 frozen npm dependency installation",
+    "Angular TypeScript and template compilation: ngc --noEmit",
+    "Optimized Angular production build with one worker and non-parallel TypeScript",
+    "Branded application title, translations, logo files, manifest and palette included in built output",
+    "Regression verification through actual Angular proxy loader and executed backend-selection getter; final serialized production rebuild passed"
+  ],
+  "production_build": {
+    "node_options": "--max-old-space-size=3072",
+    "NG_BUILD_MAX_WORKERS": "1",
+    "NG_BUILD_PARALLEL_TS": "0",
+    "GOMAXPROCS": "2",
+    "initial_bundle_raw": "7.95 MB",
+    "estimated_initial_transfer": "1.16 MB",
+    "warnings": [
+      "Browserslist support warnings",
+      "CommonJS optimization warnings",
+      "Eight skipped CSS selector rules"
+    ]
+  },
+  "initial_attempt": "Two-worker production build was killed with exit137; serialized retry completed successfully.",
+  "not_run": [
+    "Browser rendering: Chromium download blocked with HTTP403",
+    "Java/backend build and database startup",
+    "Login against a configured backend",
+    "Savings, loans, accounting and reconciliation acceptance workflows",
+    "Fineract upgrade qualification beyond the published frontend-compatible 1.14.0 pair"
+  ]
+}

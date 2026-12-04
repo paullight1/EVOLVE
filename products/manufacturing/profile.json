@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "manufacturing",
+  "display_name": "Evolve Manufacturing",
+  "profile": "manufacturing",
+  "foundation": "frappe-v16",
+  "applications": [
+    "erpnext",
+    "evolve_branding"
+  ],
+  "source_paths": [
+    "foundations/frappe/frappe",
+    "foundations/frappe/erpnext",
+    "products/_frappe/evolve_branding"
+  ],
+  "branding_app": "evolve_branding",
+  "entry_path": "/app/manufacturing",
+  "readiness": "source-imported; runtime setup and acceptance pending",
+  "acceptance_gate": "BOM, work order, material consumption, scrap/yield, production cost and finished goods.",
+  "catalog_id": "evolvemanufacturing"
+}

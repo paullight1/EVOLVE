@@ -1,0 +1,14 @@
+{
+  "product": "hotel",
+  "repository": "https://github.com/Qloapps/QloApps",
+  "ref": "v1.8.0",
+  "commit": "e502b63f83a3b1d9d40caea4993a5fe817b96396",
+  "license": "OSL-3.0 core; per-module licences retained",
+  "source_directory": "core",
+  "upstream_tracked_files": 8460,
+  "source_bytes": 94066578,
+  "submodules": [],
+  "large_files": [],
+  "imported_at": "2026-12-04",
+  "modifications": "Evolve branding is isolated in local modules/addons and deployment configuration; see README.md and CHANGELOG.evolve.md."
+}

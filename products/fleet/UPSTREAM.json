@@ -1,0 +1,66 @@
+{
+  "product": "Evolve Fleet",
+  "imported_on": "2026-12-04",
+  "sources": [
+    {
+      "repository": "https://github.com/traccar/traccar",
+      "ref": "v6.18.1",
+      "commit": "2129b16ddc61affe39c923c2918a968ff0c11726",
+      "directory": "server",
+      "license": "Apache-2.0",
+      "license_file": "server/LICENSE.txt",
+      "tracked_file_count": 1870,
+      "gitlinks": [
+        "160000 df09832aafc57b70828acb9973c9b09cd486c850 0\ttraccar-web"
+      ],
+      "modified_upstream_paths": [
+        ".gitmodules",
+        "debug.xml",
+        "src/main/java/org/traccar/web/OverrideTextFilter.java",
+        "traccar-web (gitlink replaced with ../web symlink)"
+      ],
+      "added_source_paths": [],
+      "license_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "repository": "https://github.com/traccar/traccar-web",
+      "ref": "v6.18.1",
+      "commit": "df09832aafc57b70828acb9973c9b09cd486c850",
+      "directory": "web",
+      "license": "Apache-2.0",
+      "license_file": "web/LICENSE.txt",
+      "tracked_file_count": 304,
+      "gitlinks": [],
+      "modified_upstream_paths": [
+        "index.html",
+        "public/apple-touch-icon-180x180.png",
+        "public/favicon.ico",
+        "public/logo.svg",
+        "public/maskable-icon-512x512.png",
+        "public/pwa-192x192.png",
+        "public/pwa-512x512.png",
+        "public/pwa-64x64.png",
+        "src/common/components/TotpQrCodeButton.jsx",
+        "src/common/theme/palette.js",
+        "src/resources/images/logo.svg"
+      ],
+      "added_source_paths": [],
+      "license_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    }
+  ],
+  "source_layout": "Vendored source; nested Git metadata removed after recording the upstream snapshot.",
+  "gitlink_resolution": "Upstream server gitlink df09832aafc57b70828acb9973c9b09cd486c850 is imported as sibling web/ at exactly that commit; server/traccar-web is a relative ../web symlink.",
+  "branding": [
+    "Server HTML/manifest defaults and TOTP issuer: Evolve Fleet",
+    "Evolve logo, favicon and generated PWA icons",
+    "Green light/dark theme defaults; tenant overrides retained"
+  ],
+  "validation": {
+    "npm_ci": "passed; ignore-scripts",
+    "pwa_icon_generation": "passed",
+    "vite_production_build": "passed; Node 24.22.3, 2 GB heap limit",
+    "focused_eslint": "passed",
+    "server_build": "not completed: Gradle wrapper download failed with Network is unreachable in the Java runtime",
+    "docker_runtime": "not run: Docker unavailable"
+  }
+}

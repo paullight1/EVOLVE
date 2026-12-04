@@ -1,0 +1,439 @@
+{
+  "schema_version": 1,
+  "brand": "Evolve",
+  "repository": "https://github.com/paullight1/EVOLVE",
+  "source_date": "2026-12-04",
+  "products": [
+    {
+      "priority": 1,
+      "id": "evolveretail",
+      "name": "Evolve Retail",
+      "directory": "products/retail",
+      "readme": "products/retail/README.md",
+      "foundation": "ERPNext",
+      "family": "frappe",
+      "sources": [
+        "frappe",
+        "erpnext"
+      ],
+      "description": "Retail POS, stock, sales and purchasing.",
+      "branding": {
+        "display_name": "Evolve Retail",
+        "tokens": "branding/tokens.json",
+        "extension": "products/_frappe/evolve_branding"
+      },
+      "deployment_status": "not_deployed_by_this_change",
+      "profile": "products/retail/profile.json"
+    },
+    {
+      "priority": 2,
+      "id": "evolvehotel",
+      "name": "Evolve Hotel",
+      "directory": "products/hotel",
+      "readme": "products/hotel/README.md",
+      "foundation": "QloApps",
+      "family": "standalone",
+      "sources": [
+        "qloapps"
+      ],
+      "description": "Reservations, room inventory and hotel operations.",
+      "branding": {
+        "display_name": "Evolve Hotel",
+        "tokens": "branding/tokens.json"
+      },
+      "deployment_status": "not_deployed_by_this_change"
+    },
+    {
+      "priority": 3,
+      "id": "evolveschool",
+      "name": "Evolve School",
+      "directory": "products/school",
+      "readme": "products/school/README.md",
+      "foundation": "Frappe Education + ERPNext",
+      "family": "frappe",
+      "sources": [
+        "frappe",
+        "erpnext",
+        "education"
+      ],
+      "description": "Admissions, students, classes, fees and school administration.",
+      "branding": {
+        "display_name": "Evolve School",
+        "tokens": "branding/tokens.json",
+        "extension": "products/_frappe/evolve_branding"
+      },
+      "deployment_status": "not_deployed_by_this_change",
+      "profile": "products/school/profile.json"
+    },
+    {
+      "priority": 4,
+      "id": "evolvepharmacy",
+      "name": "Evolve Pharmacy",
+      "directory": "products/pharmacy",
+      "readme": "products/pharmacy/README.md",
+      "foundation": "ERPNext + Marley",
+      "family": "frappe",
+      "sources": [
+        "frappe",
+        "erpnext",
+        "marley"
+      ],
+      "description": "Pharmacy stock, batches, expiry and clinical dispensing foundation.",
+      "branding": {
+        "display_name": "Evolve Pharmacy",
+        "tokens": "branding/tokens.json",
+        "extension": "products/_frappe/evolve_branding"
+      },
+      "deployment_status": "not_deployed_by_this_change",
+      "profile": "products/pharmacy/profile.json"
+    },
+    {
+      "priority": 5,
+      "id": "evolvehospital",
+      "name": "Evolve Hospital",
+      "directory": "products/hospital",
+      "readme": "products/hospital/README.md",
+      "foundation": "Marley + ERPNext",
+      "family": "frappe",
+      "sources": [
+        "frappe",
+        "erpnext",
+        "marley"
+      ],
+      "description": "Patient, clinical, laboratory, inpatient and financial workflows.",
+      "branding": {
+        "display_name": "Evolve Hospital",
+        "tokens": "branding/tokens.json",
+        "extension": "products/_frappe/evolve_branding"
+      },
+      "deployment_status": "not_deployed_by_this_change",
+      "profile": "products/hospital/profile.json"
+    },
+    {
+      "priority": 6,
+      "id": "evolverestaurant",
+      "name": "Evolve Restaurant",
+      "directory": "products/restaurant",
+      "readme": "products/restaurant/README.md",
+      "foundation": "Odoo Community",
+      "family": "standalone",
+      "sources": [
+        "odoo"
+      ],
+      "description": "Restaurant tables, POS, sales, purchasing and stock.",
+      "branding": {
+        "display_name": "Evolve Restaurant",
+        "tokens": "branding/tokens.json"
+      },
+      "deployment_status": "not_deployed_by_this_change"
+    },
+    {
+      "priority": 7,
+      "id": "evolveaccounting",
+      "name": "Evolve Accounting",
+      "directory": "products/accounting",
+      "readme": "products/accounting/README.md",
+      "foundation": "ERPNext",
+      "family": "frappe",
+      "sources": [
+        "frappe",
+        "erpnext"
+      ],
+      "description": "Accounts, receivables, payables and financial reporting.",
+      "branding": {
+        "display_name": "Evolve Accounting",
+        "tokens": "branding/tokens.json",
+        "extension": "products/_frappe/evolve_branding"
+      },
+      "deployment_status": "not_deployed_by_this_change",
+      "profile": "products/accounting/profile.json"
+    },
+    {
+      "priority": 8,
+      "id": "evolveerp",
+      "name": "Evolve ERP",
+      "directory": "products/erp",
+      "readme": "products/erp/README.md",
+      "foundation": "ERPNext",
+      "family": "frappe",
+      "sources": [
+        "frappe",
+        "erpnext"
+      ],
+      "description": "Shared business operations and financial management.",
+      "branding": {
+        "display_name": "Evolve ERP",
+        "tokens": "branding/tokens.json",
+        "extension": "products/_frappe/evolve_branding"
+      },
+      "deployment_status": "not_deployed_by_this_change",
+      "profile": "products/erp/profile.json"
+    },
+    {
+      "priority": 9,
+      "id": "evolvehr",
+      "name": "Evolve HR",
+      "directory": "products/hr",
+      "readme": "products/hr/README.md",
+      "foundation": "Frappe HRMS + ERPNext",
+      "family": "frappe",
+      "sources": [
+        "frappe",
+        "erpnext",
+        "hrms"
+      ],
+      "description": "Employees, attendance, leave, payroll and HR operations.",
+      "branding": {
+        "display_name": "Evolve HR",
+        "tokens": "branding/tokens.json",
+        "extension": "products/_frappe/evolve_branding"
+      },
+      "deployment_status": "not_deployed_by_this_change",
+      "profile": "products/hr/profile.json"
+    },
+    {
+      "priority": 10,
+      "id": "evolvewarehouse",
+      "name": "Evolve Warehouse",
+      "directory": "products/warehouse",
+      "readme": "products/warehouse/README.md",
+      "foundation": "ERPNext Stock",
+      "family": "frappe",
+      "sources": [
+        "frappe",
+        "erpnext"
+      ],
+      "description": "Warehouse stock, transfers, purchasing and fulfilment.",
+      "branding": {
+        "display_name": "Evolve Warehouse",
+        "tokens": "branding/tokens.json",
+        "extension": "products/_frappe/evolve_branding"
+      },
+      "deployment_status": "not_deployed_by_this_change",
+      "profile": "products/warehouse/profile.json",
+      "related_existing_product": "evolveinventory"
+    },
+    {
+      "priority": 11,
+      "id": "evolvedelivery",
+      "name": "Evolve Delivery",
+      "directory": "products/delivery",
+      "readme": "products/delivery/README.md",
+      "foundation": "Fleetbase + Fleet-Ops + Navigator",
+      "family": "existing",
+      "sources": [
+        "fleetbase",
+        "fleetbase-api",
+        "fleetops",
+        "customer-portal",
+        "navigator"
+      ],
+      "description": "Customer pickups, dispatch, driver jobs and parcel tracking.",
+      "branding": {
+        "display_name": "Evolve Delivery",
+        "tokens": "branding/tokens.json"
+      },
+      "deployment_status": "not_deployed_by_this_change"
+    },
+    {
+      "priority": 12,
+      "id": "evolvecrm",
+      "name": "Evolve CRM",
+      "directory": "products/crm",
+      "readme": "products/crm/README.md",
+      "foundation": "Frappe CRM",
+      "family": "frappe",
+      "sources": [
+        "frappe",
+        "crm"
+      ],
+      "description": "Leads, deals, contacts and sales activity.",
+      "branding": {
+        "display_name": "Evolve CRM",
+        "tokens": "branding/tokens.json",
+        "extension": "products/_frappe/evolve_branding"
+      },
+      "deployment_status": "not_deployed_by_this_change",
+      "profile": "products/crm/profile.json"
+    },
+    {
+      "priority": 13,
+      "id": "evolveprocurement",
+      "name": "Evolve Procurement",
+      "directory": "products/procurement",
+      "readme": "products/procurement/README.md",
+      "foundation": "ERPNext Buying",
+      "family": "frappe",
+      "sources": [
+        "frappe",
+        "erpnext"
+      ],
+      "description": "Suppliers, RFQs, purchase orders and approvals.",
+      "branding": {
+        "display_name": "Evolve Procurement",
+        "tokens": "branding/tokens.json",
+        "extension": "products/_frappe/evolve_branding"
+      },
+      "deployment_status": "not_deployed_by_this_change",
+      "profile": "products/procurement/profile.json"
+    },
+    {
+      "priority": 14,
+      "id": "evolveproperty",
+      "name": "Evolve Property",
+      "directory": "products/property",
+      "readme": "products/property/README.md",
+      "foundation": "ERPNext + original Evolve extension",
+      "family": "frappe",
+      "sources": [
+        "frappe",
+        "erpnext"
+      ],
+      "description": "Property, unit and lease foundation; domain workflows require development.",
+      "branding": {
+        "display_name": "Evolve Property",
+        "tokens": "branding/tokens.json",
+        "extension": "products/_frappe/evolve_branding"
+      },
+      "deployment_status": "not_deployed_by_this_change",
+      "profile": "products/property/profile.json",
+      "scope_note": "ERPNext source and Evolve product identity are present. The original property extension is an initial model scaffold, not a finished lease/billing platform."
+    },
+    {
+      "priority": 15,
+      "id": "evolvemanufacturing",
+      "name": "Evolve Manufacturing",
+      "directory": "products/manufacturing",
+      "readme": "products/manufacturing/README.md",
+      "foundation": "ERPNext Manufacturing",
+      "family": "frappe",
+      "sources": [
+        "frappe",
+        "erpnext"
+      ],
+      "description": "BOMs, production plans, work orders and material movements.",
+      "branding": {
+        "display_name": "Evolve Manufacturing",
+        "tokens": "branding/tokens.json",
+        "extension": "products/_frappe/evolve_branding"
+      },
+      "deployment_status": "not_deployed_by_this_change",
+      "profile": "products/manufacturing/profile.json"
+    },
+    {
+      "priority": 16,
+      "id": "evolvefleet",
+      "name": "Evolve Fleet",
+      "directory": "products/fleet",
+      "readme": "products/fleet/README.md",
+      "foundation": "Traccar server + web",
+      "family": "standalone",
+      "sources": [
+        "traccar",
+        "traccar-web"
+      ],
+      "description": "Vehicle tracking, devices, trips, geofences and telemetry.",
+      "branding": {
+        "display_name": "Evolve Fleet",
+        "tokens": "branding/tokens.json"
+      },
+      "deployment_status": "not_deployed_by_this_change"
+    },
+    {
+      "priority": 17,
+      "id": "evolvefacilities",
+      "name": "Evolve Facilities",
+      "directory": "products/facilities",
+      "readme": "products/facilities/README.md",
+      "foundation": "openMAINT + CMDBuild",
+      "family": "standalone",
+      "sources": [
+        "cmdbuild"
+      ],
+      "description": "Facilities, buildings, assets and maintenance workflows; co-branded.",
+      "branding": {
+        "display_name": "Evolve Facilities",
+        "tokens": "branding/tokens.json"
+      },
+      "deployment_status": "not_deployed_by_this_change",
+      "scope_note": "Evolve co-branding retains required openMAINT/CMDBuild logos and notices. Matching application resources are included separately from compiled WAR binaries."
+    },
+    {
+      "priority": 18,
+      "id": "evolveassets",
+      "name": "Evolve Assets",
+      "directory": "products/assets",
+      "readme": "products/assets/README.md",
+      "foundation": "Snipe-IT",
+      "family": "standalone",
+      "sources": [
+        "snipe-it"
+      ],
+      "description": "Asset custody, assignments, locations, audits and licences.",
+      "branding": {
+        "display_name": "Evolve Assets",
+        "tokens": "branding/tokens.json"
+      },
+      "deployment_status": "not_deployed_by_this_change"
+    },
+    {
+      "priority": 19,
+      "id": "evolvebooking",
+      "name": "Evolve Booking",
+      "directory": "products/booking",
+      "readme": "products/booking/README.md",
+      "foundation": "Easy!Appointments",
+      "family": "existing",
+      "sources": [
+        "easyappointments"
+      ],
+      "description": "Availability, service appointments and rescheduling.",
+      "branding": {
+        "display_name": "Evolve Booking",
+        "tokens": "branding/tokens.json"
+      },
+      "deployment_status": "not_deployed_by_this_change"
+    },
+    {
+      "priority": 20,
+      "id": "evolvecooperative",
+      "name": "Evolve Cooperative",
+      "directory": "products/cooperative",
+      "readme": "products/cooperative/README.md",
+      "foundation": "Fineract + Mifos Web App",
+      "family": "standalone",
+      "sources": [
+        "fineract",
+        "mifos-web"
+      ],
+      "description": "Members, savings, loans and financial account administration.",
+      "branding": {
+        "display_name": "Evolve Cooperative",
+        "tokens": "branding/tokens.json"
+      },
+      "deployment_status": "not_deployed_by_this_change",
+      "scope_note": "Pinned to the published Mifos/Fineract 1.14-compatible pair. Qualify newer backend updates and financial workflows before deployment."
+    }
+  ],
+  "additional_existing_products": [
+    {
+      "id": "evolveinventory",
+      "name": "Evolve Inventory",
+      "directory": "products/inventory",
+      "readme": "products/inventory/README.md",
+      "sources": [
+        "inventree",
+        "inventree-mobile"
+      ]
+    },
+    {
+      "id": "evolvemarketplace",
+      "name": "Evolve Marketplace",
+      "directory": "products/marketplace",
+      "readme": "products/marketplace/EVOLVELABX.md",
+      "sources": [
+        "mercur"
+      ]
+    }
+  ]
+}

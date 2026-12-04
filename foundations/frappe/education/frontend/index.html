@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" href="/favicon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Evolve School</title>
+      <!-- Evolve presentation layer; see UPSTREAM.json for provenance. -->
+    <link rel="stylesheet" href="/assets/evolve_branding/css/evolve.css">
+    <script>window.EVOLVE_BRAND = {"name": "Evolve School", "logo": "/assets/evolve_branding/images/evolve-mark.svg"};</script>
+    <script src="/assets/evolve_branding/js/evolve-brand.js" defer></script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <div id="modals"></div>
+    <div id="popovers"></div>
+
+    <script>
+      window.csrf_token = '{{ frappe.session.csrf_token }}'
+      window.document.title = '{{ abbr }}'
+      let link = document.querySelector("link[rel~='icon']");
+      if (!link) {
+        link = document.createElement('link');
+        link.rel = 'icon';
+        document.getElementsByTagName('head')[0].appendChild(link);
+      }
+      link.href = '{{ logo }}'
+    </script>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

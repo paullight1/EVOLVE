@@ -1,0 +1,16 @@
+/* Original Evolve presentation, OSL-3.0. */
+.evolve-hotel { --evolve-primary:#087443; --evolve-hover:#065C35; --evolve-dark:#153C2C; --evolve-soft:#F1F8F3; --evolve-accent:#2A9A64; }
+.evolve-hotel .btn-primary, .evolve-hotel .btn.btn-primary, .evolve-hotel .button.button-medium {
+    background-color:var(--evolve-primary); border-color:var(--evolve-primary); color:#fff;
+}
+.evolve-hotel .btn-primary:hover, .evolve-hotel .btn-primary:focus { background-color:var(--evolve-hover); border-color:var(--evolve-hover); }
+.evolve-hotel .btn:focus-visible, .evolve-hotel a:focus-visible { outline:3px solid var(--evolve-accent); outline-offset:3px; }
+.evolve-hotel .ps_back-office #header_infos { background:var(--evolve-dark); }
+.evolve-hotel .ps_back-office #header_shopversion { background:none; width:auto; padding:8px 12px; display:flex; align-items:center; gap:8px; }
+.evolve-hotel #header_shopversion .evolve-hotel-wordmark { width:145px; height:38px; object-fit:contain; background:#fff; border-radius:5px; padding:4px 8px; }
+.evolve-hotel #header_shopversion #shop_version { position:static; color:#fff; font-size:11px; }
+.evolve-hotel #login #logo.evolve-hotel-wordmark { width:220px; height:auto; }
+.evolve-hotel #login { background:var(--evolve-soft); }
+.evolve-hotel #header_logo .evolve-hotel-wordmark { width:190px; height:auto; max-width:100%; background:#fff; border-radius:6px; padding:8px 12px; }
+.evolve-hotel .evolve-hotel-attribution { color:#64736A; text-align:center; padding:16px; width:100%; clear:both; }
+.evolve-hotel .evolve-hotel-attribution a { color:inherit; text-decoration:underline; }

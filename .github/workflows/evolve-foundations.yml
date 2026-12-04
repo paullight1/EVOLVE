@@ -1,0 +1,90 @@
+name: Verify Evolve product foundations
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'catalog/**'
+      - 'branding/**'
+      - 'scripts/**'
+      - 'foundations/**'
+      - 'products/_frappe/**'
+      - 'products/retail/**'
+      - 'products/hotel/**'
+      - 'products/school/**'
+      - 'products/pharmacy/**'
+      - 'products/hospital/**'
+      - 'products/restaurant/**'
+      - 'products/accounting/**'
+      - 'products/erp/**'
+      - 'products/hr/**'
+      - 'products/warehouse/**'
+      - 'products/crm/**'
+      - 'products/procurement/**'
+      - 'products/property/**'
+      - 'products/manufacturing/**'
+      - 'products/fleet/**'
+      - 'products/facilities/**'
+      - 'products/assets/**'
+      - 'products/cooperative/**'
+      - '.github/workflows/evolve-foundations.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  source-and-branding:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Verify source snapshots and retained licences
+        run: python3 scripts/check_catalog.py --require-git-index
+      - name: Check shared Evolve profile behavior
+        run: python3 -m unittest discover -s products/_frappe/tests -v
+      - name: Check Odoo extension compatibility
+        run: |
+          python3 -m pip install lxml==6.1.1 PyYAML==6.0.3
+          python3 products/restaurant/tests/test_branding_contract.py
+      - name: Check Hotel branding behavior
+        working-directory: products/hotel/tests
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm test
+
+  web-builds:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        product: [fleet, cooperative]
+    env:
+      HUSKY: '0'
+      CYPRESS_INSTALL_BINARY: '0'
+      PUPPETEER_SKIP_DOWNLOAD: '1'
+      NODE_OPTIONS: --max-old-space-size=3072
+      NG_BUILD_MAX_WORKERS: '1'
+      NG_BUILD_PARALLEL_TS: '0'
+      GOMAXPROCS: '2'
+    defaults:
+      run:
+        working-directory: products/${{ matrix.product }}/web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: products/${{ matrix.product }}/web/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - name: Check Cooperative backend and branding configuration
+        if: matrix.product == 'cooperative'
+        run: node scripts/verify-evolve.cjs
+      - run: npm run build

@@ -1,0 +1,2 @@
+# Evolve vendors the exact upstream web gitlink as ../web.
+# server/traccar-web is a relative symlink to that source; no nested submodule is required.

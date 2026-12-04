@@ -1,0 +1,47 @@
+/* ############ Light mode palettes ################ */
+
+$primary-palette: (
+  100: #2a9a64,
+  500: #087443,
+  700: #065c35,
+  contrast: (
+    100: rgb(0 0 0 / 87%),
+    500: white,
+    700: white
+  )
+);
+
+$accent-palette: (
+  100: #f1f8f3,
+  500: #b9dfc9,
+  700: #2a9a64,
+  contrast: (
+    100: rgb(0 0 0 / 87%),
+    500: rgb(0 0 0 / 87%),
+    700: rgb(0 0 0 / 87%)
+  )
+);
+
+/* ############ Dark mode palettes ################ */
+
+$dark-primary-palette: (
+  100: #2a9a64,
+  500: #087443,
+  700: #065c35,
+  contrast: (
+    100: white,
+    500: rgb(255 255 255 / 87%),
+    700: rgb(255 255 255 / 87%)
+  )
+);
+
+$dark-accent-palette: (
+  100: #f1f8f3,
+  500: #b9dfc9,
+  700: #2a9a64,
+  contrast: (
+    100: white,
+    500: white,
+    700: white
+  )
+);

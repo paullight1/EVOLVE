@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-04",
+  "upstream_source_integrity": {
+    "product": "hotel",
+    "expected_upstream_files": 8460,
+    "missing": [],
+    "modified_upstream_files": [],
+    "complete": true
+  },
+  "checks_passed": [
+    "Full tracked upstream file presence and SHA-256 byte equality",
+    "No nested Git repositories in product source",
+    "No upstream submodules or files larger than 90 MiB",
+    "Compose YAML parsing",
+    "Original shell script syntax",
+    "Login, admin and storefront DOM branding via linkedom",
+    "Subdirectory-safe asset paths and repeat execution",
+    "Existing booking form values and upstream attribution preserved",
+    "Original PHP parsed with php-parser 3.7.0; not native PHP runtime lint"
+  ],
+  "not_run": [
+    "Docker image build",
+    "Database initialization",
+    "Full browser workflow against running application",
+    "Live payments or hardware"
+  ]
+}

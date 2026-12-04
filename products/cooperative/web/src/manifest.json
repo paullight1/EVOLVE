@@ -1,0 +1,23 @@
+{
+  "short_name": "EvolveCoop",
+  "name": "Evolve Cooperative",
+  "start_url": "/",
+  "scope": "/",
+  "theme_color": "#087443",
+  "background_color": "#F1F8F3",
+  "display": "standalone",
+  "description": "Evolve Cooperative \u2014 members, savings, loans and accounts.",
+  "icons": [
+    {
+      "src": "assets/images/evolve-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/images/evolve-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

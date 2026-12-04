@@ -1,0 +1,83 @@
+{
+  "name": "Evolve Property",
+  "autoname": "field:property_code",
+  "title_field": "property_name",
+  "fields": [
+    {
+      "fieldname": "property_code",
+      "fieldtype": "Data",
+      "label": "Property Code",
+      "reqd": 1,
+      "unique": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "property_name",
+      "fieldtype": "Data",
+      "label": "Property Name",
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "company",
+      "fieldtype": "Link",
+      "options": "Company",
+      "label": "Company",
+      "reqd": 1
+    },
+    {
+      "fieldname": "location",
+      "fieldtype": "Small Text",
+      "label": "Location / Address"
+    },
+    {
+      "fieldname": "status",
+      "fieldtype": "Select",
+      "options": "Available\nOccupied\nMaintenance",
+      "default": "Available",
+      "label": "Status",
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "notes",
+      "fieldtype": "Text",
+      "label": "Notes"
+    }
+  ],
+  "doctype": "DocType",
+  "module": "Evolve Property",
+  "engine": "InnoDB",
+  "track_changes": 1,
+  "permissions": [
+    {
+      "role": "System Manager",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "delete": 1,
+      "report": 1,
+      "export": 1,
+      "share": 1,
+      "print": 1
+    },
+    {
+      "role": "Accounts Manager",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "report": 1,
+      "export": 1,
+      "print": 1
+    }
+  ],
+  "field_order": [
+    "property_code",
+    "property_name",
+    "company",
+    "location",
+    "status",
+    "notes"
+  ],
+  "sort_field": "modified",
+  "sort_order": "DESC"
+}

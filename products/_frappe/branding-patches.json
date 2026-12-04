@@ -1,0 +1,139 @@
+{
+  "schema_version": 1,
+  "changes": [
+    {
+      "source": "erpnext",
+      "path": "erpnext/hooks.py",
+      "reason": "Runtime app title and launcher logo; retain module names, upstream authors and licences",
+      "upstream_sha256": "54ae9ff10452aab0317250ea5ec99b1e74454858419de598abce87ebc5733fd9",
+      "evolve_sha256": "617b2e313bb3c4d0a89e31efc24fcf89781036be747e9c7d64ba5858bce0bf0e"
+    },
+    {
+      "source": "hrms",
+      "path": "hrms/hooks.py",
+      "reason": "Runtime app title and launcher logo; retain module names, upstream authors and licences",
+      "upstream_sha256": "56dfd381cbc6287ffeac7df2b865c5d620e68252e3eb95b8c0330c1145ad9311",
+      "evolve_sha256": "c509787e3ed01add95fc6f296a5471626faaeb6d3baa54da14e2f05b443a4a46"
+    },
+    {
+      "source": "crm",
+      "path": "crm/hooks.py",
+      "reason": "Runtime app title and launcher logo; retain module names, upstream authors and licences",
+      "upstream_sha256": "8b5773e7e3c5429f9fdaa2ec3d07700b88693bb76f8c408a30b3ef57821f6248",
+      "evolve_sha256": "f6252d24a4422f57a484ea16d03b314217bafd0655970f8f2d054051ffdb832b"
+    },
+    {
+      "source": "education",
+      "path": "education/hooks.py",
+      "reason": "Runtime app title and launcher logo; retain module names, upstream authors and licences",
+      "upstream_sha256": "f85b0f1ba82db0937f7ba6d39d1e9a845caa26d17f7cf78dce9928acc5f2f3cf",
+      "evolve_sha256": "073086413cdd5f6bec7c46465074b065e5ad708f2741fd601b232ec03f8df85e"
+    },
+    {
+      "source": "marley",
+      "path": "healthcare/hooks.py",
+      "reason": "Runtime app title and launcher logo; retain module names, upstream authors and licences",
+      "upstream_sha256": "d5cb36209a08d144219e1355e494b7156d10f2fe3198be5687316b8645cdf13f",
+      "evolve_sha256": "cfc111951fa6d001dd7ca55d782ecfff9ac1955de51162d00e6582609e06be2d"
+    },
+    {
+      "source": "hrms",
+      "path": "frontend/index.html",
+      "reason": "Standalone SPA title, favicon/CSS and identity script integration",
+      "upstream_sha256": "13af59f42ca2ed45c906fbe757e1a6f7da23ae0fea307745982c1cf60bd8149e",
+      "evolve_sha256": "4f984a24cdad60189b037db54fa8eb5f8a88717d9c08c624b6a70ed403b0dc45"
+    },
+    {
+      "source": "hrms",
+      "path": "roster/index.html",
+      "reason": "Standalone SPA title, favicon/CSS and identity script integration",
+      "upstream_sha256": "0ff8a63f35ecc2012b164ef659ecd28793fe5116363c33f17f833cdebf75d35f",
+      "evolve_sha256": "af57468adad7a3d2a11cccf95db692a85d0754d6c90397205e229a34a402fdd6"
+    },
+    {
+      "source": "crm",
+      "path": "frontend/index.html",
+      "reason": "Standalone SPA title, favicon/CSS and identity script integration",
+      "upstream_sha256": "6bb6dd5f737d7070264ed49e0fff78a049cc61c73b0c171d63419e0b866cd190",
+      "evolve_sha256": "81f9039770363ee87bffd5c7b30a473d1b84526d400338e8667595404ff2e9f6"
+    },
+    {
+      "source": "education",
+      "path": "frontend/index.html",
+      "reason": "Standalone SPA title, favicon/CSS and identity script integration",
+      "upstream_sha256": "043cb696532dcfe9545a141c64de1994bf2e845b71a4529bfd08f68d6fe38c4d",
+      "evolve_sha256": "fd6c2b765b99c0d612937fe8340f64484c39eef01c0412b85abcfdd478778ea3"
+    },
+    {
+      "source": "marley",
+      "path": "healthcare/www/patient_portal.html",
+      "reason": "Standalone SPA title, favicon/CSS and identity script integration",
+      "upstream_sha256": "3614725c31c2bf37d01e7da58d5ac0b9e2aecb31e6a5a9c6961dbebeacabc580",
+      "evolve_sha256": "cde2055bae26369a823d35b546e014136e6b9a17425295afeb2f01efd32e80b5"
+    },
+    {
+      "source": "hrms",
+      "path": "frontend/src/views/Login.vue",
+      "reason": "HR login, layout, install prompt and PWA product name",
+      "upstream_sha256": "b9b2304cb18aebf220e6b9a3e912f6ae789d0123b2b398c416df658bccf66126",
+      "evolve_sha256": "a277d5a55f7ed83ce722c1e819e50a5a4f8a3762a348936c56202d7f2ae6c7f4"
+    },
+    {
+      "source": "hrms",
+      "path": "frontend/src/components/BaseLayout.vue",
+      "reason": "HR login, layout, install prompt and PWA product name",
+      "upstream_sha256": "ce9ed9b0f20c12f5d154039f11fe94d66309bcf014eeb8f719466d73d8f47c87",
+      "evolve_sha256": "7bccd917f59f3f589930c948fb018789ed40d78a4094884a0c9bd2065b5932b5"
+    },
+    {
+      "source": "hrms",
+      "path": "frontend/src/components/InstallPrompt.vue",
+      "reason": "HR login, layout, install prompt and PWA product name",
+      "upstream_sha256": "2a7f719e1e5760b83b9420d45a540a2aa740f55df55ed44a84be32e881530461",
+      "evolve_sha256": "599c12ce6152c507430d182ce8b42c9b38c4765e76987b1a72111b737c9f616b"
+    },
+    {
+      "source": "hrms",
+      "path": "frontend/vite.config.js",
+      "reason": "HR login, layout, install prompt and PWA product name",
+      "upstream_sha256": "ef809dee38825cd444b2abdc39b47873a871d43017610500dbb7ef9f16a11e44",
+      "evolve_sha256": "fb83c69335892e2660c9b5621669940ff505d517372b88d3403ea9be5d0dd70c"
+    },
+    {
+      "source": "crm",
+      "path": "frontend/vite.config.js",
+      "reason": "CRM installed PWA product name",
+      "upstream_sha256": "6a50fa365d6c22f835428b114018445549a5140dc57ff51792b8c8fc2643b190",
+      "evolve_sha256": "46f640e9a4f9e4240c2e28b1edad75b85434cc4151dc00d1aa702c4a74283226"
+    },
+    {
+      "source": "education",
+      "path": "education/www/edu_portal.py",
+      "reason": "Branded fallback when an institution has not configured its own identity",
+      "upstream_sha256": "eba69a4ca5e23888eabb9d44a48573021b7fec636cd26b6665aec3d5b204de10",
+      "evolve_sha256": "5fbc3511ca63dab5bb3f35f2fb115fbc5b34d0042e749dd54eabf3f792bc7a52"
+    },
+    {
+      "source": "hrms",
+      "path": "frontend/src/components/icons/FrappeHRLogo.vue",
+      "reason": "Evolve HR identity icon; internal component import name unchanged",
+      "upstream_sha256": "ec775c603f99f90c652cd8b116881779c00eeaf132bae26aca18980fa076979c",
+      "evolve_sha256": "1bb1b535fe4ef05507e9af32ce37a6cc4260c9202e9e8992ce5af7c9ae9bb5ff"
+    },
+    {
+      "source": "hrms",
+      "path": "roster/src/icons/FrappeHRLogo.vue",
+      "reason": "Evolve HR identity icon; internal component import name unchanged",
+      "upstream_sha256": "ec775c603f99f90c652cd8b116881779c00eeaf132bae26aca18980fa076979c",
+      "evolve_sha256": "1bb1b535fe4ef05507e9af32ce37a6cc4260c9202e9e8992ce5af7c9ae9bb5ff"
+    },
+    {
+      "source": "education",
+      "path": "education/public/node_modules",
+      "kind": "symlink",
+      "reason": "Replace an upstream developer-machine absolute asset link with the equivalent portable application-root node_modules link; hashes cover link-target bytes.",
+      "upstream_sha256": "b71832395d964d79f03d38f9d62638af1fee618a66742b7a2dbde46bf2ceee8f",
+      "evolve_sha256": "1bfa3cc32210aa4734fb88b665cd5e228b46d71326fdd49aeab023fe588e608c"
+    }
+  ]
+}

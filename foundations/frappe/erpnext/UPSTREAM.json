@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "product_family": "Evolve Business Suite",
+  "source_repository": "https://github.com/frappe/erpnext",
+  "clone_url": "https://github.com/frappe/erpnext.git",
+  "ref": "v16.62.0",
+  "commit_sha": "76df2a3f07707d8741862b28f2dfa18078763580",
+  "license_spdx": "GPL-3.0",
+  "license_file": "license.txt",
+  "application_name": "erpnext",
+  "imported_at": "2026-12-04T15:52:18.679821+00:00",
+  "import_method": "Complete tracked checkout at upstream tag, excluding .git metadata",
+  "upstream_modifications": [
+    {
+      "source": "erpnext",
+      "path": "erpnext/hooks.py",
+      "reason": "Runtime app title and launcher logo; retain module names, upstream authors and licences",
+      "upstream_sha256": "54ae9ff10452aab0317250ea5ec99b1e74454858419de598abce87ebc5733fd9",
+      "evolve_sha256": "617b2e313bb3c4d0a89e31efc24fcf89781036be747e9c7d64ba5858bce0bf0e"
+    }
+  ],
+  "branding_layer": "../../../products/_frappe/evolve_branding",
+  "compatibility": "Pinned v16 series; manifest dependency ranges checked. Runtime compatibility not yet executed.",
+  "upstream_tracked_file_count": 5824,
+  "upstream_tracked_paths_sha256": "964ecd491e7a4ff6b47bf8abcbc5391409776c32bb3828cab9f22effc98f28e8"
+}

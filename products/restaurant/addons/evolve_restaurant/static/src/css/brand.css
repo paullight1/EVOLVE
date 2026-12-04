@@ -1,0 +1,11 @@
+/* Copyright (c) 2026 Evolve. SPDX-License-Identifier: LGPL-3.0-or-later */
+:root { --evolve-primary:#087443; --evolve-hover:#065C35; --evolve-dark:#153C2C; --evolve-soft:#F1F8F3; --evolve-accent:#2A9A64; }
+.o_main_navbar { background-color:var(--evolve-dark); border-color:var(--evolve-dark); }
+.btn-primary { --btn-bg:var(--evolve-primary); --btn-border-color:var(--evolve-primary); --bs-btn-bg:var(--evolve-primary); --bs-btn-border-color:var(--evolve-primary); background-color:var(--evolve-primary); border-color:var(--evolve-primary); }
+.btn-primary:hover, .btn-primary:focus { background-color:var(--evolve-hover); border-color:var(--evolve-hover); }
+.btn:focus-visible, a:focus-visible { outline:3px solid var(--evolve-accent); outline-offset:3px; }
+.evolve-wordmark { width:240px; max-width:100%; height:auto; }
+.evolve-pos-wordmark { width:195px; height:44px; object-fit:contain; }
+.o_database_list { border-top:4px solid var(--evolve-primary) !important; }
+.pos .pos-topheader { border-bottom:3px solid var(--evolve-primary) !important; }
+.pos .payment-button, .pos .pay-order-button { background-color:var(--evolve-primary); color:#fff; }

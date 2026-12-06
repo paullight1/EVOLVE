@@ -140,11 +140,12 @@
     "name": "Evolve Waste",
     "apps": [
       "erpnext",
+      "evolve_field_ops",
       "evolve_branding"
     ],
-    "home": "/app/customer",
-    "acceptance": "Recurring waste routes, bin inventory, missed-pickup handling, weighing, disposal-site reconciliation and a connected billing/dispatch adapter remain development work.",
-    "readiness": "foundation only; dedicated waste collection workflows not implemented"
+    "home": "/app/evolve-waste-route",
+    "acceptance": "Verify route/bin setup, recurring date generation, collection retries, measured net disposal weight, invoice links, concurrent writes and staff permissions.",
+    "readiness": "First-party waste collection extension added; live database-backed acceptance pending."
   },
   "funeral": {
     "name": "Evolve Funeral",
@@ -202,11 +203,12 @@
     "apps": [
       "erpnext",
       "hrms",
+      "evolve_field_ops",
       "evolve_branding"
     ],
-    "home": "/app/shift-assignment",
-    "acceptance": "Guard posts, client-site rosters, patrol checkpoints, incident escalation and proof-of-patrol remain development work.",
-    "readiness": "foundation only; dedicated guard dispatch and patrol workflows not implemented"
+    "home": "/app/evolve-guard-shift",
+    "acceptance": "Verify employee-linked officers, overlapping shift rejection, officer access isolation, checkpoint evidence, incident management and role permissions.",
+    "readiness": "First-party guard patrol extension added; live database-backed acceptance pending."
   },
   "collections": {
     "name": "Evolve Collections",
@@ -247,7 +249,7 @@
       "evolve_branding"
     ],
     "home": "/app/nrs-settings",
-    "acceptance": "Requires the business\u2019s provider agreement, credentials, tax identity, sandbox validation and reconciliation. Source import does not confer tax certification.",
+    "acceptance": "Requires the business’s provider agreement, credentials, tax identity, sandbox validation and reconciliation. Source import does not confer tax certification.",
     "readiness": "source-imported; provider onboarding and compliance acceptance pending"
   },
   "trade": {

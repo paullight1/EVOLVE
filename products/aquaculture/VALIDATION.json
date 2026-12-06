@@ -55,5 +55,16 @@
     "Database migrations and deployment",
     "Browser rendering / screenshots",
     "Clinical, farm, terminal, display or payment acceptance"
-  ]
+  ],
+  "operations_extension": {
+    "date": "2026-12-06",
+    "status": "implemented_pending_live_acceptance",
+    "automated_checks": "See GitHub Actions field operations workflow; original import checks above are historical.",
+    "not_run": [
+      "Drupal installation and database migrations",
+      "Live asset permission and concurrent transaction checks",
+      "Browser rendering",
+      "Aquaculture operational acceptance"
+    ]
+  }
 }

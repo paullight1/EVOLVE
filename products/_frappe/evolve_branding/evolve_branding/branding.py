@@ -51,6 +51,7 @@ def extend_bootinfo(bootinfo):
         "crm": "Evolve CRM",
         "education": "Evolve School",
         "healthcare": "Evolve Hospital",
+        "evolve_field_ops": brand["name"] if brand["id"] in ("waste", "guard") else "Evolve Field Operations",
         "evolve_branding": "Evolve",
         "evolve_property": "Evolve Property",
     }

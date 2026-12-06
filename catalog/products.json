@@ -516,7 +516,7 @@
         "customer-portal",
         "navigator"
       ],
-      "description": "Customer billing and collection receivables with the existing Fleetbase dispatch foundation.",
+      "description": "Weekly collection routes, bin records, idempotent collection-day generation, missed-pickup retry, disposal weight and evidence, submitted invoice reference.",
       "branding": {
         "display_name": "Evolve Waste",
         "tokens": "branding/tokens.json",
@@ -524,7 +524,9 @@
       },
       "deployment_status": "not_deployed_by_this_change",
       "profile": "products/waste/profile.json",
-      "scope_note": "foundation only; dedicated waste collection workflows not implemented. Recurring waste routes, bin inventory, missed-pickup handling, weighing, disposal-site reconciliation and a connected billing/dispatch adapter remain development work."
+      "scope_note": "First-party waste collection extension added; live database-backed acceptance pending.",
+      "operations_extension": "products/_frappe/evolve_field_ops",
+      "acceptance_document": "docs/FIELD_OPERATIONS_ACCEPTANCE.md"
     },
     {
       "priority": 156,
@@ -644,13 +646,16 @@
       "sources": [
         "farmos"
       ],
-      "description": "Pond and stock records; dedicated fish-farm workflow extension required.",
+      "description": "farmOS-linked fish batches, stocking, feed, growth estimates, mortality, water quality flags, harvest values and event ledger.",
       "branding": {
         "display_name": "Evolve Aquaculture",
         "tokens": "branding/tokens.json",
         "profile": "products/aquaculture/branding/profile.json"
       },
-      "deployment_status": "not_deployed_by_this_change"
+      "deployment_status": "not_deployed_by_this_change",
+      "operations_extension": "products/aquaculture/modules/evolve_aquaculture",
+      "scope_note": "First-party aquaculture module added; live Drupal installation and acceptance pending. Native farmOS inventory synchronization and financial postings not implemented.",
+      "acceptance_document": "docs/FIELD_OPERATIONS_ACCEPTANCE.md"
     },
     {
       "priority": 162,
@@ -836,7 +841,7 @@
         "erpnext",
         "hrms"
       ],
-      "description": "Employees, shifts, attendance, leave and payroll foundation for security firms.",
+      "description": "Client posts, checkpoint plans, employee shift rosters, assigned-officer visits, incident records and manager resolution.",
       "branding": {
         "display_name": "Evolve Guard",
         "tokens": "branding/tokens.json",
@@ -844,7 +849,9 @@
       },
       "deployment_status": "not_deployed_by_this_change",
       "profile": "products/guard/profile.json",
-      "scope_note": "foundation only; dedicated guard dispatch and patrol workflows not implemented. Guard posts, client-site rosters, patrol checkpoints, incident escalation and proof-of-patrol remain development work."
+      "scope_note": "First-party guard patrol extension added; live database-backed acceptance pending.",
+      "operations_extension": "products/_frappe/evolve_field_ops",
+      "acceptance_document": "docs/FIELD_OPERATIONS_ACCEPTANCE.md"
     },
     {
       "priority": 171,
@@ -1030,7 +1037,7 @@
         "erpnext",
         "digitax"
       ],
-      "description": "ERPNext invoicing with Navari\u2019s Nigeria DigiTax integration and NRS settings.",
+      "description": "ERPNext invoicing with Navari’s Nigeria DigiTax integration and NRS settings.",
       "branding": {
         "display_name": "Evolve Invoice",
         "tokens": "branding/tokens.json",
@@ -1038,7 +1045,7 @@
       },
       "deployment_status": "not_deployed_by_this_change",
       "profile": "products/invoice/profile.json",
-      "scope_note": "source-imported; provider onboarding and compliance acceptance pending. Requires the business\u2019s provider agreement, credentials, tax identity, sandbox validation and reconciliation. Source import does not confer tax certification."
+      "scope_note": "source-imported; provider onboarding and compliance acceptance pending. Requires the business’s provider agreement, credentials, tax identity, sandbox validation and reconciliation. Source import does not confer tax certification."
     },
     {
       "priority": 180,

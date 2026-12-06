@@ -1,0 +1,119 @@
+{
+  "doctype": "DocType",
+  "name": "Evolve Waste Event",
+  "module": "Evolve Field Ops",
+  "engine": "InnoDB",
+  "allow_rename": 0,
+  "allow_import": 0,
+  "index_web_pages_for_search": 0,
+  "track_changes": 0,
+  "sort_field": "event_at",
+  "sort_order": "DESC",
+  "field_order": [
+    "event_key",
+    "operation",
+    "revision",
+    "action",
+    "event_at",
+    "actor",
+    "previous_status",
+    "resulting_status",
+    "reference",
+    "detail",
+    "changes_json"
+  ],
+  "fields": [
+    {
+      "fieldname": "event_key",
+      "label": "Event key",
+      "fieldtype": "Data",
+      "reqd": 1,
+      "read_only": 1,
+      "unique": 1
+    },
+    {
+      "fieldname": "operation",
+      "label": "Pickup",
+      "fieldtype": "Link",
+      "options": "Evolve Waste Pickup",
+      "reqd": 1,
+      "read_only": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "revision",
+      "label": "Revision",
+      "fieldtype": "Int",
+      "read_only": 1
+    },
+    {
+      "fieldname": "action",
+      "label": "Action",
+      "fieldtype": "Data",
+      "reqd": 1,
+      "read_only": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "event_at",
+      "label": "Recorded at",
+      "fieldtype": "Datetime",
+      "reqd": 1,
+      "read_only": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "actor",
+      "label": "Recorded by",
+      "fieldtype": "Data",
+      "read_only": 1,
+      "reqd": 1
+    },
+    {
+      "fieldname": "previous_status",
+      "label": "Previous status",
+      "fieldtype": "Data",
+      "read_only": 1
+    },
+    {
+      "fieldname": "resulting_status",
+      "label": "Resulting status",
+      "fieldtype": "Data",
+      "read_only": 1
+    },
+    {
+      "fieldname": "reference",
+      "label": "Evidence reference",
+      "fieldtype": "Data",
+      "read_only": 1,
+      "reqd": 1
+    },
+    {
+      "fieldname": "detail",
+      "label": "Operational details",
+      "fieldtype": "Small Text",
+      "read_only": 1
+    },
+    {
+      "fieldname": "changes_json",
+      "label": "Recorded state changes",
+      "fieldtype": "Long Text",
+      "read_only": 1
+    }
+  ],
+  "permissions": [
+    {
+      "role": "System Manager",
+      "read": 1
+    },
+    {
+      "role": "Evolve Waste Manager",
+      "read": 1
+    },
+    {
+      "role": "Evolve Waste Operator",
+      "read": 1
+    }
+  ],
+  "autoname": "field:event_key"
+}

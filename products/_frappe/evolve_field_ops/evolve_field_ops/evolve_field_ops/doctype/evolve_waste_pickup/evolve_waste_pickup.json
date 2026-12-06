@@ -1,0 +1,178 @@
+{
+  "doctype": "DocType",
+  "name": "Evolve Waste Pickup",
+  "module": "Evolve Field Ops",
+  "engine": "InnoDB",
+  "allow_rename": 0,
+  "allow_import": 0,
+  "index_web_pages_for_search": 0,
+  "track_changes": 0,
+  "sort_field": "modified",
+  "sort_order": "DESC",
+  "field_order": [
+    "pickup_key",
+    "route",
+    "bin",
+    "customer",
+    "pickup_address",
+    "service_date",
+    "status",
+    "revision",
+    "evidence_section",
+    "dispatch_reference",
+    "collection_reference",
+    "miss_reason",
+    "gross_grams",
+    "tare_grams",
+    "net_grams",
+    "disposal_site",
+    "disposal_reference",
+    "sales_invoice"
+  ],
+  "fields": [
+    {
+      "fieldname": "pickup_key",
+      "label": "Occurrence key",
+      "fieldtype": "Data",
+      "read_only": 1,
+      "reqd": 1,
+      "unique": 1,
+      "hidden": 1
+    },
+    {
+      "fieldname": "route",
+      "label": "Route",
+      "fieldtype": "Link",
+      "options": "Evolve Waste Route",
+      "read_only": 1,
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "bin",
+      "label": "Bin",
+      "fieldtype": "Link",
+      "options": "Evolve Waste Bin",
+      "read_only": 1,
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "customer",
+      "label": "Customer",
+      "fieldtype": "Link",
+      "options": "Customer",
+      "read_only": 1,
+      "reqd": 1
+    },
+    {
+      "fieldname": "pickup_address",
+      "label": "Pickup address",
+      "fieldtype": "Data",
+      "read_only": 1,
+      "reqd": 1
+    },
+    {
+      "fieldname": "service_date",
+      "label": "Service date",
+      "fieldtype": "Date",
+      "read_only": 1,
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "status",
+      "label": "Status",
+      "fieldtype": "Select",
+      "options": "Scheduled\nMissed\nCollected\nDisposed",
+      "read_only": 1,
+      "in_list_view": 1,
+      "default": "Scheduled"
+    },
+    {
+      "fieldname": "revision",
+      "label": "Revision",
+      "fieldtype": "Int",
+      "read_only": 1,
+      "default": "0"
+    },
+    {
+      "fieldname": "evidence_section",
+      "label": "Collection and disposal",
+      "fieldtype": "Section Break"
+    },
+    {
+      "fieldname": "dispatch_reference",
+      "label": "External dispatch reference",
+      "fieldtype": "Data",
+      "read_only": 1
+    },
+    {
+      "fieldname": "collection_reference",
+      "label": "Collection evidence",
+      "fieldtype": "Data",
+      "read_only": 1
+    },
+    {
+      "fieldname": "miss_reason",
+      "label": "Missed-pickup reason",
+      "fieldtype": "Small Text",
+      "read_only": 1
+    },
+    {
+      "fieldname": "gross_grams",
+      "label": "Gross weight (g)",
+      "fieldtype": "Int",
+      "read_only": 1
+    },
+    {
+      "fieldname": "tare_grams",
+      "label": "Tare weight (g)",
+      "fieldtype": "Int",
+      "read_only": 1
+    },
+    {
+      "fieldname": "net_grams",
+      "label": "Net waste (g)",
+      "fieldtype": "Int",
+      "read_only": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "disposal_site",
+      "label": "Disposal site",
+      "fieldtype": "Data",
+      "read_only": 1
+    },
+    {
+      "fieldname": "disposal_reference",
+      "label": "Weigh ticket / disposal reference",
+      "fieldtype": "Data",
+      "read_only": 1
+    },
+    {
+      "fieldname": "sales_invoice",
+      "label": "Linked submitted invoice",
+      "fieldtype": "Link",
+      "options": "Sales Invoice",
+      "read_only": 1
+    }
+  ],
+  "permissions": [
+    {
+      "role": "System Manager",
+      "read": 1
+    },
+    {
+      "role": "Evolve Waste Manager",
+      "read": 1
+    },
+    {
+      "role": "Evolve Waste Operator",
+      "read": 1
+    }
+  ],
+  "autoname": "field:pickup_key",
+  "title_field": "bin",
+  "search_fields": "bin,route,status"
+}

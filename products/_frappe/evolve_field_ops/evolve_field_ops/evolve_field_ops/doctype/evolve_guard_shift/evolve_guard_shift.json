@@ -1,0 +1,142 @@
+{
+  "doctype": "DocType",
+  "name": "Evolve Guard Shift",
+  "module": "Evolve Field Ops",
+  "engine": "InnoDB",
+  "allow_rename": 0,
+  "allow_import": 0,
+  "index_web_pages_for_search": 0,
+  "track_changes": 0,
+  "sort_field": "modified",
+  "sort_order": "DESC",
+  "field_order": [
+    "post",
+    "employee",
+    "assigned_user",
+    "post_location",
+    "planned_start",
+    "planned_end",
+    "status",
+    "revision",
+    "patrol_section",
+    "checkpoint_plan",
+    "visited_checkpoints",
+    "pending_incidents",
+    "started_at",
+    "ended_at"
+  ],
+  "fields": [
+    {
+      "fieldname": "post",
+      "label": "Assigned client post",
+      "fieldtype": "Link",
+      "options": "Evolve Guard Post",
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "employee",
+      "label": "Assigned employee",
+      "fieldtype": "Link",
+      "options": "Employee",
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "assigned_user",
+      "label": "Officer account",
+      "fieldtype": "Data",
+      "read_only": 1
+    },
+    {
+      "fieldname": "post_location",
+      "label": "Assigned location",
+      "fieldtype": "Data",
+      "read_only": 1
+    },
+    {
+      "fieldname": "planned_start",
+      "label": "Scheduled start",
+      "fieldtype": "Datetime",
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "planned_end",
+      "label": "Scheduled end",
+      "fieldtype": "Datetime",
+      "reqd": 1
+    },
+    {
+      "fieldname": "status",
+      "label": "Status",
+      "fieldtype": "Select",
+      "options": "Scheduled\nActive\nCompleted\nAborted",
+      "read_only": 1,
+      "in_list_view": 1,
+      "default": "Scheduled"
+    },
+    {
+      "fieldname": "revision",
+      "label": "Revision",
+      "fieldtype": "Int",
+      "read_only": 1,
+      "default": "0"
+    },
+    {
+      "fieldname": "patrol_section",
+      "label": "Patrol plan and progress",
+      "fieldtype": "Section Break"
+    },
+    {
+      "fieldname": "checkpoint_plan",
+      "label": "Checkpoint plan (codes)",
+      "fieldtype": "Long Text",
+      "read_only": 1
+    },
+    {
+      "fieldname": "visited_checkpoints",
+      "label": "Visited checkpoints",
+      "fieldtype": "Long Text",
+      "read_only": 1
+    },
+    {
+      "fieldname": "pending_incidents",
+      "label": "Unresolved incident references",
+      "fieldtype": "Long Text",
+      "read_only": 1
+    },
+    {
+      "fieldname": "started_at",
+      "label": "Started at",
+      "fieldtype": "Datetime",
+      "read_only": 1
+    },
+    {
+      "fieldname": "ended_at",
+      "label": "Ended at",
+      "fieldtype": "Datetime",
+      "read_only": 1
+    }
+  ],
+  "permissions": [
+    {
+      "role": "System Manager",
+      "read": 1,
+      "create": 1,
+      "write": 1
+    },
+    {
+      "role": "Evolve Guard Manager",
+      "read": 1,
+      "create": 1,
+      "write": 1
+    },
+    {
+      "role": "Evolve Guard Officer",
+      "read": 1
+    }
+  ],
+  "autoname": "format:GUARD-{#####}",
+  "search_fields": "post,status"
+}

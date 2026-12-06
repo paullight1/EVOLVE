@@ -1,0 +1,74 @@
+{
+  "doctype": "DocType",
+  "name": "Evolve Guard Post",
+  "module": "Evolve Field Ops",
+  "engine": "InnoDB",
+  "allow_rename": 0,
+  "allow_import": 0,
+  "index_web_pages_for_search": 0,
+  "track_changes": 1,
+  "sort_field": "modified",
+  "sort_order": "DESC",
+  "field_order": [
+    "post_code",
+    "post_name",
+    "customer",
+    "location",
+    "enabled"
+  ],
+  "fields": [
+    {
+      "fieldname": "post_code",
+      "label": "Post code",
+      "fieldtype": "Data",
+      "reqd": 1,
+      "unique": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "post_name",
+      "label": "Post name",
+      "fieldtype": "Data",
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "customer",
+      "label": "Client",
+      "fieldtype": "Link",
+      "options": "Customer",
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "location",
+      "label": "Site location",
+      "fieldtype": "Data",
+      "reqd": 1
+    },
+    {
+      "fieldname": "enabled",
+      "label": "Active post",
+      "fieldtype": "Check",
+      "default": "1",
+      "in_list_view": 1
+    }
+  ],
+  "permissions": [
+    {
+      "role": "System Manager",
+      "read": 1,
+      "create": 1,
+      "write": 1
+    },
+    {
+      "role": "Evolve Guard Manager",
+      "read": 1,
+      "create": 1,
+      "write": 1
+    }
+  ],
+  "autoname": "field:post_code",
+  "title_field": "post_name",
+  "search_fields": "post_code,location"
+}

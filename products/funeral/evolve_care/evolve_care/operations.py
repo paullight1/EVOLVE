@@ -1,5 +1,7 @@
 """Permission-checked, transactional custody actions and append-only event records."""
 
+import re
+
 import frappe
 from frappe.utils import get_datetime, now_datetime
 
@@ -72,7 +74,9 @@ def perform_action(case_name, action, reference, expected_revision, bay=None,
         frappe.throw("Invalid case identifier.")
     # Revision is required even for non-status actions: a stale UI or repeat
     # submission cannot silently replace a newer authorization or schedule.
-    if isinstance(expected_revision, bool) or not str(expected_revision).isdigit():
+    if isinstance(expected_revision, bool) or not re.fullmatch(r"[0-9]{1,10}", str(expected_revision)):
+        frappe.throw("A valid case revision is required.")
+    if int(expected_revision) >= 2147483647:
         frappe.throw("A valid case revision is required.")
     frappe.db.savepoint("evolve_care_transition")
     try:

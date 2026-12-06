@@ -52,4 +52,6 @@ this audit trail is application-append-only, not cryptographically immutable.
 
 Offline unit tests: python3 -m unittest discover -s products/funeral/tests -v.
 The pure transition and storage rules, schema permissions and profile wiring
-are checked; they do not prove actual framework permission or locking behavior.
+are checked. Adapter tests simulate permissions, row-lock ordering, stale
+revisions, audit insertion failure and rollback. They do not prove actual
+framework permission or locking behavior.

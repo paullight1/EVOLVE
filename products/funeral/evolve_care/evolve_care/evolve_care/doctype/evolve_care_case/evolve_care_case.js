@@ -1,6 +1,11 @@
 frappe.ui.form.on("Evolve Care Case", {
     refresh(frm) {
-        if (frm.is_new()) return;
+        if (frm.is_new()) {
+            const profile = frappe.boot.evolve_branding?.id;
+            frm.toggle_display("service_section", profile === "funeral");
+            frm.toggle_display("current_bay", profile === "mortuary");
+            return;
+        }
         frm.disable_save();
         ["case_reference", "deceased_name", "contact_name", "contact_phone"].forEach(
             field => frm.set_df_property(field, "read_only", 1)

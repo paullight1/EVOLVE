@@ -6,6 +6,12 @@ from evolve_care.policy import RuleViolation, reference_text
 
 
 class EvolveCareBay(Document):
+    def before_naming(self):
+        try:
+            self.bay_code = reference_text(self.bay_code, "Storage bay code")
+        except RuleViolation as exc:
+            frappe.throw(str(exc))
+
     def validate(self):
         if site_profile() != "mortuary" or not roles():
             frappe.throw("Only mortuary supervisors may configure storage.", frappe.PermissionError)

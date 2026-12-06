@@ -84,6 +84,7 @@ jobs:
           node --check products/retail/evolve_retail/evolve_retail/evolve_retail/page/evolve_retail_operations/evolve_retail_operations.js
       - name: Check Evolve Funeral and Mortuary operations
         run: |
+          python3 -m compileall -q products/funeral/evolve_care/evolve_care
           python3 -m unittest discover -s products/funeral/tests -v
           node --check products/funeral/evolve_care/evolve_care/evolve_care/doctype/evolve_care_case/evolve_care_case.js
           node --check products/funeral/evolve_care/evolve_care/evolve_care/doctype/evolve_care_case/evolve_care_case_list.js

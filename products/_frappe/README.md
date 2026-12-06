@@ -86,6 +86,16 @@ name is not its Python package name. Reapply/review the recorded patch set when
 updating upstream. Do not let `bench update` replace these vendored apps blindly;
 source updates are controlled in this monorepo and deployed deliberately.
 
+## Funeral and Mortuary operations
+
+The original `evolve_care` app under `products/funeral/evolve_care` is shared
+by the Funeral and Mortuary profiles. Set `evolve_profile` before installing
+it, and install it after ERPNext and before branding. The app adds protected
+case intake, custody events, supervisor authorization/hold/release, storage
+occupancy and transfer for Mortuary, and service scheduling for Funeral.
+See [care operations and acceptance](../../docs/CARE_OPERATIONS_ACCEPTANCE.md).
+It has not been qualified in a running Frappe site by this change.
+
 ## Property scope
 
 `products/property/evolve_property` is original Evolve scaffolding for property

@@ -1,0 +1,19 @@
+[project]
+name = "evolve_care"
+version = "0.1.0"
+description = "Evolve Funeral and Mortuary case operations"
+authors = [{name = "Evolve"}]
+requires-python = ">=3.14"
+readme = "README.md"
+license = {text = "MIT"}
+
+[build-system]
+requires = ["flit_core>=3.4,<4"]
+build-backend = "flit_core.buildapi"
+
+[tool.bench.frappe-dependencies]
+frappe = ">=16.60.0,<17.0.0"
+erpnext = ">=16.50.0,<17.0.0"
+
+[tool.flit.sdist]
+include = ["evolve_care/**", "README.md", "LICENSE"]

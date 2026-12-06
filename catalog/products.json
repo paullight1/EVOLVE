@@ -538,7 +538,7 @@
         "frappe",
         "erpnext"
       ],
-      "description": "Customer, supplier, service item, quotation and invoice foundation for funeral businesses.",
+      "description": "ERPNext billing foundation plus case intake, authorization, holds, custody history, funeral service scheduling and completion.",
       "branding": {
         "display_name": "Evolve Funeral",
         "tokens": "branding/tokens.json",
@@ -546,7 +546,9 @@
       },
       "deployment_status": "not_deployed_by_this_change",
       "profile": "products/funeral/profile.json",
-      "scope_note": "foundation only; no complete funeral-management upstream identified. A dedicated deceased-person case record, next-of-kin authorization, service scheduling and chain of custody must be implemented."
+      "scope_note": "First-party Evolve Care case operations extension added; live installation, permission/concurrency testing and operational/legal acceptance pending.",
+      "operations_extension": "products/funeral/evolve_care",
+      "acceptance_document": "docs/CARE_OPERATIONS_ACCEPTANCE.md"
     },
     {
       "priority": 157,
@@ -560,7 +562,7 @@
         "frappe",
         "erpnext"
       ],
-      "description": "Inventory, location, service billing and role-permission foundation.",
+      "description": "ERPNext billing foundation plus case intake, refrigeration bay occupancy, transfer, holds, supervised release and custody history.",
       "branding": {
         "display_name": "Evolve Mortuary",
         "tokens": "branding/tokens.json",
@@ -568,7 +570,9 @@
       },
       "deployment_status": "not_deployed_by_this_change",
       "profile": "products/mortuary/profile.json",
-      "scope_note": "foundation only; mortuary operational and clinical workflows not implemented. Body identity, admissions/releases, refrigeration occupancy, medico-legal holds and auditable chain of custody must be implemented and validated."
+      "scope_note": "First-party Evolve Care case operations extension added; live installation, permission/concurrency testing and operational/legal acceptance pending.",
+      "operations_extension": "products/funeral/evolve_care",
+      "acceptance_document": "docs/CARE_OPERATIONS_ACCEPTANCE.md"
     },
     {
       "priority": 158,
@@ -1030,7 +1034,7 @@
         "erpnext",
         "digitax"
       ],
-      "description": "ERPNext invoicing with Navari\u2019s Nigeria DigiTax integration and NRS settings.",
+      "description": "ERPNext invoicing with Navari’s Nigeria DigiTax integration and NRS settings.",
       "branding": {
         "display_name": "Evolve Invoice",
         "tokens": "branding/tokens.json",
@@ -1038,7 +1042,7 @@
       },
       "deployment_status": "not_deployed_by_this_change",
       "profile": "products/invoice/profile.json",
-      "scope_note": "source-imported; provider onboarding and compliance acceptance pending. Requires the business\u2019s provider agreement, credentials, tax identity, sandbox validation and reconciliation. Source import does not confer tax certification."
+      "scope_note": "source-imported; provider onboarding and compliance acceptance pending. Requires the business’s provider agreement, credentials, tax identity, sandbox validation and reconciliation. Source import does not confer tax certification."
     },
     {
       "priority": 180,

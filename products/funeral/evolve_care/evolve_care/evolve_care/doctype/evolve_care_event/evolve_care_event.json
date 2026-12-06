@@ -1,0 +1,134 @@
+{
+  "doctype": "DocType",
+  "name": "Evolve Care Event",
+  "module": "Evolve Care",
+  "engine": "InnoDB",
+  "allow_rename": 0,
+  "allow_import": 0,
+  "track_changes": 0,
+  "sort_field": "event_at",
+  "sort_order": "DESC",
+  "field_order": [
+    "event_key",
+    "care_case",
+    "revision",
+    "action",
+    "event_at",
+    "actor",
+    "from_status",
+    "to_status",
+    "from_bay",
+    "to_bay",
+    "reference",
+    "service_at",
+    "service_location"
+  ],
+  "fields": [
+    {
+      "fieldname": "event_key",
+      "label": "Event key",
+      "fieldtype": "Data",
+      "reqd": 1,
+      "read_only": 1,
+      "unique": 1
+    },
+    {
+      "fieldname": "care_case",
+      "label": "Case",
+      "fieldtype": "Link",
+      "options": "Evolve Care Case",
+      "reqd": 1,
+      "read_only": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "revision",
+      "label": "Case revision",
+      "fieldtype": "Int",
+      "read_only": 1
+    },
+    {
+      "fieldname": "action",
+      "label": "Action",
+      "fieldtype": "Data",
+      "reqd": 1,
+      "read_only": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "event_at",
+      "label": "Recorded at",
+      "fieldtype": "Datetime",
+      "reqd": 1,
+      "read_only": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "actor",
+      "label": "Recorded by",
+      "fieldtype": "Data",
+      "reqd": 1,
+      "read_only": 1
+    },
+    {
+      "fieldname": "from_status",
+      "label": "Previous status",
+      "fieldtype": "Data",
+      "read_only": 1
+    },
+    {
+      "fieldname": "to_status",
+      "label": "Resulting status",
+      "fieldtype": "Data",
+      "read_only": 1
+    },
+    {
+      "fieldname": "from_bay",
+      "label": "Previous bay",
+      "fieldtype": "Link",
+      "options": "Evolve Care Bay",
+      "read_only": 1
+    },
+    {
+      "fieldname": "to_bay",
+      "label": "Resulting bay",
+      "fieldtype": "Link",
+      "options": "Evolve Care Bay",
+      "read_only": 1
+    },
+    {
+      "fieldname": "reference",
+      "label": "Evidence reference",
+      "fieldtype": "Data",
+      "reqd": 1,
+      "read_only": 1
+    },
+    {
+      "fieldname": "service_at",
+      "label": "Scheduled service",
+      "fieldtype": "Datetime",
+      "read_only": 1
+    },
+    {
+      "fieldname": "service_location",
+      "label": "Service location",
+      "fieldtype": "Data",
+      "read_only": 1
+    }
+  ],
+  "permissions": [
+    {
+      "role": "System Manager",
+      "read": 1
+    },
+    {
+      "role": "Evolve Care Operator",
+      "read": 1
+    },
+    {
+      "role": "Evolve Care Supervisor",
+      "read": 1
+    }
+  ],
+  "autoname": "field:event_key"
+}

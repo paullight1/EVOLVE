@@ -4,7 +4,7 @@ Category **156**. Product ID: **evolvefuneral**.
 
 Customer, supplier, service item, quotation and invoice foundation for funeral businesses.
 
-**Scope:** foundation only; no complete funeral-management upstream identified. A dedicated deceased-person case record, next-of-kin authorization, service scheduling and chain of custody must be implemented.
+**Scope:** first-party Evolve Care case operations module added; full live acceptance is pending. See [the acceptance checklist](../../docs/CARE_OPERATIONS_ACCEPTANCE.md).
 
 ## Source and branding
 
@@ -29,6 +29,7 @@ bench build
 bench new-site funeral.example
 bench --site funeral.example set-config evolve_profile funeral
 bench --site funeral.example install-app erpnext
+bench --site funeral.example install-app evolve_care
 bench --site funeral.example install-app evolve_branding
 bench --site funeral.example execute evolve_branding.install.apply_branding
 bench --site funeral.example clear-cache
@@ -36,8 +37,8 @@ bench --site funeral.example clear-cache
 
 Use your actual hostname in place of the example. Configure Nigeria, NGN and Africa/Lagos in the site/company setup, then configure customer-specific taxes, permissions, units and payment reconciliation. No customers, default passwords, production credentials or live transactions are created by the import.
 
-## Acceptance before deployment
+## Operations and acceptance before deployment
 
-A dedicated deceased-person case record, next-of-kin authorization, service scheduling and chain of custody must be implemented.
+Open `/app/evolve-care-case`. Assign the Evolve Care Operator or Evolve Care Supervisor role to appropriate staff. Use separate sites for separate organizations. See [the case operations guide](../../docs/CARE_OPERATIONS_ACCEPTANCE.md) for workflow rules, remaining gaps and the mandatory live acceptance checklist.
 
-The import was checked for source completeness, retained licence hashes, profile/branding wiring and syntax. A running Bench, database migrations, end-to-end workflows and production acceptance were not executed in this import environment.
+The extension introduces case registration, supervised authorization and holds, release, and append-only application custody events. Mortuary adds storage admission and transfer; Funeral adds scheduling and service completion. Payment processing, clinical and legal acceptance and full Bench runtime tests are not completed by this change.

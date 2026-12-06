@@ -150,21 +150,23 @@
     "name": "Evolve Funeral",
     "apps": [
       "erpnext",
+      "evolve_care",
       "evolve_branding"
     ],
-    "home": "/app/customer",
-    "acceptance": "A dedicated deceased-person case record, next-of-kin authorization, service scheduling and chain of custody must be implemented.",
-    "readiness": "foundation only; no complete funeral-management upstream identified"
+    "home": "/app/evolve-care-case",
+    "acceptance": "Case lifecycle, authorization, hold/release, event integrity, role permissions and concurrent storage behavior (mortuary) or scheduling (funeral) require runtime acceptance.",
+    "readiness": "First-party case operations extension added; live database-backed acceptance pending."
   },
   "mortuary": {
     "name": "Evolve Mortuary",
     "apps": [
       "erpnext",
+      "evolve_care",
       "evolve_branding"
     ],
-    "home": "/app/stock",
-    "acceptance": "Body identity, admissions/releases, refrigeration occupancy, medico-legal holds and auditable chain of custody must be implemented and validated.",
-    "readiness": "foundation only; mortuary operational and clinical workflows not implemented"
+    "home": "/app/evolve-care-case",
+    "acceptance": "Case lifecycle, authorization, hold/release, event integrity, role permissions and concurrent storage behavior (mortuary) or scheduling (funeral) require runtime acceptance.",
+    "readiness": "First-party case operations extension added; live database-backed acceptance pending."
   },
   "water": {
     "name": "Evolve Water",
@@ -247,7 +249,7 @@
       "evolve_branding"
     ],
     "home": "/app/nrs-settings",
-    "acceptance": "Requires the business\u2019s provider agreement, credentials, tax identity, sandbox validation and reconciliation. Source import does not confer tax certification.",
+    "acceptance": "Requires the business’s provider agreement, credentials, tax identity, sandbox validation and reconciliation. Source import does not confer tax certification.",
     "readiness": "source-imported; provider onboarding and compliance acceptance pending"
   },
   "trade": {

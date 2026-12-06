@@ -75,7 +75,9 @@ final class BatchRepository {
       ->condition('id', $after, '>')->orderBy('id')->range(0, 50);
     $visible = [];
     $cursor = NULL;
+    $scanned = 0;
     foreach ($query->execute() as $row) {
+      $scanned++;
       $row = (array) $row;
       $cursor = (int) $row['id'];
       try {
@@ -87,14 +89,19 @@ final class BatchRepository {
         // Do not expose inaccessible batch identities or names.
       }
     }
-    return ['rows' => $visible, 'cursor' => $cursor];
+    return ['rows' => $visible, 'cursor' => $scanned === 50 ? $cursor : NULL];
   }
 
   public function events(int $id, int $before = 2147483647): array {
     $this->get($id);
-    return $this->database->select('evolve_aqua_event', 'e')->fields('e')
+    $query = $this->database->select('evolve_aqua_event', 'e')->fields('e')
       ->condition('batch_id', $id)->condition('revision', $before, '<')
-      ->orderBy('revision', 'DESC')->range(0, 100)->execute()->fetchAllAssoc('revision', \PDO::FETCH_ASSOC);
+      ->orderBy('revision', 'DESC')->range(0, 100);
+    $rows = [];
+    foreach ($query->execute() as $row) {
+      $rows[] = (array) $row;
+    }
+    return $rows;
   }
 
   private function event(int $id, int $revision, string $action, string $reference, array $payload, int $now): void {
@@ -125,13 +132,13 @@ final class BatchRepository {
         'initial_biomass_g' => $state['initial_biomass_g'],
         'limits' => json_decode($state['limits_json'], TRUE, 512, JSON_THROW_ON_ERROR),
       ], $now);
-      unset($transaction);
-      return $id;
     }
     catch (\Throwable $e) {
       $transaction->rollBack();
       throw $e;
     }
+    unset($transaction);
+    return $id;
   }
 
   public function record(int $id, int $expected, string $action, array $input): void {
@@ -156,12 +163,12 @@ final class BatchRepository {
         throw new \DomainException('Batch changed. Reload before recording another operation.');
       }
       $this->event($id, $patch['revision'], $action, $ref, $result['event'], $now);
-      unset($transaction);
     }
     catch (\Throwable $e) {
       $transaction->rollBack();
       throw $e;
     }
+    unset($transaction);
   }
 
 }

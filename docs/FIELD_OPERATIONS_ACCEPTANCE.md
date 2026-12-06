@@ -79,6 +79,8 @@ is exposed by the module.
 ## Automated coverage and gate
 
 Run Python domain/adapter tests and PHP domain tests plus syntax checks through
-the Field Operations CI workflow. The adapter tests are simulated and pure
+the Field Operations CI workflow. PHP repository tests also simulate asset access, a
+compare-and-swap conflict, unique batch identity and transaction rollback.
+The adapter tests are simulated and pure
 ledger tests are framework-independent. They are not substitutes for actual
 Frappe or Drupal database, security, installation and browser acceptance.

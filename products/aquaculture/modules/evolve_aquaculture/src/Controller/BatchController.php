@@ -19,7 +19,7 @@ use Symfony\Component\HttpFoundation\Request;
  */
 final class BatchController extends ControllerBase {
 
-  public function __construct(private readonly BatchRepository $repository) {}
+  public function __construct(protected BatchRepository $repository) {}
 
   public static function create(ContainerInterface $container) {
     return new static($container->get('evolve_aquaculture.repository'));

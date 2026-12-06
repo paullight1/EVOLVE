@@ -18,7 +18,7 @@ use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
  */
 final class OperationForm extends FormBase {
 
-  public function __construct(private readonly BatchRepository $repository) {}
+  public function __construct(protected BatchRepository $repository) {}
 
   public static function create(ContainerInterface $container) {
     return new static($container->get('evolve_aquaculture.repository'));

@@ -45,6 +45,7 @@ jobs:
           php -v
           find products/aquaculture/modules/evolve_aquaculture -type f \( -name '*.php' -o -name '*.install' \) -print0 | xargs -0 -r -n1 php -l
           php products/aquaculture/tests/ledger_test.php
+          php products/aquaculture/tests/repository_test.php
       - name: Parse Drupal module metadata
         run: |
           python3 -m pip install PyYAML==6.0.3

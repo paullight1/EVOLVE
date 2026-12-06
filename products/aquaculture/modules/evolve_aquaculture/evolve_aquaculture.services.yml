@@ -1,0 +1,4 @@
+services:
+  evolve_aquaculture.repository:
+    class: Drupal\evolve_aquaculture\BatchRepository
+    arguments: ['@database', '@entity_type.manager', '@current_user', '@datetime.time']

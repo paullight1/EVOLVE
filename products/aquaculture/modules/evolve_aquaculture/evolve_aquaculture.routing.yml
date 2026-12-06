@@ -1,0 +1,38 @@
+evolve_aquaculture.batches:
+  path: '/evolve/aquaculture'
+  defaults:
+    _controller: '\Drupal\evolve_aquaculture\Controller\BatchController::listing'
+    _title: 'Evolve Aquaculture'
+  requirements:
+    _permission: 'view evolve aquaculture'
+  options:
+    _admin_route: true
+evolve_aquaculture.add:
+  path: '/evolve/aquaculture/add'
+  defaults:
+    _form: '\Drupal\evolve_aquaculture\Form\BatchForm'
+    _title: 'Register fish batch'
+  requirements:
+    _permission: 'view evolve aquaculture,administer evolve aquaculture'
+  options:
+    _admin_route: true
+evolve_aquaculture.detail:
+  path: '/evolve/aquaculture/{batch}'
+  defaults:
+    _controller: '\Drupal\evolve_aquaculture\Controller\BatchController::detail'
+    _title: 'Fish batch'
+  requirements:
+    _permission: 'view evolve aquaculture'
+    batch: '\d+'
+  options:
+    _admin_route: true
+evolve_aquaculture.record:
+  path: '/evolve/aquaculture/{batch}/record'
+  defaults:
+    _form: '\Drupal\evolve_aquaculture\Form\OperationForm'
+    _title: 'Record batch operation'
+  requirements:
+    _permission: 'view evolve aquaculture,record evolve aquaculture'
+    batch: '\d+'
+  options:
+    _admin_route: true

@@ -25,6 +25,7 @@ SOURCES = {
     "evolve_branding": "products/_frappe/evolve_branding",
     "evolve_property": "products/property/evolve_property",
     "evolve_retail": "products/retail/evolve_retail",
+    "evolve_care": "products/funeral/evolve_care",
 }
 
 

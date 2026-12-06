@@ -53,6 +53,7 @@ def extend_bootinfo(bootinfo):
         "healthcare": "Evolve Hospital",
         "evolve_branding": "Evolve",
         "evolve_property": "Evolve Property",
+        "evolve_care": brand["name"] if brand["id"] in ("funeral", "mortuary") else "Evolve Care",
     }
     # v16 app rail uses app_data; compatible clients may wrap apps_data in apps.
     for collection in ("app_data", "apps_data"):

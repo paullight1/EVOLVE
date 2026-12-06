@@ -1,0 +1,154 @@
+{
+  "doctype": "DocType",
+  "name": "Evolve Care Case",
+  "module": "Evolve Care",
+  "engine": "InnoDB",
+  "allow_rename": 0,
+  "allow_import": 0,
+  "track_changes": 1,
+  "sort_field": "modified",
+  "sort_order": "DESC",
+  "field_order": [
+    "identity_section",
+    "case_reference",
+    "deceased_name",
+    "contact_name",
+    "contact_phone",
+    "custody_section",
+    "profile",
+    "status",
+    "current_bay",
+    "hold_reference",
+    "authorization_reference",
+    "release_reference",
+    "service_section",
+    "service_at",
+    "service_location",
+    "revision"
+  ],
+  "fields": [
+    {
+      "fieldname": "identity_section",
+      "label": "Case identity",
+      "fieldtype": "Section Break"
+    },
+    {
+      "fieldname": "case_reference",
+      "label": "External case reference",
+      "fieldtype": "Data",
+      "reqd": 1,
+      "in_list_view": 1,
+      "unique": 1
+    },
+    {
+      "fieldname": "deceased_name",
+      "label": "Deceased person's name",
+      "fieldtype": "Data",
+      "reqd": 1
+    },
+    {
+      "fieldname": "contact_name",
+      "label": "Authorized contact name",
+      "fieldtype": "Data",
+      "reqd": 1
+    },
+    {
+      "fieldname": "contact_phone",
+      "label": "Contact phone",
+      "fieldtype": "Data"
+    },
+    {
+      "fieldname": "custody_section",
+      "label": "Custody and authorization",
+      "fieldtype": "Section Break"
+    },
+    {
+      "fieldname": "profile",
+      "label": "Product profile",
+      "fieldtype": "Select",
+      "options": "funeral\nmortuary",
+      "read_only": 1
+    },
+    {
+      "fieldname": "status",
+      "label": "Status",
+      "fieldtype": "Select",
+      "options": "Registered\nIn Custody\nReleased\nCompleted",
+      "default": "Registered",
+      "read_only": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "current_bay",
+      "label": "Current storage bay",
+      "fieldtype": "Link",
+      "options": "Evolve Care Bay",
+      "read_only": 1
+    },
+    {
+      "fieldname": "hold_reference",
+      "label": "Active hold reference",
+      "fieldtype": "Data",
+      "read_only": 1
+    },
+    {
+      "fieldname": "authorization_reference",
+      "label": "Release authorization reference",
+      "fieldtype": "Data",
+      "read_only": 1
+    },
+    {
+      "fieldname": "release_reference",
+      "label": "Release/handoff reference",
+      "fieldtype": "Data",
+      "read_only": 1
+    },
+    {
+      "fieldname": "service_section",
+      "label": "Funeral service",
+      "fieldtype": "Section Break"
+    },
+    {
+      "fieldname": "service_at",
+      "label": "Scheduled service",
+      "fieldtype": "Datetime",
+      "read_only": 1
+    },
+    {
+      "fieldname": "service_location",
+      "label": "Service location",
+      "fieldtype": "Data",
+      "read_only": 1
+    },
+    {
+      "fieldname": "revision",
+      "label": "Revision",
+      "fieldtype": "Int",
+      "default": "0",
+      "read_only": 1
+    }
+  ],
+  "permissions": [
+    {
+      "role": "System Manager",
+      "read": 1,
+      "create": 1,
+      "write": 1
+    },
+    {
+      "role": "Evolve Care Operator",
+      "read": 1,
+      "create": 1,
+      "write": 1
+    },
+    {
+      "role": "Evolve Care Supervisor",
+      "read": 1,
+      "create": 1,
+      "write": 1
+    }
+  ],
+  "autoname": "format:CARE-{#####}",
+  "title_field": "case_reference",
+  "search_fields": "case_reference,status"
+}

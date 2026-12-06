@@ -7,15 +7,17 @@
   "foundation": "frappe-v16",
   "applications": [
     "erpnext",
+    "evolve_care",
     "evolve_branding"
   ],
   "source_paths": [
     "foundations/frappe/frappe",
     "foundations/frappe/erpnext",
+    "products/funeral/evolve_care",
     "products/_frappe/evolve_branding"
   ],
   "branding_app": "evolve_branding",
-  "entry_path": "/app/stock",
-  "readiness": "foundation only; mortuary operational and clinical workflows not implemented",
-  "acceptance_gate": "Body identity, admissions/releases, refrigeration occupancy, medico-legal holds and auditable chain of custody must be implemented and validated."
+  "entry_path": "/app/evolve-care-case",
+  "readiness": "First-party case operations extension added; live database-backed acceptance pending.",
+  "acceptance_gate": "Case lifecycle, authorization, hold/release, event integrity, role permissions and concurrent storage behavior (mortuary) or scheduling (funeral) require runtime acceptance."
 }

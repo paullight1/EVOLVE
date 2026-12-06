@@ -1,0 +1,69 @@
+{
+  "doctype": "DocType",
+  "name": "Evolve Care Bay",
+  "module": "Evolve Care",
+  "engine": "InnoDB",
+  "allow_rename": 0,
+  "allow_import": 0,
+  "track_changes": 1,
+  "sort_field": "modified",
+  "sort_order": "DESC",
+  "field_order": [
+    "bay_code",
+    "location",
+    "enabled",
+    "occupied_case"
+  ],
+  "fields": [
+    {
+      "fieldname": "bay_code",
+      "label": "Storage bay code",
+      "fieldtype": "Data",
+      "reqd": 1,
+      "in_list_view": 1,
+      "unique": 1
+    },
+    {
+      "fieldname": "location",
+      "label": "Storage room / location",
+      "fieldtype": "Data",
+      "reqd": 1
+    },
+    {
+      "fieldname": "enabled",
+      "label": "Available for admissions",
+      "fieldtype": "Check",
+      "default": "1",
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "occupied_case",
+      "label": "Occupied by case",
+      "fieldtype": "Link",
+      "options": "Evolve Care Case",
+      "read_only": 1,
+      "in_list_view": 1
+    }
+  ],
+  "permissions": [
+    {
+      "role": "System Manager",
+      "read": 1,
+      "create": 1,
+      "write": 1
+    },
+    {
+      "role": "Evolve Care Operator",
+      "read": 1
+    },
+    {
+      "role": "Evolve Care Supervisor",
+      "read": 1,
+      "create": 1,
+      "write": 1
+    }
+  ],
+  "autoname": "field:bay_code",
+  "title_field": "bay_code",
+  "search_fields": "bay_code,location"
+}

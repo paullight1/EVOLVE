@@ -1,0 +1,6 @@
+evolve_aquaculture.batches:
+  title: 'Aquaculture operations'
+  description: 'Fish batches, water quality, feed and harvest.'
+  route_name: evolve_aquaculture.batches
+  parent: system.admin_content
+  weight: 25

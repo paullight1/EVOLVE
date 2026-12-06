@@ -8,16 +8,18 @@
   "applications": [
     "erpnext",
     "hrms",
+    "evolve_field_ops",
     "evolve_branding"
   ],
   "source_paths": [
     "foundations/frappe/frappe",
     "foundations/frappe/erpnext",
     "foundations/frappe/hrms",
+    "products/_frappe/evolve_field_ops",
     "products/_frappe/evolve_branding"
   ],
   "branding_app": "evolve_branding",
-  "entry_path": "/app/shift-assignment",
-  "readiness": "foundation only; dedicated guard dispatch and patrol workflows not implemented",
-  "acceptance_gate": "Guard posts, client-site rosters, patrol checkpoints, incident escalation and proof-of-patrol remain development work."
+  "entry_path": "/app/evolve-guard-shift",
+  "readiness": "First-party guard patrol extension added; live database-backed acceptance pending.",
+  "acceptance_gate": "Verify employee-linked officers, overlapping shift rejection, officer access isolation, checkpoint evidence, incident management and role permissions."
 }

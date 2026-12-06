@@ -1,0 +1,59 @@
+name: Verify Evolve Waste, Guard and Aquaculture
+
+on:
+  pull_request:
+    paths:
+      - 'products/_frappe/evolve_field_ops/**'
+      - 'products/_frappe/attach_apps.py'
+      - 'products/_frappe/evolve_branding/**'
+      - 'products/waste/**'
+      - 'products/guard/**'
+      - 'products/aquaculture/**'
+      - 'docs/FIELD_OPERATIONS_ACCEPTANCE.md'
+      - '.github/workflows/evolve-field-operations.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  domain-and-adapter-contracts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            products/_frappe
+            products/waste
+            products/guard
+            products/aquaculture
+            docs/FIELD_OPERATIONS_ACCEPTANCE.md
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Waste and Guard policy and adapter tests
+        run: |
+          python3 -m compileall -q products/_frappe/evolve_field_ops/evolve_field_ops
+          python3 -m unittest discover -s products/_frappe/evolve_field_ops/tests -v
+          find products/_frappe/evolve_field_ops -type f -name '*.js' -print0 | xargs -0 -r -n1 node --check
+      - name: Aquaculture PHP and ledger checks
+        run: |
+          php -v
+          find products/aquaculture/modules/evolve_aquaculture -type f \( -name '*.php' -o -name '*.install' \) -print0 | xargs -0 -r -n1 php -l
+          php products/aquaculture/tests/ledger_test.php
+          php products/aquaculture/tests/repository_test.php
+      - name: Parse Drupal module metadata
+        run: |
+          python3 -m pip install PyYAML==6.0.3
+          python3 - <<'PY'
+          from pathlib import Path
+          import yaml
+          root = Path("products/aquaculture/modules/evolve_aquaculture")
+          for file in root.glob("*.yml"):
+              assert isinstance(yaml.safe_load(file.read_text()), dict), file
+              print("Valid YAML:", file.name)
+          PY

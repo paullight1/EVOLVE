@@ -23,6 +23,7 @@ SOURCES = {
     "education": "foundations/frappe/education",
     "healthcare": "foundations/frappe/marley",
     "evolve_branding": "products/_frappe/evolve_branding",
+    "evolve_field_ops": "products/_frappe/evolve_field_ops",
     "evolve_property": "products/property/evolve_property",
     "evolve_retail": "products/retail/evolve_retail",
 }

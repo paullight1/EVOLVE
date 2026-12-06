@@ -4,7 +4,7 @@ Category **155**. Product ID: **evolvewaste**.
 
 Customer billing and collection receivables with the existing Fleetbase dispatch foundation.
 
-**Scope:** foundation only; dedicated waste collection workflows not implemented. Recurring waste routes, bin inventory, missed-pickup handling, weighing, disposal-site reconciliation and a connected billing/dispatch adapter remain development work.
+**Scope:** first-party operational workflows added. Live deployment and database-backed acceptance are outstanding. See [field operations acceptance](../../docs/FIELD_OPERATIONS_ACCEPTANCE.md).
 
 ## Source and branding
 
@@ -29,6 +29,7 @@ bench build
 bench new-site waste.example
 bench --site waste.example set-config evolve_profile waste
 bench --site waste.example install-app erpnext
+bench --site waste.example install-app evolve_field_ops
 bench --site waste.example install-app evolve_branding
 bench --site waste.example execute evolve_branding.install.apply_branding
 bench --site waste.example clear-cache
@@ -36,12 +37,29 @@ bench --site waste.example clear-cache
 
 Use your actual hostname in place of the example. Configure Nigeria, NGN and Africa/Lagos in the site/company setup, then configure customer-specific taxes, permissions, units and payment reconciliation. No customers, default passwords, production credentials or live transactions are created by the import.
 
+## Collection operations
+
+Open `/app/evolve-waste-route`. Assign **Evolve Waste Manager** to route
+administrators and **Evolve Waste Operator** to collection staff. Managers
+also need appropriate ERPNext Customer and Sales Invoice read access.
+
+1. Register a route, service weekday and active customer bins.
+2. Generate a date-specific collection day. Each active bin gets at most
+   one pickup for the date; repeated generation is idempotent.
+3. Operators record collection or missed-pickup evidence. A manager may
+   reopen a missed pickup without creating another occurrence.
+4. Record disposal site, gross and tare weight in whole grams, and weigh
+   ticket reference. The server calculates net weight.
+5. A manager may link an existing submitted, non-return Sales Invoice for
+   that customer, or record an external dispatch reference before collection.
+
+Open the pickup record's Collection history for actor, timestamp and revision.
+The schedule is generated explicitly (no automated scheduler). Retry keeps the
+original occurrence date. Weight is per recorded pickup; do not duplicate a
+truck-level weigh ticket across multiple bins. Fleetbase remains available
+under Evolve Delivery, but dispatch synchronization and automated billing are
+not implemented. Invoice links are not line-level or payment reconciliation.
+
 ## Acceptance before deployment
 
-Recurring waste routes, bin inventory, missed-pickup handling, weighing, disposal-site reconciliation and a connected billing/dispatch adapter remain development work.
-
-The import was checked for source completeness, retained licence hashes, profile/branding wiring and syntax. A running Bench, database migrations, end-to-end workflows and production acceptance were not executed in this import environment.
-
-## Dispatch foundation
-
-The complete Fleetbase API, console, Fleet-Ops, Customer Portal and Navigator source already lives under [Evolve Delivery](../delivery/README.md). Use a separate instance/organization for waste operations. Its admin Branding settings can use **Evolve Waste** and `branding/logo.svg`; retain upstream legal attribution. This import does not silently convert the existing Delivery instance or claim to connect ERP billing to Fleetbase. The application-specific route, bin and weighing adapter is outstanding.
+See [the mandatory live acceptance checklist](../../docs/FIELD_OPERATIONS_ACCEPTANCE.md). Offline policy and mocked adapter tests do not prove Frappe permissions, locking or concurrency. No production environment or customer data was provisioned.

@@ -1,0 +1,10 @@
+name: Evolve Aquaculture Operations
+type: module
+description: Fish batch, feeding, mortality, water quality and harvest records linked to farmOS assets.
+package: Evolve
+core_version_requirement: ^10
+dependencies:
+  - farm:asset
+  - farm:farm_water
+  - farm:farm_animal
+  - evolve_farm_brand:evolve_farm_brand

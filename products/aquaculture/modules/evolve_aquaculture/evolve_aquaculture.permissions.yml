@@ -1,0 +1,8 @@
+view evolve aquaculture:
+  title: 'View Evolve Aquaculture batches and events'
+record evolve aquaculture:
+  title: 'Record Evolve Aquaculture batch operations'
+  restrict access: true
+administer evolve aquaculture:
+  title: 'Register Evolve Aquaculture batches and limits'
+  restrict access: true

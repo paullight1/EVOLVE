@@ -29,6 +29,13 @@ final class BatchController extends ControllerBase {
     return ['#plain_text' => (string) $value];
   }
 
+  private function tableRows(array $rows): array {
+    return array_map(fn($row) => array_map(
+      fn($cell) => isset($cell['#plain_text']) ? ['data' => $cell] : $cell,
+      $row
+    ), $rows);
+  }
+
   private function routeLink(string $label, string $route, array $params = [], array $query = []): array {
     return Link::fromTextAndUrl($label, Url::fromRoute($route, $params, ['query' => $query]))->toRenderable();
   }
@@ -67,7 +74,7 @@ final class BatchController extends ControllerBase {
     $build['table'] = [
       '#type' => 'table',
       '#header' => ['Batch', 'Species', 'Status', 'Live fish', 'Estimated biomass (kg)', 'Latest water check'],
-      '#rows' => $rows, '#empty' => $this->t('No accessible batches on this page.'),
+      '#rows' => $this->tableRows($rows), '#empty' => $this->t('No accessible batches on this page.'),
     ];
     if ($page['cursor'] !== NULL) {
       $build['next'] = $this->routeLink('Next page', 'evolve_aquaculture.batches', [], ['after' => $page['cursor']]);
@@ -138,7 +145,7 @@ final class BatchController extends ControllerBase {
     foreach ($summary as $label => $value) {
       $rows[] = [$this->plain($label), $this->plain($value)];
     }
-    $build['summary'] = ['#type' => 'table', '#header' => ['Metric', 'Value'], '#rows' => $rows];
+    $build['summary'] = ['#type' => 'table', '#header' => ['Metric', 'Value'], '#rows' => $this->tableRows($rows)];
     $build['note'] = ['#markup' => $this->t('Biomass and FCR are estimates based on samples and recorded removals. Recorded values are not accounting postings or verified payments.')];
     $flags = json_decode($row['water_flags_json'], TRUE, 512, JSON_THROW_ON_ERROR);
     $build['water'] = [
@@ -162,7 +169,7 @@ final class BatchController extends ControllerBase {
     $build['history'] = [
       '#type' => 'table', '#caption' => $this->t('Batch event history'),
       '#header' => ['Recorded at', 'Action', 'Evidence reference', 'Details', 'Staff UID'],
-      '#rows' => $history,
+      '#rows' => $this->tableRows($history),
       '#empty' => $this->t('No events on this page.'),
     ];
     if (count($events) === 100 && (int) end($events)['revision'] > 0) {
